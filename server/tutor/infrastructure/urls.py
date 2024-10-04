@@ -1,9 +1,7 @@
-from django.urls import path
-from tutor.infrastructure.views import PadreView, EmergenciaView
 
+from django.urls import path,include
+from .views import PadreView
 urlpatterns = [
-    path('padres/', PadreView.as_view(), name='padre-list-create'),
-    path('emergencia/',EmergenciaView.as_view(),name='emergencia-list-create'),
-    path('emergencia/<id>/', EmergenciaView.as_view(), name='emergencia-update'),  # Ruta para actualizar
+  path("padre/", PadreView.as_view(), name="padre-create"),
+  path("padre/<id>", PadreView.as_view(), name="padre-id")
 ]
-
