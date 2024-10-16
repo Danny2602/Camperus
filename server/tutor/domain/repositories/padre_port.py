@@ -5,3 +5,5 @@ class PadrePort:
         raise NotImplementedError
     def get_id(self,id):
         raise NotImplementedError
+    def delete_id(self,id):
+        raise NotImplementedError

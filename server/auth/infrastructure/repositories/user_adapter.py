@@ -5,6 +5,7 @@ import bcrypt
 class UserAdapter(UserPort):
     def saveUser(self, user: User):
         django_user= DjangoUser(
+            username=user.email, 
             email=user.email,
             password= user.password
         )

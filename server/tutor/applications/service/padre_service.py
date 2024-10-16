@@ -1,4 +1,4 @@
-from tutor.domain.respositories.padre_port import PadrePort
+from tutor.domain.repositories.padre_port import PadrePort
 from tutor.domain.models.padre_model import Padres
 class PadreService:
     def __init__(self,padre_repository:PadrePort):
@@ -7,9 +7,25 @@ class PadreService:
     def get_all_padres(self):
         return self.padre_repository.get_all()
 
-    def padre_create(self,nombre,apellido,email,tlf):
-        padre=Padres(nombre,apellido,tlf,email)
+    def padre_create(self,nombre,apellido,email,tlf,password):
+
+        if not self._validar_telefono(tlf):
+            raise ValueError("Número de teléfono no válido")
+        # Crear el usuario asociado
+        user = self.user_service.user_create(email, password)
+        
+
+        padre=Padres(nombre,apellido,tlf,email,user)
         self.padre_repository.savePadre(padre)
         
     def get_id_padre(self,id):
        return self.padre_repository.get_id(id)
+    
+    def delete_id_padre(self,id):
+        if not self.padre_repository.get_id(id):
+            raise ValueError("Padre no encontrado")
+        self.padre_repository.delete_id(id)
+
+    def _validar_telefono(self, tlf):
+        # Simple validación de formato para demostración
+        return len(tlf) == 10 and tlf.isdigit()
