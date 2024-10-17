@@ -1,6 +1,7 @@
 
-from tutor.domain.respositories.padre_port import PadrePort
+from tutor.domain.repositories.padre_port import PadrePort
 from tutor.infrastructure.models import padresdb
+from auth.infrastructure.repositories.user_adapter import UserAdapter
 class PadreAdapter(PadrePort):
     def savePadre(self, padre):
         padres_db=padresdb(
@@ -8,8 +9,7 @@ class PadreAdapter(PadrePort):
             apellido=padre.apellido,
             tlf=padre.tlf,
             email=padre.email,
-            user=padre.user 
-            
+            user=padre.user
         )
         padres_db.save()
 

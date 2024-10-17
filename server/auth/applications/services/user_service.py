@@ -9,5 +9,6 @@ class UserService:
         hashed_password=make_password(password)
         user=User(email,hashed_password)
        
-        self.user_repository.saveUser(user)
-        return user
+        django_user=self.user_repository.saveUser(user)
+        
+        return django_user

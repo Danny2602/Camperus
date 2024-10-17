@@ -1,8 +1,11 @@
 from tutor.domain.repositories.padre_port import PadrePort
+from auth.domain.repositories.user_port import UserPort
 from tutor.domain.models.padre_model import Padres
+from auth.applications.services.user_service import UserService
 class PadreService:
-    def __init__(self,padre_repository:PadrePort):
+    def __init__(self,padre_repository:PadrePort,user_service:UserService):
         self.padre_repository=padre_repository
+        self.user_service=user_service
     
     def get_all_padres(self):
         return self.padre_repository.get_all()
@@ -12,12 +15,12 @@ class PadreService:
         if not self._validar_telefono(tlf):
             raise ValueError("Número de teléfono no válido")
         # Crear el usuario asociado
-        user = self.user_service.user_create(email, password)
-        
+        user=self.user_service.user_create(email,password)
 
         padre=Padres(nombre,apellido,tlf,email,user)
         self.padre_repository.savePadre(padre)
-        
+        return padre
+    
     def get_id_padre(self,id):
        return self.padre_repository.get_id(id)
     

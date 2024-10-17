@@ -5,5 +5,4 @@ class Padres:
         self.email=email
         self.tlf=tlf
         self.user = user 
-       
         

@@ -1,18 +1,26 @@
+import logging
 from rest_framework import generics, status
 from rest_framework.response import Response
 from tutor.infrastructure.serializers import PadreSerializer
+from auth.infrastructure.serializers import UserSerializer
+from auth.infrastructure.repositories.user_adapter import UserAdapter
+from auth.applications.services.user_service import UserService
 from tutor.applications.service.padre_service import PadreService
 from tutor.infrastructure.repositories.padre_adapter import PadreAdapter
+from auth.infrastructure.repositories.user_adapter import UserAdapter
 class PadreView(generics.ListCreateAPIView):
     serializer_class=PadreSerializer
 
+
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.padre_service=PadreService(PadreAdapter())
+        self.padre_service = PadreService(PadreAdapter(), UserService(UserAdapter()))
+  
 
     def get_queryset(self):
         return self.padre_service.get_all_padres()
     
+   
     def post(self, request):
         data = request.data
         nombre = data.get('nombre')
@@ -20,10 +28,10 @@ class PadreView(generics.ListCreateAPIView):
         email = data.get('email')
         tlf = data.get('tlf')
         password = data.get('password')  # Obtén la contraseña del request
-
+        
         try:
             # Llamada al servicio que contiene la lógica de negocio
-            self.padre_service.padre_create(nombre, apellido, email, tlf, password)  # Incluye la contraseña
+            self.padre_service.padre_create(nombre, apellido, email, tlf, password)
             return Response({"mensaje": "Padre creado con éxito"}, status=status.HTTP_201_CREATED)
         
         except ValueError as e:
@@ -31,8 +39,10 @@ class PadreView(generics.ListCreateAPIView):
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
         except Exception as e:
-            # Manejo genérico de cualquier otro tipo de error
+            # Registrar el error exacto antes de enviar la respuesta genérica
+            logging.error(f"Error inesperado: {str(e)}", exc_info=True)  # Agrega exc_info para más detalles
             return Response({"error": "Ocurrió un error inesperado"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
     # def post(self, request, *args, **kwargs):
     #     serializer = self.serializer_class(data=request.data)
     #     if serializer.is_valid():
