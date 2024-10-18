@@ -1,5 +1,5 @@
 from abc import ABC,abstractmethod
-from auth.domain.models.user_model import User
+from auth.domain.entities.user_model import User
 class UserPort(ABC):
     
     # guardar un nuevo usuario

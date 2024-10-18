@@ -1,5 +1,5 @@
 from django.contrib.auth.models import User as DjangoUser
-from auth.domain.models.user_model import User
+from auth.domain.entities.user_model import User
 from auth.domain.repositories.user_port import UserPort
 import bcrypt
 class UserAdapter(UserPort):

@@ -39,7 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'tutor.infrastructure.apps.TutorInfraConfig',
-    'auth.infrastructure.apps.AuthInfraConfig'
+    'auth.infrastructure.apps.AuthInfraConfig',
+    'campamento.infrastructure.apps.CampamentoInfraConfig'
 ]
 
 MIDDLEWARE = [

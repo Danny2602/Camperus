@@ -1,6 +1,6 @@
 from tutor.domain.repositories.padre_port import PadrePort
 from auth.domain.repositories.user_port import UserPort
-from tutor.domain.models.padre_model import Padres
+from tutor.domain.entidades.padre_model import Padres
 from auth.applications.services.user_service import UserService
 class PadreService:
     def __init__(self,padre_repository:PadrePort,user_service:UserService):

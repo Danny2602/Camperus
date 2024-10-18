@@ -1,4 +1,4 @@
-from auth.domain.models.user_model import User
+from auth.domain.entities.user_model import User
 from auth.domain.repositories.user_port import UserPort
 from django.contrib.auth.hashers import make_password
 class UserService:
