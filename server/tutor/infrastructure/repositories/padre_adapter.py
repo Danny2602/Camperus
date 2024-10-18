@@ -22,3 +22,12 @@ class PadreAdapter(PadrePort):
 
     def get_id(self, id):
         return padresdb.objects.get(id=id)
+    
+    def update(self, padre):
+        padre_id=padresdb.objects.get(id=padre.id)
+
+        padre_id.nombre=padre.nombre
+        padre_id.apellido=padre.apellido
+        padre_id.tlf=padre.tlf
+        padre_id.email=padre.email
+        padre_id.save()

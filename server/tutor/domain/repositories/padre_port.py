@@ -7,3 +7,5 @@ class PadrePort:
         raise NotImplementedError
     def delete_id(self,id):
         raise NotImplementedError
+    def update(self,padre):
+        raise NotImplementedError

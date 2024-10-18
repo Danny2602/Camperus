@@ -29,6 +29,16 @@ class PadreService:
             raise ValueError("Padre no encontrado")
         self.padre_repository.delete_id(id)
 
+    def update_padre(self,id,nombre,apellido,email,tlf):
+        padre_id=self.padre_repository.get_id(id)
+        if not padre_id:
+            raise ValueError("Padre no encontrado")
+        padre_id.nombre=nombre
+        padre_id.apellido=apellido
+        padre_id.email=email
+        padre_id.tlf=tlf
+        self.padre_repository.update(padre_id)
+
     def _validar_telefono(self, tlf):
         # Simple validación de formato para demostración
         return len(tlf) == 10 and tlf.isdigit()

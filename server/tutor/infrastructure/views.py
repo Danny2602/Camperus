@@ -2,7 +2,7 @@ import logging
 from rest_framework import generics, status
 from rest_framework.response import Response
 from tutor.infrastructure.serializers import PadreSerializer
-from auth.infrastructure.serializers import UserSerializer
+
 from auth.infrastructure.repositories.user_adapter import UserAdapter
 from auth.applications.services.user_service import UserService
 from tutor.applications.service.padre_service import PadreService
@@ -77,6 +77,21 @@ class PadreView(generics.ListCreateAPIView):
                 return Response({"mensaje": "Padre eliminado con éxito"}, status=status.HTTP_204_NO_CONTENT)
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
+    def put(self,request,id):
+        data = request.data
+        nombre = data.get('nombre')
+        apellido = data.get('apellido')
+        email = data.get('email')
+        tlf = data.get('tlf')
+        
+        try:
+            
+            self.padre_service.update_padre(id,nombre, apellido, email, tlf)
+            return Response({"mensaje": "Padre actualizado"}, status=status.HTTP_200_OK)
+        except ValueError as e:
+            # Captura el ValueError y devuelve un mensaje de error como respuesta
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
     # def get(self, request, id, **kwargs):  # Cambia 'id' por 'pk' si usas pk en tu URL
     #     try:
     #         padre=self.padre_service.get_id_padre(id)# Usa 'id' directamente
