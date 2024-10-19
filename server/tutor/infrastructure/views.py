@@ -31,7 +31,7 @@ class PadreView(generics.ListCreateAPIView):
         
         try:
             # Llamada al servicio que contiene la lógica de negocio
-            self.padre_service.padre_create(nombre, apellido, email, tlf, password)
+            self.padre_service.create_padre(nombre, apellido, email, tlf, password)
             return Response({"mensaje": "Padre creado con éxito"}, status=status.HTTP_201_CREATED)
         
         except ValueError as e:

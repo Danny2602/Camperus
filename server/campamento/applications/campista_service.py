@@ -7,6 +7,6 @@ class CampistaService:
     def get_all_campista(self):
         return self.campista_repository.get_all()
     
-    def campista_create(self,nombre,fecha_nacimiento,edad,direccion,estado):
+    def create_campista(self,nombre,fecha_nacimiento,edad,direccion,estado):
         campista=Campista(nombre,fecha_nacimiento,edad,direccion,estado)
         self.campista_repository.saveCampista(campista)

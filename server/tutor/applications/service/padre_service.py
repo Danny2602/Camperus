@@ -10,7 +10,7 @@ class PadreService:
     def get_all_padres(self):
         return self.padre_repository.get_all()
 
-    def padre_create(self,nombre,apellido,email,tlf,password):
+    def create_padre(self,nombre,apellido,email,tlf,password):
 
         if not self._validar_telefono(tlf):
             raise ValueError("Número de teléfono no válido")

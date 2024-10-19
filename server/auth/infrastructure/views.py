@@ -13,7 +13,7 @@ class RegistroView(APIView):
 
         serializer = UserSerializer(data=request.data)
         if serializer.is_valid():
-            servicio_user.user_create(
+            servicio_user.create_user(
                 email=serializer.validated_data['email'],
                 password=serializer.validated_data['password']
             )

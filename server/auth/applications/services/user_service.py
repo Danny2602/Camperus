@@ -5,7 +5,7 @@ class UserService:
     def __init__(self,user_repository:UserPort):
         self.user_repository=user_repository
     
-    def user_create(self,email,password):
+    def create_user(self,email,password):
         hashed_password=make_password(password)
         user=User(email,hashed_password)
        
