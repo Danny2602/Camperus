@@ -1,12 +1,12 @@
 from typing import Any
 from rest_framework import generics, status
 from rest_framework.response import Response
-from campamento.applications.campista_service import CampistaService
+from campamento.applications.service.campista_service import CampistaService
 from campamento.infrastructure.serializers import CampistaSerializador,CampamentoSerializador
 
 from campamento.infrastructure.repositories.campista_adapter import CampistaAdapter
 from campamento.infrastructure.repositories.campamento_adapter import CampamentoAdapter
-from campamento.applications.campamento_service import CampamentoService
+from campamento.applications.service.campamento_service import CampamentoService
 class CampistaView(generics.ListCreateAPIView):
     serializer_class=CampistaSerializador
     def __init__(self, **kwargs):

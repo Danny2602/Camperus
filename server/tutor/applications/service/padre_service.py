@@ -15,7 +15,7 @@ class PadreService:
         if not self._validar_telefono(tlf):
             raise ValueError("Número de teléfono no válido")
         # Crear el usuario asociado
-        user=self.user_service.user_create(email,password)
+        user=self.user_service.create_user(email,password)
 
         padre=Padres(nombre,apellido,tlf,email,user)
         self.padre_repository.savePadre(padre)

@@ -1,4 +1,5 @@
 import logging
+from rest_framework.views import APIView
 from rest_framework import generics, status
 from rest_framework.response import Response
 from tutor.infrastructure.serializers import PadreSerializer
@@ -7,7 +8,7 @@ from auth.applications.services.user_service import UserService
 from tutor.applications.service.padre_service import PadreService
 from tutor.infrastructure.repositories.padre_adapter import PadreAdapter
 from auth.infrastructure.repositories.user_adapter import UserAdapter
-class PadreView(generics.ListCreateAPIView):
+class PadreView(APIView):
     serializer_class=PadreSerializer
 
 
