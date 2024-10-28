@@ -2,12 +2,13 @@ import logging
 from rest_framework.views import APIView
 from rest_framework import generics, status
 from rest_framework.response import Response
-from tutor.infrastructure.serializers import PadreSerializer
+from tutor.infrastructure.serializers import PadreSerializer,EmergenciaSerializer
 from auth.infrastructure.repositories.user_adapter import UserAdapter
 from auth.applications.services.user_service import UserService
 from tutor.applications.service.padre_service import PadreService
 from tutor.infrastructure.repositories.padre_adapter import PadreAdapter
 from auth.infrastructure.repositories.user_adapter import UserAdapter
+
 class PadreView(APIView):
     serializer_class=PadreSerializer
 
@@ -107,3 +108,6 @@ class PadreView(APIView):
     #     except ValueError as e:
     #         return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
 
+class EmergenciaView(APIView):
+    serializer_class=EmergenciaSerializer
+    
