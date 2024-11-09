@@ -87,7 +87,7 @@ class PadreView(APIView):
         
         try:
             
-            self.padre_service.update_padre(id,nombre, apellido, email, tlf)
+            self.padre_service.update_id_padre(id,nombre, apellido, email, tlf)
             return Response({"mensaje": "Padre actualizado"}, status=status.HTTP_200_OK)
         except ValueError as e:
             # Captura el ValueError y devuelve un mensaje de error como respuesta

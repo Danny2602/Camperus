@@ -29,7 +29,7 @@ class PadreService:
             raise ValueError("Padre no encontrado")
         self.padre_repository.delete_id(id)
 
-    def update_padre(self,id,nombre,apellido,email,tlf):
+    def update_id_padre(self,id,nombre,apellido,email,tlf):
         padre_id=self.padre_repository.get_id(id)
         if not padre_id:
             raise ValueError("Padre no encontrado")
