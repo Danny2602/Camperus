@@ -6,7 +6,8 @@ class CampamentoService:
 
     def get_all_campamentos(self):
         return self.campamento_repository.get_all()
-
+    
+#cambios generales
     def create_campamento(self,nombre,ubicacion,fecha_inicio,fecha_fin):
         campamento=Campamento(nombre,ubicacion,fecha_inicio,fecha_fin)
         self.campamento_repository.saveCampamento(campamento)
