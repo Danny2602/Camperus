@@ -85,11 +85,22 @@ WSGI_APPLICATION = 'server.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME':'bddCamperus',
+#     }
+# }
+# Local
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME':'bddCamperus',
-    }
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': 'bddCamperus',
+            'USER': 'postgres',
+            'PASSWORD': 'alexander019',
+            'HOST': 'localhost',
+            'PORT': '5432',
+        }
 }
 
 

@@ -1,0 +1,40 @@
+#Servidor
+#Enviroments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+#archivos Compilados
+*.class
+*.o
+
+# Django
+*.log
+*.pot
+*.pyc
+_pycache_
+db.sqlite3
+
+#ignorar los archivos de cache python
+_pycache_/
+*.py[cod]
+
+#visual studio
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history
+
+#archivos temporales de respaldo
+*.tmp
+*.swp
+*.bak__pycache__/
+*.pyc
+
+#Client
