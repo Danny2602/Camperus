@@ -19,6 +19,7 @@ venv.bak/
 _pycache_
 db.sqlite3
 bddCamperus
+bddCamperus.*
 
 #ignorar los archivos de cache python
 _pycache_/
