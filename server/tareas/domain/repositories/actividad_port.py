@@ -1,6 +1,6 @@
 class ActividadPort:
     def get_all(self):
         raise NotImplementedError
-    def saveActividad(self,actividad):
+    def save_actividad(self,actividad):
         raise NotImplementedError
     

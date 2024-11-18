@@ -2,5 +2,5 @@ class CampistaPort:
     def get_all(self):
         raise NotImplementedError
     
-    def saveCampista(self,campista):
+    def save_campista(self,campista):
         raise NotImplementedError

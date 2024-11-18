@@ -4,7 +4,7 @@ class UserPort(ABC):
     
     # guardar un nuevo usuario
     @abstractmethod
-    def saveUser(self,user:User):
+    def save_user(self,user:User):
         "usuario registrado"
         pass
 

@@ -4,7 +4,7 @@ class GrupoAdapter(GrupoPort):
     def get_all(self):
         return grupodb.objects.all()
     
-    def saveGrupo(self, grupo):
+    def save_grupo(self, grupo):
         grupo_db=grupodb(
             nombre=grupo.nombre
         )

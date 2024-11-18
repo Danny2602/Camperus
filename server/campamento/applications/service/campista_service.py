@@ -9,4 +9,4 @@ class CampistaService:
     
     def create_campista(self,nombre,fecha_nacimiento,edad,direccion,estado):
         campista=Campista(nombre,fecha_nacimiento,edad,direccion,estado)
-        self.campista_repository.saveCampista(campista)
+        self.campista_repository.save_campista(campista)

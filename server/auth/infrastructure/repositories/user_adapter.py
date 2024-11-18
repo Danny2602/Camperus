@@ -3,7 +3,7 @@ from auth.domain.entities.user_model import User
 from auth.domain.repositories.user_port import UserPort
 import bcrypt
 class UserAdapter(UserPort):
-    def saveUser(self, user: User):
+    def save_user(self, user: User):
         django_user= DjangoUser(
             username=user.email, 
             email=user.email,

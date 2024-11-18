@@ -18,7 +18,7 @@ class PadreService:
         user=self.user_service.create_user(email,password)
 
         padre=Padres(nombre,apellido,tlf,email,user)
-        self.padre_repository.savePadre(padre)
+        self.padre_repository.save_padre(padre)
         return padre
     
     def get_id_padre(self,id):

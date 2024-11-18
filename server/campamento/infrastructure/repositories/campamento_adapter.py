@@ -4,7 +4,7 @@ class CampamentoAdapter(CampamentoPort):
     def get_all(self):
         return campamentodb.objects.all()
     
-    def saveCampamento(self, campamento):
+    def save_campamento(self, campamento):
         campamento_db=campamentodb(
             nombre=campamento.nombre,
             ubicacion=campamento.ubicacion,

@@ -1,5 +1,5 @@
 class CampamentoPort:
     def get_all(self):
         raise NotImplementedError
-    def saveCampamento(self,campamento):
+    def save_campamento(self,campamento):
         raise NotImplementedError

@@ -10,4 +10,4 @@ class CampamentoService:
 #cambios generales
     def create_campamento(self,nombre,ubicacion,fecha_inicio,fecha_fin):
         campamento=Campamento(nombre,ubicacion,fecha_inicio,fecha_fin)
-        self.campamento_repository.saveCampamento(campamento)
+        self.campamento_repository.save_campamento(campamento)
