@@ -69,7 +69,7 @@ function SignIn() {
             onClick={handleSetRememberMe}
             sx={{ cursor: "pointer", userSelect: "none" }}
           >
-            &nbsp;&nbsp;Remember me
+            &nbsp;&nbsp;Recuerdame
           </SoftTypography>
         </SoftBox>
         <SoftBox mt={4} mb={1}>

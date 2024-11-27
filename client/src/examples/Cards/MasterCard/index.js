@@ -25,7 +25,7 @@ import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 
 // Images
-import curved14 from "assets/images/curved-images/curved14.jpg";
+import curved14 from "assets/images/curved-images/curved14.webp";
 import masterCardLogo from "assets/images/logos/mastercard.png";
 
 function MasterCard({ color, number, holder, expires }) {
@@ -51,13 +51,13 @@ function MasterCard({ color, number, holder, expires }) {
       }) => ({
         background: gradients[color]
           ? `${linearGradient(
-              rgba(gradients[color].main, 0.8),
-              rgba(gradients[color].state, 0.8)
-            )}, url(${curved14})`
+            rgba(gradients[color].main, 0.8),
+            rgba(gradients[color].state, 0.8)
+          )}, url(${curved14})`
           : `${linearGradient(
-              rgba(gradients.dark.main, 0.8),
-              rgba(gradients.dark.state, 0.8)
-            )}, url(${curved14})`,
+            rgba(gradients.dark.main, 0.8),
+            rgba(gradients.dark.state, 0.8)
+          )}, url(${curved14})`,
         boxShadow: xl,
       })}
     >

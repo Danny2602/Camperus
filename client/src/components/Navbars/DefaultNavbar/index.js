@@ -100,13 +100,13 @@ function DefaultNavbar({ transparent, light, action }) {
 
           <DefaultNavbarLink
             icon="account_circle"
-            name="Acceder"
+            name="Registrarse"
             route="/authentication/sign-up"
             light={light}
           />
           <DefaultNavbarLink
             icon="key"
-            name="Registrarse"
+            name="Acceder"
             route="/authentication/sign-in"
             light={light}
           />
