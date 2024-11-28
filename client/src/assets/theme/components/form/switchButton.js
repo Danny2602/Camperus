@@ -52,8 +52,8 @@ const switchButton = {
         transform: `translate(${pxToRem(22)}, -50%)`,
 
         "& + .MuiSwitch-track": {
-          backgroundColor: `${rgba(gradients.dark.state, 0.95)} !important`,
-          borderColor: `${rgba(gradients.dark.state, 0.95)} !important`,
+          backgroundColor: `${rgba(gradients.green.state, 0.95)} !important`,
+          borderColor: `${rgba(gradients.green.state, 0.95)} !important`,
           opacity: 1,
         },
       },
@@ -76,7 +76,7 @@ const switchButton = {
     },
 
     track: {
-      backgroundColor: rgba(gradients.dark.state, 0.1),
+      backgroundColor: rgba(gradients.dark.state, 0.5),
       border: `${borderWidth[1]} solid ${light.main}`,
       borderRadius: pxToRem(160),
       opacity: 1,

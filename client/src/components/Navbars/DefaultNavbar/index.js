@@ -36,6 +36,7 @@ import DefaultNavbarMobile from "components/Navbars/DefaultNavbar/DefaultNavbarM
 
 // Soft UI Dashboard React base styles
 import breakpoints from "assets/theme/base/breakpoints";
+import { green } from "@mui/material/colors";
 
 function DefaultNavbar({ transparent, light, action }) {
   const [mobileNavbar, setMobileNavbar] = useState(false);
@@ -70,7 +71,7 @@ function DefaultNavbar({ transparent, light, action }) {
   }, []);
 
   return (
-    <Container>
+    <Container >
       <SoftBox
         py={1.5}
         px={{ xs: transparent ? 4 : 5, sm: transparent ? 2 : 5, lg: transparent ? 0 : 5 }}
@@ -86,13 +87,13 @@ function DefaultNavbar({ transparent, light, action }) {
         position="absolute"
         left={0}
         zIndex={3}
-        sx={({ palette: { transparent: transparentColor, white }, functions: { rgba } }) => ({
-          backgroundColor: transparent ? transparentColor.main : rgba(white.main, 0.8),
+        sx={({ palette: { transparent: transparentColor, green }, functions: { rgba } }) => ({
+          backgroundColor: transparent ? transparentColor.main : rgba(green.main, 0.9),
           backdropFilter: transparent ? "none" : `saturate(200%) blur(30px)`,
         })}
       >
         <SoftBox component={Link} to="/" py={transparent ? 1.5 : 0.75} lineHeight={1}>
-          <SoftTypography variant="button" fontWeight="bold" color={light ? "white" : "dark"}>
+          <SoftTypography variant="button" fontWeight="bold" color='white'>
             Navegar
           </SoftTypography>
         </SoftBox>
@@ -102,13 +103,13 @@ function DefaultNavbar({ transparent, light, action }) {
             icon="account_circle"
             name="Registrarse"
             route="/authentication/sign-up"
-            light={light}
+            light={true}
           />
           <DefaultNavbarLink
             icon="key"
             name="Acceder"
             route="/authentication/sign-in"
-            light={light}
+            light={true}
           />
         </SoftBox>
 
@@ -120,6 +121,7 @@ function DefaultNavbar({ transparent, light, action }) {
           color="inherit"
           sx={{ cursor: "pointer" }}
           onClick={openMobileNavbar}
+
         >
           <Icon fontSize="default">{mobileNavbar ? "close" : "menu"}</Icon>
         </SoftBox>

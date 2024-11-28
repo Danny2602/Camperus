@@ -13,12 +13,15 @@ Coded by www.creative-tim.com
 * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 */
 
+import { green } from "@mui/material/colors";
+
 /**
  * The base colors for the Soft UI Dashboard React.
  * You can add new color using this file.
  * You can customized the colors for the entire Soft UI Dashboard React using thie file.
  */
 
+//Colores para aumentar o cambiar
 const colors = {
   background: {
     default: "#f8f9fa",
@@ -84,6 +87,12 @@ const colors = {
     focus: "#344767",
   },
 
+  green: {
+    main: "#4caf50", // Color verde personalizado
+    focus: "#388e3c",
+  },
+
+
   grey: {
     100: "#f8f9fa",
     200: "#e9ecef",
@@ -115,6 +124,11 @@ const colors = {
     success: {
       main: "#17ad37",
       state: "#98ec2d",
+    },
+    //aumentado para los botones cambiar de color
+    green: {
+      main: "#2cb826",
+      state: "#126a07"
     },
 
     warning: {

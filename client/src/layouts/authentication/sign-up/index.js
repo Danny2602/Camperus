@@ -39,6 +39,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 // Images
 import curved6 from "assets/images/curved-images/curved14.webp";
+import { ColorLens } from "@mui/icons-material";
 
 function SignUp() {
   const [agreement, setAgremment] = useState(true);
@@ -88,7 +89,7 @@ function SignUp() {
       description="Crea una nueva cuenta para empezar a explorar"
       image={curved6}
     >
-      <Card>
+      <Card style={{ backgroundColor: '#255632' }}>
         {/* <SoftBox p={3} mb={1} textAlign="center">
           <SoftTypography variant="h5" fontWeight="medium">
             Register with
@@ -101,10 +102,10 @@ function SignUp() {
         <SoftBox mb={2}>
 
         </SoftBox>
-        <SoftTypography variant="h5" fontWeight="medium" textAlign='center'>
+        <SoftTypography variant="h5" fontWeight="medium" textAlign='center' color='white'>
           Registrarse
         </SoftTypography>
-        <SoftBox pt={2} pb={3} px={3}>
+        <SoftBox pt={2} pb={3} px={3} >
           <SoftBox component="form" role="form" onSubmit={handleSubmit}>
             <SoftBox mb={2}>
               <SoftInput name="nombre" placeholder="Nombre" value={formData.nombre} onChange={handleChange} />
@@ -129,6 +130,7 @@ function SignUp() {
                 fontWeight="regular"
                 onClick={handleSetAgremment}
                 sx={{ cursor: "poiner", userSelect: "none" }}
+                color='light'
               >
                 &nbsp;&nbsp;Aceptas nuestras&nbsp;
               </SoftTypography>
@@ -138,23 +140,26 @@ function SignUp() {
                 variant="button"
                 fontWeight="bold"
                 textGradient
+                color='light'
+
+
               >
                 politicas y condiciones
               </SoftTypography>
             </SoftBox>
             <SoftBox mt={4} mb={1}>
-              <SoftButton variant="gradient" color="dark" fullWidth type="submit">
+              <SoftButton variant="gradient" color="green" fullWidth type="submit">
                 Registrarse
               </SoftButton>
             </SoftBox>
             <SoftBox mt={3} textAlign="center">
-              <SoftTypography variant="button" color="text" fontWeight="regular">
+              <SoftTypography variant="button" color="text" fontWeight="regular" style={{ color: 'white' }}>
                 ¿Ya tienes una cuenta?&nbsp;
                 <SoftTypography
                   component={Link}
                   to="/authentication/sign-in"
                   variant="button"
-                  color="dark"
+                  color="light"
                   fontWeight="bold"
                   textGradient
                 >

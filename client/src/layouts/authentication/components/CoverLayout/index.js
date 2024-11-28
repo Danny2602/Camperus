@@ -34,12 +34,14 @@ function CoverLayout({ color, header, title, description, image, top, children }
   return (
     <PageLayout background="white">
       <DefaultNavbar
-        action={{
-          type: "external",
-          route: "https://creative-tim.com/product/soft-ui-dashboard-react",
-          label: "free download",
-          color: "dark",
-        }}
+
+
+      // action={{
+      //   type: "external",
+      //   route: "https://creative-tim.com/product/soft-ui-dashboard-react",
+      //   label: "free download",
+      //   color: "dark",
+      // }}
       />
       <Grid
         container
@@ -55,7 +57,7 @@ function CoverLayout({ color, header, title, description, image, top, children }
               {!header ? (
                 <>
                   <SoftBox mb={1}>
-                    <SoftTypography variant="h3" fontWeight="bold" color={color} textGradient>
+                    <SoftTypography variant="h3" fontWeight="bold" color="green" textGradient>
                       {title}
                     </SoftTypography>
                   </SoftBox>
