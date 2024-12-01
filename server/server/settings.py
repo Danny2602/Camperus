@@ -58,7 +58,7 @@ MIDDLEWARE = [
 ]
 #Maejo de ruta permitida para el uso de las rutas de la API
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3003",
+    "http://localhost:3000",
 ]
 
 #django rest framework manejo de tokens refresh

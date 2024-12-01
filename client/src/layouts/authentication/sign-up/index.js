@@ -89,7 +89,7 @@ function SignUp() {
       description="Crea una nueva cuenta para empezar a explorar"
       image={curved6}
     >
-      <Card style={{ backgroundColor: '#255632' }}>
+      <Card style={{ backgroundColor: '#255632' }} >
         {/* <SoftBox p={3} mb={1} textAlign="center">
           <SoftTypography variant="h5" fontWeight="medium">
             Register with

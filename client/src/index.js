@@ -25,7 +25,7 @@ import { SoftUIControllerProvider } from "context";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
-  <BrowserRouter basename="soft-ui-dashboard-react">
+  <BrowserRouter basename="camperus">
     <SoftUIControllerProvider>
       <App />
     </SoftUIControllerProvider>

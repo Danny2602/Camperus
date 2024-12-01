@@ -16,7 +16,7 @@ Coded by www.creative-tim.com
 import { useState } from "react";
 
 // react-router-dom components
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 // @mui material components
 import Switch from "@mui/material/Switch";
@@ -28,6 +28,7 @@ import SoftInput from "components/SoftInput";
 import SoftButton from "components/SoftButton";
 //importancion de la API
 import { signIn_service } from "api/authentication/signIn";
+
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 // Authentication layout components
@@ -41,6 +42,7 @@ function SignIn() {
 
   const handleSetRememberMe = () => setRememberMe(!rememberMe);
   //configuracion del llamdo de la Api
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const handleSubmit = async (e) => {
@@ -51,7 +53,8 @@ function SignIn() {
       localStorage.setItem('access_token', data.access);
       localStorage.setItem('refresh_token', data.refresh);
       toast.success('Inicio de sesión exitoso!');
-      history.push('/dashboard'); // Redirigir a la página de dashboard o donde desees
+
+      navigate('/parentDashboard'); // Redirigir al dashboard
     } catch (error) {
       console.error('Error al iniciar sesión:', error);
       toast.error('Error al iniciar sesión. Verifica tus credenciales.');
@@ -65,7 +68,7 @@ function SignIn() {
       description="Ingrese su email y contraseña para ingresar"
       image={curved9}
     >
-      <SoftBox component="form" role="form" onSubmit={handleSubmit}>
+      <SoftBox component="form" role="form" onSubmit={handleSubmit} sx={{ width: '100%', maxWidth: '400px', margin: '0 auto' }}>
         <SoftBox mb={2}>
           <SoftBox mb={1} ml={0.5}>
             <SoftTypography component="label" variant="caption" fontWeight="bold">
