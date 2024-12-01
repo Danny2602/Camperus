@@ -11,3 +11,21 @@ class CampamentoService:
     def create_campamento(self,nombre,ubicacion,fecha_inicio,fecha_fin):
         campamento=Campamento(nombre,ubicacion,fecha_inicio,fecha_fin)
         self.campamento_repository.save_campamento(campamento)
+
+    def get_id_campamento(self, id):
+        return self.campamento_repository.get_id(id)
+    
+    def delete_id_campamento(self, id):
+        if not self.campamento_repository.get_id(id):
+            raise ValueError("Campamento no encontrado")
+        self.campamento_repository.delete_id(id)
+    
+    def update_id_campamento(self, id, nombre, ubicacion, fecha_inicio, fecha_fin):
+        campamento_id=self.campamento_repository.get_id(id)
+        if not campamento_id:
+            raise ValueError("campamento no encontrado")
+        campamento_id.nombre = nombre
+        campamento_id.ubicacion = ubicacion
+        campamento_id.fecha_inicio = fecha_incicio
+        campamento_id.fecha_fin = fecha_fin
+        self.campamento_repository.update(campamento_id)
