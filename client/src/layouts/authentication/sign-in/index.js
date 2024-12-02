@@ -1,17 +1,4 @@
-/**
-=========================================================
-* Soft UI Dashboard React - v4.0.1
-=========================================================
 
-* Product Page: https://www.creative-tim.com/product/soft-ui-dashboard-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
 
 import { useState } from "react";
 
@@ -52,9 +39,15 @@ function SignIn() {
       // Guardar los tokens en localStorage o en el estado global
       localStorage.setItem('access_token', data.access);
       localStorage.setItem('refresh_token', data.refresh);
+      localStorage.setItem('user_type', data.user_type);
       toast.success('Inicio de sesión exitoso!');
 
-      navigate('/parentDashboard'); // Redirigir al dashboard
+      // Redirigir según el tipo de usuario
+      if (data.user_type === "administrador") {
+        navigate('/adminDashboard'); // Redirigir al dashboard del administrador
+      } else {
+        navigate('/parentDashboard'); // Redirigir al dashboard del padre
+      }
     } catch (error) {
       console.error('Error al iniciar sesión:', error);
       toast.error('Error al iniciar sesión. Verifica tus credenciales.');

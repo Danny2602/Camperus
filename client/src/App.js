@@ -39,8 +39,8 @@ import rtlPlugin from "stylis-plugin-rtl";
 import { CacheProvider } from "@emotion/react";
 import createCache from "@emotion/cache";
 
-// Soft UI Dashboard React routes 
-import routes from "routes";
+// Rutas
+import { parentRoutes, adminRoutes, commonRoutes } from "./routes"; // Asegúrate de que la ruta sea correcta
 
 // Soft UI Dashboard React contexts
 import { useSoftUIController, setMiniSidenav, setOpenConfigurator } from "context";
@@ -54,6 +54,8 @@ export default function App() {
   const [onMouseEnter, setOnMouseEnter] = useState(false);
   const [rtlCache, setRtlCache] = useState(null);
   const { pathname } = useLocation();
+  // Leer el tipo de usuario desde localStorage
+  const userType = localStorage.getItem('user_type');
 
   // Cache for the rtl
   useMemo(() => {
@@ -95,19 +97,20 @@ export default function App() {
     document.scrollingElement.scrollTop = 0;
   }, [pathname]);
   //maneja las rutas
-  const getRoutes = (allRoutes) =>
-    allRoutes.map((route) => {
-      if (route.collapse) {
-        return getRoutes(route.collapse);
-      }
-
-      if (route.route) {
-        return <Route exact path={route.route} element={route.component} key={route.key} />;
-      }
-
-      return null;
-    });
-
+  // Configurar las rutas según el tipo de usuario
+  const getRoutes = () => {
+    if (userType === "administrador") {
+      return adminRoutes.map((route) => (
+        <Route key={route.key} path={route.route} element={route.component} />
+      ));
+    } else if (userType === "padre") {
+      return parentRoutes.map((route) => (
+        <Route key={route.key} path={route.route} element={route.component} />
+      ));
+    } else {
+      return <Route path="*" element={<Navigate to="/authentication/sign-in" />} />;
+    }
+  };
   //dahsboard
   const configsButton = (
     <SoftBox
@@ -144,7 +147,7 @@ export default function App() {
               color={sidenavColor}
               brand={brand}
               brandName="Camperus"
-              routes={routes}
+              routes={userType === "administrador" ? adminRoutes : parentRoutes}
               onMouseEnter={handleOnMouseEnter}
               onMouseLeave={handleOnMouseLeave}
             />
@@ -154,7 +157,10 @@ export default function App() {
         )}
         {layout === "vr" && <Configurator />}
         <Routes>
-          {getRoutes(routes)}
+          {commonRoutes.map((route) => (
+            <Route key={route.key} path={route.route} element={route.component} />
+          ))}
+          {getRoutes()}
 
           {/*cambio de ruta de inicio*/}
           <Route path="*" element={<Navigate to="/authentication/sign-in" />} />
@@ -170,7 +176,7 @@ export default function App() {
             color={sidenavColor}
             brand={brand}
             brandName="Camperus"
-            routes={routes}
+            routes={userType === "administrador" ? adminRoutes : parentRoutes}
             onMouseEnter={handleOnMouseEnter}
             onMouseLeave={handleOnMouseLeave}
           />
@@ -180,7 +186,10 @@ export default function App() {
       )}
       {layout === "vr" && <Configurator />}
       <Routes>
-        {getRoutes(routes)}
+        {commonRoutes.map((route) => (
+          <Route key={route.key} path={route.route} element={route.component} />
+        ))}
+        {getRoutes()}
         <Route path="*" element={<Navigate to="/authentication/sign-in" />} />
       </Routes>
     </ThemeProvider>

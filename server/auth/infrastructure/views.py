@@ -22,6 +22,7 @@ class RegistroView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class LoginView(APIView):
+    
     def post(self, request):
         user_adapter = UserAdapter()
         user_service = UserService(user_adapter)
@@ -34,8 +35,19 @@ class LoginView(APIView):
             return Response({"error": "Email y contraseña son requeridos"}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
-            user = user_service.authenticate_user(email=email, password=password)  # Autenticación
-            tokens = user_service.tokens_user(user)  # Obtener tokens
-            return Response(tokens, status=status.HTTP_200_OK)
+            # Autenticación del usuario
+            user, user_type = user_service.authenticate_user(email=email, password=password)
+            if user is None:
+                return Response({"error": "Credenciales inválidas"}, status=status.HTTP_401_UNAUTHORIZED)
+
+            # Obtener tokens
+            tokens = user_service.tokens_user(user)
+
+            return Response({
+                "message": f"Inicio de sesión exitoso como {user_type}",
+                "tokens": tokens,
+                "user_type": user_type
+            }, status=status.HTTP_200_OK)
+        
         except ValueError as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
