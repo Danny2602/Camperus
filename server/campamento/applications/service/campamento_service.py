@@ -26,6 +26,6 @@ class CampamentoService:
             raise ValueError("campamento no encontrado")
         campamento_id.nombre = nombre
         campamento_id.ubicacion = ubicacion
-        campamento_id.fecha_inicio = fecha_incicio
+        campamento_id.fecha_inicio = fecha_inicio
         campamento_id.fecha_fin = fecha_fin
         self.campamento_repository.update(campamento_id)
