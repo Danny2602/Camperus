@@ -69,8 +69,8 @@ class CampistaView(generics.ListCreateAPIView):
         
         try:
             # Llamada al servicio que contiene la lógica de negocio
-            self.campista_service.update_campista(id,nombre,fecha_nacimiento,edad,direccion,estado)
-            return Response({"mensaje": "Campista actualizado con éxito"}, status=status.HTTP_200_OK)
+            self.campista_service.update_id_campista(id, nombre, fecha_nacimiento, edad ,direccion ,estado)
+            return Response({"mensaje": "Campista actualizado"}, status=status.HTTP_200_OK)
         
         except ValueError as e:
             # Captura el ValueError y devuelve un mensaje de error como respuesta
