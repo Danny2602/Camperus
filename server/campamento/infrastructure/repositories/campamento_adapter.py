@@ -24,8 +24,8 @@ class CampamentoAdapter(CampamentoPort):
     def update(self, campamento):
         campamento_id=campamentodb.objects.get(id=campamento_id)
 
-        campamentodb.nombre=campamento.nombre
-        campamentodb.ubicacion=campamento.ubicacion
-        campamentodb.fecha_inicio=campamento.fecha_inicio
-        campamentodb.fecha_fin=campamento.fecha_fin
-        campamentodb.save()
+        campamento_id.nombre=campamento.nombre
+        campemento_id.ubicacion=campamento.ubicacion
+        campamento_id.fecha_inicio=campamento.fecha_inicio
+        campamento_id.fecha_fin=campamento.fecha_fin
+        campamento_id.save()
