@@ -19,7 +19,7 @@ class CampistaService:
             raise ValueError("Campista no encontrado")
         self.campista_repository.delete_id(id)
     
-    def update_id_campista(self,nombre,fecha_nacimiento,edad,direccion,estado):
+    def update_id_campista(self,id,nombre,fecha_nacimiento,edad,direccion,estado):
         campista_id=self.campista_repository.get_id(id)
         if not campista_id:
             raise ValueError("Campista no encontrado")
