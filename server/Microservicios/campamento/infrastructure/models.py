@@ -1,0 +1,7 @@
+from django.db import models
+
+class campamentodb(models.Model):
+    nombre=models.CharField(max_length=50)
+    ubicacion=models.TextField()
+    fecha_inicio=models.DateField()
+    fecha_fin=models.DateField()

@@ -1,5 +1,5 @@
-from campamento.domain.repositories.campamento_port import CampamentoPort
-from campamento.domain.entities.campamento_model import Campamento
+from Microservicios.campamento.domain.repositories.campamento_port import CampamentoPort
+from Microservicios.campamento.domain.entities.campamento_model import Campamento
 class CampamentoService:
     def __init__(self,campamento_repository:CampamentoPort):
         self.campamento_repository=campamento_repository

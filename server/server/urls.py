@@ -21,6 +21,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/',include('tutor.infrastructure.urls')),
     path('api/',include('auth.infrastructure.urls')),
-    path('api/',include('campamento.infrastructure.urls')),
+    path('api/',include('Microservicios.campamento.infrastructure.urls')),
+    path('api/',include('Microservicios.campista.infrastructure.urls')),
     path('api/',include('tareas.infrastructure.urls'))
 ]

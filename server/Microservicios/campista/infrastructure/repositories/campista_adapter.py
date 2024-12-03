@@ -1,5 +1,5 @@
-from campamento.domain.repositories.campista_port import CampistaPort
-from campamento.infrastructure.models import campistadb
+from Microservicios.campista.domain.repositories.campista_port import CampistaPort
+from Microservicios.campista.infrastructure.models import campistadb
 
 class CampistaAdapter(CampistaPort):
     def get_all(self):

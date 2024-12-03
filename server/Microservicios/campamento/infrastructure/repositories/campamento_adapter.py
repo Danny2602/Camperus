@@ -1,5 +1,5 @@
-from campamento.domain.repositories.campamento_port import CampamentoPort
-from campamento.infrastructure.models import campamentodb
+from Microservicios.campamento.domain.repositories.campamento_port import CampamentoPort
+from Microservicios.campamento.infrastructure.models import campamentodb
 class CampamentoAdapter(CampamentoPort):
     
     def save_campamento(self, campamento):

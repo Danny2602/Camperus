@@ -1,5 +1,5 @@
-from campamento.domain.entities.campista_model import Campista
-from campamento.domain.repositories.campista_port import CampistaPort
+from Microservicios.campista.domain.entities.campista_model import Campista
+from Microservicios.campista.domain.repositories.campista_port import CampistaPort
 class CampistaService:
     def __init__(self,campista_repository:CampistaPort):
         self.campista_repository=campista_repository
