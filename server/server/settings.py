@@ -41,8 +41,9 @@ INSTALLED_APPS = [
     'rest_framework',
     'tutor.infrastructure.apps.TutorInfraConfig',
     'auth.infrastructure.apps.AuthInfraConfig',
-    'campamento.infrastructure.apps.CampamentoInfraConfig',
+    'Microservicios.campamento.infrastructure.apps.CampamentoInfraConfig',
     'tareas.infrastructure.apps.TareasInfraConfig',
+    'Microservicios.campista.infrastructure.apps.CampistaInfraConfig'
 ]
 
 MIDDLEWARE = [
@@ -104,7 +105,7 @@ DATABASES = {
             'ENGINE': 'django.db.backends.postgresql',
             'NAME': 'bddCamperus',
             'USER': 'postgres',
-            'PASSWORD': 'E.0550299770',
+            'PASSWORD': 'alexander019',
             'HOST': 'localhost',
             'PORT': '5432',
         }
