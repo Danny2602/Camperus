@@ -10,5 +10,5 @@ class EmergenciaService():
     
     def create_emergencia(self,nombre,telefono,parentesco):
         emergencia=Emergencias(nombre,telefono,parentesco)
-        self.emergencia_repository.saveEmergencia(emergencia)
+        self.emergencia_repository.save_emergencia(emergencia)
     

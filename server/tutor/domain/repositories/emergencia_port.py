@@ -1,7 +1,7 @@
 class EmergenciaPort():
     def get_all(self):
         raise NotImplementedError
-    def saveEmergencia(self,emergencia):
+    def save_emergencia(self,emergencia):
         raise NotImplementedError
     def get_id(self,id):
         raise NotImplementedError

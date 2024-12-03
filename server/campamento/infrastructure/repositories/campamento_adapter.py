@@ -1,10 +1,8 @@
 from campamento.domain.repositories.campamento_port import CampamentoPort
 from campamento.infrastructure.models import campamentodb
 class CampamentoAdapter(CampamentoPort):
-    def get_all(self):
-        return campamentodb.objects.all()
     
-    def saveCampamento(self, campamento):
+    def save_campamento(self, campamento):
         campamento_db=campamentodb(
             nombre=campamento.nombre,
             ubicacion=campamento.ubicacion,
@@ -12,3 +10,22 @@ class CampamentoAdapter(CampamentoPort):
             fecha_fin=campamento.fecha_fin
         )
         campamento_db.save()
+
+    def get_all(self):
+        return campamentodb.objects.all()
+
+    def delete_id(self, id):
+        campamento_db=campamentodb.objects.get(id=id)
+        campamento_db.delete()
+
+    def get_id(self, id):
+        return campamentodb.objects.get(id=id)
+
+    def update(self, campamento):
+        campamento_id=campamentodb.objects.get(id=campamento.id)
+
+        campamento_id.nombre=campamento.nombre
+        campamento_id.ubicacion=campamento.ubicacion
+        campamento_id.fecha_inicio=campamento.fecha_inicio
+        campamento_id.fecha_fin=campamento.fecha_fin
+        campamento_id.save()

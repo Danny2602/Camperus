@@ -56,10 +56,17 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
-
+#Maejo de ruta permitida para el uso de las rutas de la API
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
 ]
+
+#django rest framework manejo de tokens refresh
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+}
 
 ROOT_URLCONF = 'server.urls'
 
@@ -97,7 +104,7 @@ DATABASES = {
             'ENGINE': 'django.db.backends.postgresql',
             'NAME': 'bddCamperus',
             'USER': 'postgres',
-            'PASSWORD': 'alexander019',
+            'PASSWORD': 'E.0550299770',
             'HOST': 'localhost',
             'PORT': '5432',
         }

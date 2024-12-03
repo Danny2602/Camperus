@@ -3,7 +3,7 @@ from tutor.domain.repositories.padre_port import PadrePort
 from tutor.infrastructure.models import padresdb
 
 class PadreAdapter(PadrePort):
-    def savePadre(self, padre):
+    def save_padre(self, padre):
         padres_db=padresdb(
             nombre=padre.nombre,
             apellido=padre.apellido,

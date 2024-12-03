@@ -5,7 +5,7 @@ class CampistaAdapter(CampistaPort):
     def get_all(self):
         return campistadb.objects.all()
 
-    def saveCampista(self, campista):
+    def save_campista(self, campista):
         campista_db=campistadb(
             nombre=campista.nombre,
             fecha_nacimiento=campista.fecha_nacimiento,
@@ -14,3 +14,20 @@ class CampistaAdapter(CampistaPort):
             estado=campista.estado
         )
         campista_db.save()
+    
+    def delete_id(self, id):
+        campista_db=campistadb.objects.get(id=id)
+        campista_db.delete()
+
+    def get_id(self, id):
+        return campistadb.objects.get(id=id)
+    
+    def update(self, campista):
+        campista_id=campistadb.objects.get(id=campista.id)
+
+        campista_id.nombre=campista.nombre
+        campista_id.fecha_nacimiento=campista.fecha_nacimiento
+        campista_id.edad=campista.edad
+        campista_id.direccion=campista.direccion
+        campista_id.estado=campista.estado
+        campista_id.save()

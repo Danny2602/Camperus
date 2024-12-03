@@ -10,4 +10,4 @@ class GrupoService:
     
     def create_grupo(self,nombre):
         grupo=Grupo(nombre)
-        self.grupo_repository.saveGrupo(grupo)
+        self.grupo_repository.save_grupo(grupo)

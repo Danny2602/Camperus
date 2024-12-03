@@ -7,4 +7,4 @@ class ActividadService:
         return self.actividad_repository.get_all()
     def create_actividad(self,nombre,fecha,hora,lugar,descripcion):
         actividad=Actividad(nombre,fecha,hora,lugar,descripcion)
-        self.actividad_repository.saveActividad(actividad)
+        self.actividad_repository.save_actividad(actividad)
