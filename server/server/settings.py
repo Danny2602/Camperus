@@ -39,10 +39,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'tutor.infrastructure.apps.TutorInfraConfig',
+    'Microservicios.tutor.infrastructure.apps.TutorInfraConfig',
     'auth.infrastructure.apps.AuthInfraConfig',
     'Microservicios.campamento.infrastructure.apps.CampamentoInfraConfig',
-    'tareas.infrastructure.apps.TareasInfraConfig',
+    'Microservicios.actividades.infrastructure.apps.ActividadesInfraConfig',
+    'Microservicios.comportamiento.infrastructure.apps.ComportamientoInfraConfig',
     'Microservicios.campista.infrastructure.apps.CampistaInfraConfig'
 ]
 

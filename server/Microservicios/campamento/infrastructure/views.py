@@ -1,10 +1,14 @@
 from typing import Any
 from rest_framework import generics, status
 from rest_framework.response import Response
-from Microservicios.campamento.infrastructure.serializers import CampamentoSerializador
+from rest_framework.views import APIView
+from Microservicios.campamento.infrastructure.serializers import CampamentoSerializador, GrupoSerializer
 
 from Microservicios.campamento.infrastructure.repositories.campamento_adapter import CampamentoAdapter
 from Microservicios.campamento.applications.service.campamento_service import CampamentoService
+
+from Microservicios.campamento.applications.service.grupo_service import GrupoService
+from Microservicios.campamento.infrastructure.repositories.grupo_adapter import GrupoAdapter
 
 class CampamentoView(generics.ListAPIView):
     serializer_class=CampamentoSerializador
@@ -67,3 +71,27 @@ class CampamentoView(generics.ListAPIView):
             return Response({"mensaje": "Campamento actualizado con éxito"}, status=status.HTTP_200_OK)
         except ValueError as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+    
+
+class GrupoView(APIView):
+    serializer_class=GrupoSerializer
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.grupo_service=GrupoService(GrupoAdapter())
+
+    def get_queryset(self):
+        return self.grupo_service.get_all_grupos()
+    
+    def post(self,request):
+        data=request.data
+        nombre=data.get('nombre')
+
+        try:
+            # Llamada al servicio que contiene la lógica de negocio
+            self.grupo_service.create_grupo(nombre)
+            return Response({"mensaje": "Grupo creado con éxito"}, status=status.HTTP_201_CREATED)
+        
+        except ValueError as e:
+            # Captura el ValueError y devuelve un mensaje de error como respuesta
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+    
