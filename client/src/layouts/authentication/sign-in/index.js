@@ -1,22 +1,9 @@
-/**
-=========================================================
-* Soft UI Dashboard React - v4.0.1
-=========================================================
 
-* Product Page: https://www.creative-tim.com/product/soft-ui-dashboard-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
 
 import { useState } from "react";
 
 // react-router-dom components
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 // @mui material components
 import Switch from "@mui/material/Switch";
@@ -28,6 +15,7 @@ import SoftInput from "components/SoftInput";
 import SoftButton from "components/SoftButton";
 //importancion de la API
 import { signIn_service } from "api/authentication/signIn";
+
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 // Authentication layout components
@@ -41,6 +29,7 @@ function SignIn() {
 
   const handleSetRememberMe = () => setRememberMe(!rememberMe);
   //configuracion del llamdo de la Api
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const handleSubmit = async (e) => {
@@ -50,8 +39,15 @@ function SignIn() {
       // Guardar los tokens en localStorage o en el estado global
       localStorage.setItem('access_token', data.access);
       localStorage.setItem('refresh_token', data.refresh);
+      localStorage.setItem('user_type', data.user_type);
       toast.success('Inicio de sesión exitoso!');
-      history.push('/dashboard'); // Redirigir a la página de dashboard o donde desees
+
+      // Redirigir según el tipo de usuario
+      if (data.user_type === "administrador") {
+        navigate('/adminDashboard'); // Redirigir al dashboard del administrador
+      } else {
+        navigate('/parentDashboard'); // Redirigir al dashboard del padre
+      }
     } catch (error) {
       console.error('Error al iniciar sesión:', error);
       toast.error('Error al iniciar sesión. Verifica tus credenciales.');
@@ -65,7 +61,7 @@ function SignIn() {
       description="Ingrese su email y contraseña para ingresar"
       image={curved9}
     >
-      <SoftBox component="form" role="form" onSubmit={handleSubmit}>
+      <SoftBox component="form" role="form" onSubmit={handleSubmit} sx={{ width: '100%', maxWidth: '400px', margin: '0 auto' }}>
         <SoftBox mb={2}>
           <SoftBox mb={1} ml={0.5}>
             <SoftTypography component="label" variant="caption" fontWeight="bold">

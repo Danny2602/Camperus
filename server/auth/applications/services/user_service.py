@@ -24,7 +24,10 @@ class UserService:
         user=self.user_repository.user_auth(email=email,password=password)
         if user is None:
             raise ValueError("Credenciales invalidas")
-        return user
+        # Determinar el tipo de usuario 
+        user_type = "administrador" if user.is_superuser else "padre"
+
+        return user,user_type
     
     def tokens_user(self,user):
         # Genera y devuelve los tokens usando JWT

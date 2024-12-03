@@ -21,10 +21,24 @@ const { info, dark } = colors;
 const globals = {
   html: {
     scrollBehavior: "smooth",
+    height: "100%",
+
+  },
+  body: {
+    margin: 0,
+    padding: 0,
+    height: "100%", // Asegúrate de que el body ocupe el 100% de la altura
+    display: 'flex',
+    flexDirection: 'column', // Permite que los elementos se apilen verticalmente
+  },
+  "#root": {
+    height: "100%", // Asegúrate de que el contenedor raíz ocupe el 100% de la altura
   },
   "*, *::before, *::after": {
     margin: 0,
     padding: 0,
+
+
   },
   "a, a:link, a:visited": {
     textDecoration: "none !important",

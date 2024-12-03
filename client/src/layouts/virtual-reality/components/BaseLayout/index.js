@@ -34,7 +34,7 @@ import Sidenav from "examples/Sidenav";
 import { useSoftUIController, setMiniSidenav, setLayout, setTransparentSidenav } from "context";
 
 // Soft UI Dashboard React routes
-import routes from "routes";
+import { parentRoutes, adminRoutes, commonRoutes } from "routes"; // Cambiado aquí
 
 // Custom styles for the BaseLayout
 import {
@@ -84,7 +84,7 @@ function BaseLayout({ children }) {
           <Sidenav
             brand={brand}
             brandName="Soft UI Dashboard PRO"
-            routes={routes}
+            routes={[...parentRoutes, ...commonRoutes]}
             onMouseEnter={handleOnMouseEnter}
             onMouseLeave={handleOnMouseLeave}
           />
@@ -95,7 +95,7 @@ function BaseLayout({ children }) {
               color={sidenavColor}
               brand={brand}
               brandName="Soft UI Dashboard PRO"
-              routes={routes}
+              routes={[...parentRoutes, ...commonRoutes]}
               onMouseEnter={handleOnMouseEnter}
               onMouseLeave={handleOnMouseLeave}
             />
