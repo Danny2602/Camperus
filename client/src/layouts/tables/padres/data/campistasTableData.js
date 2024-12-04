@@ -7,13 +7,14 @@ import SoftBadge from "components/SoftBadge";
 
 // Función para determinar el color del estado
 const getStatusColor = (status) => {
+  console.log(status)
   switch (status) {
     case 'Activo':
-      return { color: 'success', badgeContent: 'En línea' };
+      return { color: 'success', badgeContent: 'Activo' };
     case 'De baja':
-      return { color: 'secondary', badgeContent: 'Fuera de línea' };
+      return { color: 'secondary', badgeContent: 'De baja' };
     case 'Desactivo':
-      return { color: 'warning', badgeContent: 'Ocupado' };
+      return { color: 'warning', badgeContent: 'Desactivo' };
     default:
       return { color: 'default', badgeContent: 'Desconocido' };
   }
@@ -57,11 +58,14 @@ const campistaTableData = (campistas) => {
 
     const { nombre, edad, direccion, estado, fecha_nacimiento } = campista; // Ajusta los nombres de acuerdo a la API
     const { color, badgeContent } = getStatusColor(estado); // Asegúrate de que `estado` coincida con el que usas en `getStatusColor`
-    console.log(estado);
+
     return {
 
       nombre: <Author image={null} name={nombre} email={null} />, // Usa los datos de la API para la imagen y el correo
-      function: <Function job={null} org={null} />, // Asigna `null` si no tienes trabajo u organización
+      // function: <Function job={null} org={null} />, // Asigna `null` si no tienes trabajo u organización
+      edad: <SoftTypography variant="caption" color="secondary" fontWeight="medium">
+        {edad} años
+      </SoftTypography>,
       estado: (
         <SoftBadge variant="gradient" badgeContent={badgeContent} color={color} size="xs" container />
       ),
@@ -88,7 +92,7 @@ const campistaTableData = (campistas) => {
   return {
     columns: [
       { name: "nombre", align: "left" },
-      { name: "function", align: "left" },
+      { name: "edad", align: "left" },
       { name: "estado", align: "center" }, // Cambié "status" a "estado"
       { name: "fecha_nacimiento", align: "center" },
       { name: "action", align: "center" },

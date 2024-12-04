@@ -1,17 +1,3 @@
-/**
-=========================================================
-* Soft UI Dashboard React - v4.0.1
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/soft-ui-dashboard-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
 
 import { useState, useEffect, useMemo } from "react";
 
@@ -46,7 +32,7 @@ import { parentRoutes, adminRoutes, commonRoutes } from "./routes"; // Asegúrat
 import { useSoftUIController, setMiniSidenav, setOpenConfigurator } from "context";
 
 // Images
-import brand from "assets/images/logo-ct.png";
+import brand from "assets/images/logos/logo5.png";
 
 export default function App() {
   const [controller, dispatch] = useSoftUIController();
@@ -173,7 +159,7 @@ export default function App() {
       {layout === "dashboard" && (
         <>
           <Sidenav
-            color={sidenavColor}
+            color='green'
             brand={brand}
             brandName="Camperus"
             routes={userType === "administrador" ? adminRoutes : parentRoutes}

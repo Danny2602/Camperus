@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from "react";
 import Card from "@mui/material/Card";
+
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
 import Footer from "examples/Footer";
-import Table from "examples/Tables/Table";
+import Table from "components/Tables/Table";
+
 import SoftButton from "components/SoftButton";
 import FormDialog from "layouts/modals/Campista";
 import { getCampistas } from "api/campista/campistaApi";
@@ -13,6 +15,7 @@ import campistaTableData from "layouts/tables/padres/data/campistasTableData";
 import projectsTableData from "layouts/tables/data/projectsTableData";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { colors } from "@mui/material";
 
 function TablesPadres() {
   const { columns, rows } = campistaTableData;
@@ -62,8 +65,8 @@ function TablesPadres() {
         {/* Tabla de Hijos Inscritos */}
         <SoftBox mb={3}>
           <Card>
-            <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={3}>
-              <SoftTypography variant="h6">
+            <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={3} sx={{ backgroundColor: '#255632' }}>
+              <SoftTypography variant="h6" color='white'>
                 Hijos Inscritos  ({rowsData ? rowsData.length : 0})
               </SoftTypography>
               <SoftButton color="green" onClick={handleOpenDialog}>
@@ -79,7 +82,7 @@ function TablesPadres() {
                   },
                 },
               }}
-            >no vale joder jaja
+            >
               <Table columns={columnsData} rows={rowsData} />
             </SoftBox>
           </Card>

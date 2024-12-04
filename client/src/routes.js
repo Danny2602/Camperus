@@ -8,6 +8,7 @@ import AdminDashboard from "layouts/adminDashboard";
 import TablesAdmin from "layouts/tables/admin";
 import TablesPadres from "layouts/tables/padres";
 
+
 import Billing from "layouts/billing";
 import VirtualReality from "layouts/virtual-reality";
 import RTL from "layouts/rtl";
@@ -24,6 +25,7 @@ import SpaceShip from "examples/Icons/SpaceShip";
 import CustomerSupport from "examples/Icons/CustomerSupport";
 import CreditCard from "examples/Icons/CreditCard";
 import Cube from "examples/Icons/Cube";
+import { colors } from "@mui/material";
 
 // Rutas para el panel de control de Padres
 const parentRoutes = [
@@ -32,14 +34,15 @@ const parentRoutes = [
     name: "Padre",
     key: "parentDashboard",
     route: "/parentDashboard",
+
     icon: <Cube size="12px" />,
     component: <ParentDashboard />,
     noCollapse: true,
   },
   {
     type: "collapse",
-    name: "Tables",
-    key: "tables",
+    name: "Incripciones",
+    key: "tablesPadres",
     route: "/tablesPadres",
     icon: <Office size="12px" />,
     component: <TablesPadres />,
@@ -53,7 +56,8 @@ const parentRoutes = [
     icon: <CustomerSupport size="12px" />,
     component: <Profile />,
     noCollapse: true,
-  }
+  },
+
   // Agrega más rutas específicas para padres aquí
 ];
 

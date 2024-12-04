@@ -1,20 +1,26 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { Dialog, DialogTitle, DialogContent, DialogActions, Button } from "@mui/material";
+import { Dialog, DialogTitle, DialogContent, DialogActions, Divider } from "@mui/material";
 import SoftBox from "components/SoftBox";
+import SoftTypography from "components/SoftTypography";
+import SoftButton from "components/SoftButton";
 
 const CustomModal = ({ open, onClose, title, children, onSave }) => {
     return (
-        <Dialog open={open} onClose={onClose} >
-            <DialogTitle>{title}</DialogTitle>
+        <Dialog open={open} onClose={onClose}>
+            <SoftBox py={3} title='center' sx={{ textAlign: 'center', backgroundColor: '#255632' }}>
+                <SoftTypography variant="h6" color='white'>
+                    {title}
+                </SoftTypography>
+            </SoftBox>
             <DialogContent style={{ width: '60vh' }}>
                 <SoftBox component="form" role="form" sx={{ width: '100%', maxWidth: '400px', margin: '0 auto' }}>
                     {children}
                 </SoftBox>
             </DialogContent>
             <DialogActions>
-                <Button onClick={onClose}>Cancelar</Button>
-                <Button onClick={onSave}>Guardar</Button>
+                <SoftButton onClick={onClose} color="secondary">Cancelar</SoftButton>
+                <SoftButton onClick={onSave} color="green">Guardar</SoftButton>
             </DialogActions>
         </Dialog>
     );
