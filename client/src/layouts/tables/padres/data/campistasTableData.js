@@ -1,0 +1,100 @@
+/* eslint-disable react/prop-types */
+// Soft UI Dashboard React components
+import SoftBox from "components/SoftBox";
+import SoftTypography from "components/SoftTypography";
+import SoftAvatar from "components/SoftAvatar";
+import SoftBadge from "components/SoftBadge";
+
+// Función para determinar el color del estado
+const getStatusColor = (status) => {
+  switch (status) {
+    case 'Activo':
+      return { color: 'success', badgeContent: 'En línea' };
+    case 'De baja':
+      return { color: 'secondary', badgeContent: 'Fuera de línea' };
+    case 'Desactivo':
+      return { color: 'warning', badgeContent: 'Ocupado' };
+    default:
+      return { color: 'default', badgeContent: 'Desconocido' };
+  }
+}
+
+function Function({ job, org }) {
+  return (
+    <SoftBox display="flex" flexDirection="column">
+      <SoftTypography variant="caption" fontWeight="medium" color="text">
+        {job}
+      </SoftTypography>
+      <SoftTypography variant="caption" color="secondary">
+        {org}
+      </SoftTypography>
+    </SoftBox>
+  );
+}
+
+function Author({ image, name, email }) {
+  return (
+    <SoftBox display="flex" alignItems="center" px={1} py={0.5}>
+      <SoftBox mr={2}>
+        <SoftAvatar src={image} alt={name} size="sm" variant="rounded" />
+      </SoftBox>
+      <SoftBox display="flex" flexDirection="column">
+        <SoftTypography variant="button" fontWeight="medium">
+          {name}
+        </SoftTypography>
+        <SoftTypography variant="caption" color="secondary">
+          {email}
+        </SoftTypography>
+      </SoftBox>
+    </SoftBox>
+  );
+}
+
+// Cambia esta parte para que use datos de la API
+const campistaTableData = (campistas) => {
+
+  const rows = campistas.map(campista => {
+
+    const { nombre, edad, direccion, estado, fecha_nacimiento } = campista; // Ajusta los nombres de acuerdo a la API
+    const { color, badgeContent } = getStatusColor(estado); // Asegúrate de que `estado` coincida con el que usas en `getStatusColor`
+    console.log(estado);
+    return {
+
+      nombre: <Author image={null} name={nombre} email={null} />, // Usa los datos de la API para la imagen y el correo
+      function: <Function job={null} org={null} />, // Asigna `null` si no tienes trabajo u organización
+      estado: (
+        <SoftBadge variant="gradient" badgeContent={badgeContent} color={color} size="xs" container />
+      ),
+      fecha_nacimiento: (
+        <SoftTypography variant="caption" color="secondary" fontWeight="medium">
+          {fecha_nacimiento} {/* Cambia esto si tu API devuelve un formato diferente */}
+        </SoftTypography>
+      ),
+      action: (
+        <SoftTypography
+          component="a"
+          href="#"
+          variant="caption"
+          color="secondary"
+          fontWeight="medium"
+        >
+          Editar
+        </SoftTypography>
+      ),
+
+    };
+  });
+
+  return {
+    columns: [
+      { name: "nombre", align: "left" },
+      { name: "function", align: "left" },
+      { name: "estado", align: "center" }, // Cambié "status" a "estado"
+      { name: "fecha_nacimiento", align: "center" },
+      { name: "action", align: "center" },
+    ],
+    rows,
+  };
+};
+
+export default campistaTableData;

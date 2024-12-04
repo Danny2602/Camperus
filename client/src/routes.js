@@ -5,7 +5,9 @@ import Dashboard from "layouts/dashboard";
 //importar el dahsboard del padre
 import ParentDashboard from "layouts/parentDashboard";
 import AdminDashboard from "layouts/adminDashboard";
-import Tables from "layouts/tables";
+import TablesAdmin from "layouts/tables/admin";
+import TablesPadres from "layouts/tables/padres";
+
 import Billing from "layouts/billing";
 import VirtualReality from "layouts/virtual-reality";
 import RTL from "layouts/rtl";
@@ -36,13 +38,22 @@ const parentRoutes = [
   },
   {
     type: "collapse",
+    name: "Tables",
+    key: "tables",
+    route: "/tablesPadres",
+    icon: <Office size="12px" />,
+    component: <TablesPadres />,
+    noCollapse: true,
+  },
+  {
+    type: "collapse",
     name: "Profile",
     key: "profile",
     route: "/profile",
     icon: <CustomerSupport size="12px" />,
     component: <Profile />,
     noCollapse: true,
-  },
+  }
   // Agrega más rutas específicas para padres aquí
 ];
 
@@ -61,18 +72,9 @@ const adminRoutes = [
     type: "collapse",
     name: "Tables",
     key: "tables",
-    route: "/tables",
+    route: "/tablesAdmin",
     icon: <Office size="12px" />,
-    component: <Tables />,
-    noCollapse: true,
-  },
-  {
-    type: "collapse",
-    name: "Tables",
-    key: "tables",
-    route: "/tables",
-    icon: <Office size="12px" />,
-    component: <Tables />,
+    component: <TablesAdmin />,
     noCollapse: true,
   },
   {
