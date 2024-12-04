@@ -3,6 +3,9 @@ class ActividadPort:
         raise NotImplementedError
     def save_actividad(self,actividad):
         raise NotImplementedError
-    def get_id(self):
+    def get_id(self, id):
         raise NotImplementedError
-    
+    def delete_id(self, id):
+        raise NotImplementedError
+    def update(self, actividad):
+        raise NotImplementedError

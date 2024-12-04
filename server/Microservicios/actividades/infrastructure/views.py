@@ -27,9 +27,51 @@ class ActividadView(generics.ListAPIView):
         try:
             # Llamada al servicio que contiene la lógica de negocio
             self.actividad_service.create_actividad(nombre,fecha,hora,lugar,descripcion)
-            return Response({"mensaje": "actividad creado con éxito"}, status=status.HTTP_201_CREATED)
+            return Response({"mensaje": "Actividad creada con éxito"}, status=status.HTTP_201_CREATED)
         
         except ValueError as e:
             # Captura el ValueError y devuelve un mensaje de error como respuesta
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+    def get(self, request, id=None, **kwargs):
+        if id:
+            try:
+                actividad=self.actividad_service.get_id_actividad(id)
+                return Response({
+                    "id": actividad.id,
+                    "nombre": actividad.nombre,
+                    "fecha": actividad.fecha,
+                    "hora": actividad.hora,
+                    "lugar": actividad.lugar,
+                    "descripcion": actividad.descripcion
+                }, status=status.HTTP_200_OK)
+            except ValueError as e:
+                # Captura el ValueError y devuelve un mensaje de error como respuesta
+                return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        else: 
+            actividades =self.get_queryset()
+            serializer = self.serializer_class(actividades, many=True)
+            return Response(serializer.data, status=status.HTTP_200_OK)
     
+    def delete(self, request, id=None, **kwargs):
+        if id:
+            try:
+                self.actividad_service.delete_id_actividad(id)
+                return Response({"mensaje": "Actividad eliminada con éxito"}, status=status.HTTP_204_NO_CONTENT)
+            except ValueError as e:
+                # Captura el ValueError y devuelve un mensaje de error como respuesta
+                return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+    def put(self, request, id):
+        data=request.data
+        nombre=data.get('nombre')
+        fecha=data.get('fecha')
+        hora=data.get('hora')
+        lugar=data.get('lugar')
+        descripcion=data.get('descripcion')
+        try:
+            # Llamada al servicio que contiene la lógica de negocio
+            self.actividad_service.update_id_actividad(id,nombre,fecha,hora,lugar,descripcion)
+            return Response({"mensaje": "Actividad actualizada"}, status=status.HTTP_200_OK)
+        except ValueError as e:
+            # Captura el ValueError y devuelve un mensaje de error como respuesta
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
