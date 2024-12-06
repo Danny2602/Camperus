@@ -74,8 +74,8 @@ const adminRoutes = [
   },
   {
     type: "collapse",
-    name: "Tables",
-    key: "tables",
+    name: "Campistas",
+    key: "tablesAdmin",
     route: "/tablesAdmin",
     icon: <Office size="12px" />,
     component: <TablesAdmin />,

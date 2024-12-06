@@ -7,7 +7,7 @@ import SoftBadge from "components/SoftBadge";
 
 // Función para determinar el color del estado
 const getStatusColor = (status) => {
-  console.log(status)
+
   switch (status) {
     case 'Activo':
       return { color: 'success', badgeContent: 'Activo' };
@@ -15,6 +15,8 @@ const getStatusColor = (status) => {
       return { color: 'secondary', badgeContent: 'De baja' };
     case 'Desactivo':
       return { color: 'warning', badgeContent: 'Desactivo' };
+    case 'En espera':
+      return { color: 'green', badgeContent: 'En espera' };
     default:
       return { color: 'default', badgeContent: 'Desconocido' };
   }
@@ -52,11 +54,11 @@ function Author({ image, name, email }) {
 }
 
 // Cambia esta parte para que use datos de la API
-const campistaTableData = (campistas) => {
+const campistaTableData = (campistas, onEdit) => {
 
   const rows = campistas.map(campista => {
 
-    const { nombre, edad, direccion, estado, fecha_nacimiento } = campista; // Ajusta los nombres de acuerdo a la API
+    const { id, nombre, edad, direccion, estado, fecha_nacimiento } = campista; // Ajusta los nombres de acuerdo a la API
     const { color, badgeContent } = getStatusColor(estado); // Asegúrate de que `estado` coincida con el que usas en `getStatusColor`
 
     return {
@@ -81,6 +83,7 @@ const campistaTableData = (campistas) => {
           variant="caption"
           color="secondary"
           fontWeight="medium"
+          onClick={() => onEdit(campista)} // Llama a la función onEdit con el campista
         >
           Editar
         </SoftTypography>

@@ -24,3 +24,24 @@ export const postCampista = async (CampistaData) => {
         throw error.response?.data || 'Error al agregar un campista'; // Manejo de errores
     }
 };
+// Función para realizar una solicitud PUT
+export const updateCampista = async (id, campistaData) => {
+    try {
+        const response = await axios.put(`${API_URL}${id}/`, campistaData); // Llama al endpoint con método PUT
+        return response.data; // Devuelve la respuesta del servidor
+    } catch (error) {
+        console.error('Error al actualizar el campista:', error);
+        throw error.response?.data || 'Error al actualizar el campista'; // Manejo de errores
+    }
+};
+
+// Función para realizar una solicitud DELETE
+export const deleteCampista = async (id) => {
+    try {
+        const response = await axios.delete(`${API_URL}${id}/`); // Llama al endpoint con método DELETE
+        return response.data; // Devuelve la respuesta del servidor
+    } catch (error) {
+        console.error('Error al eliminar el campista:', error);
+        throw error.response?.data || 'Error al eliminar el campista'; // Manejo de errores
+    }
+};
