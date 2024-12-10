@@ -1,16 +1,17 @@
 
+import logging
 from rest_framework import generics, status
 from rest_framework.response import Response
-from Microservicios.campista.applications.service.campista_service import CampistaService
 from Microservicios.campista.infrastructure.serializers import CampistaSerializador
-from Microservicios.campista.infrastructure.repositories.campista_adapter import CampistaAdapter
+from Microservicios.campista.applications.service.campista_service_factory import CampistaServiceFactory
 
 class CampistaView(generics.ListCreateAPIView):
     serializer_class=CampistaSerializador
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.campista_service = CampistaService(CampistaAdapter())
-
+        
+        self.campista_service = CampistaServiceFactory.create()
+        
     def get_queryset(self):
         return self.campista_service.get_all_campistas()
     
@@ -21,13 +22,15 @@ class CampistaView(generics.ListCreateAPIView):
         edad = data.get('edad')
         direccion = data.get('direccion')
         estado = data.get('estado')
+        padre_id = data.get('padre_id')
         try:
             # Llamada al servicio que contiene la lógica de negocio
-            self.campista_service.create_campista(nombre,fecha_nacimiento,edad,direccion,estado)
+            self.campista_service.create_campista(nombre,fecha_nacimiento,edad,direccion,estado,padre_id)
             return Response({"mensaje": "Campista creado con éxito"}, status=status.HTTP_201_CREATED)
         
         except ValueError as e:
             # Captura el ValueError y devuelve un mensaje de error como respuesta
+            
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
     def get(self, request, id=None, **kwargs):

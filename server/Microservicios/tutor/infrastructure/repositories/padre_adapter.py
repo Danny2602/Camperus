@@ -21,10 +21,14 @@ class PadreAdapter(PadrePort):
         padre_db.delete()
 
     def get_id(self, id):
-        return padresdb.objects.get(id=id)
+        try:
+            return padresdb.objects.get(id=id)
+        except padresdb.DoesNotExist:
+            raise ValueError(f"Padre con id {id} does not exist.")
     
     def update(self, padre):
         padre_id=padresdb.objects.get(id=padre.id)
+        
 
         padre_id.nombre=padre.nombre
         padre_id.apellido=padre.apellido

@@ -32,18 +32,6 @@ const ActionMenu = ({ onEdit, campista, onDelete }) => {
   const openMenu = ({ currentTarget }) => setMenu(currentTarget);
   const closeMenu = () => setMenu(null);
 
-  const handleDelete = async () => {
-    closeMenu(); // Cierra el menú
-    if (window.confirm("¿Estás seguro de que deseas eliminar este campista?")) {
-      try {
-        await onDelete(campista.id); // Llama a la función onDelete para eliminar el campista
-        toast.success("Campista eliminado exitosamente!"); // Muestra un mensaje de éxito
-      } catch (error) {
-        toast.error("Error al eliminar el campista. Intenta de nuevo."); // Muestra un mensaje de error
-      }
-    }
-  };
-
   const renderMenu = (
     <Menu
       id="simple-menu"
@@ -60,7 +48,7 @@ const ActionMenu = ({ onEdit, campista, onDelete }) => {
       onClose={closeMenu}
     >
       <MenuItem onClick={() => { closeMenu(); onEdit(campista); }}>Editar</MenuItem>
-      <MenuItem onClick={handleDelete}>Eliminar</MenuItem> {/* Opción para eliminar */}
+      <MenuItem onClick={() => { closeMenu(); onDelete(campista.id); }}>Eliminar</MenuItem> {/* Llama a onDelete directamente */}
     </Menu>
   );
 
@@ -73,7 +61,6 @@ const ActionMenu = ({ onEdit, campista, onDelete }) => {
     </SoftBox>
   );
 };
-
 
 
 function Function({ job, org }) {

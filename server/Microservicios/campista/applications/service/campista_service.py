@@ -1,14 +1,22 @@
 from Microservicios.campista.domain.entities.campista_model import Campista
 from Microservicios.campista.domain.repositories.campista_port import CampistaPort
+from Microservicios.tutor.domain.repositories.padre_port import PadrePort
+from Microservicios.tutor.applications.service.padre_service import PadreService
 class CampistaService:
-    def __init__(self,campista_repository:CampistaPort):
+    def __init__(self,campista_repository:CampistaPort,Padre_repository:PadreService):
         self.campista_repository=campista_repository
+        self.padre_service=Padre_repository
     
     def get_all_campistas(self):
         return self.campista_repository.get_all()
     
-    def create_campista(self,nombre,fecha_nacimiento,edad,direccion,estado):
-        campista=Campista(nombre,fecha_nacimiento,edad,direccion,estado)
+    def create_campista(self,nombre,fecha_nacimiento,edad,direccion,estado,padre_id):
+        try:
+            padre = self.padre_service.get_id_padre(padre_id)
+            
+        except ValueError as e:
+            raise ValueError(f"Error al crear campista: {e}")
+        campista=Campista(nombre,fecha_nacimiento,edad,direccion,estado,padre)
         self.campista_repository.save_campista(campista)
     
     def get_id_campista(self,id):

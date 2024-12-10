@@ -46,22 +46,25 @@ function TablesAdmin() {
       toast.error("Error al obtener los campistas");
     }
   };
-
+  const handleDeleteCampista = async (id) => {
+    if (window.confirm("¿Estás seguro de que deseas eliminar este campista?")) {
+      try {
+        await deleteCampista(id); // Llama a la API para eliminar el campista
+        // Actualiza la tabla eliminando el campista de rowsData
+        setRowsData((prevRows) => prevRows.filter(row => row.action.props.campista.id !== id));
+        toast.success("Campista eliminado exitosamente!"); // Muestra un mensaje de éxito
+      } catch (error) {
+        toast.error("Error al eliminar el campista. Intenta de nuevo."); // Muestra un mensaje de error
+      }
+    }
+  };
   const handleEditCampista = (campista) => {
     setSelectedCampista(campista); // Establece el campista seleccionado
 
     setOpenDialog(true); // Abre el modal
   };
 
-  const handleDeleteCampista = async (id) => {
-    try {
-      await deleteCampista(id); // Llama a la API para eliminar el campista
-      setRowsData(rowsData.filter(row => row.action.props.campista.id !== id)); // Actualiza la tabla
-      toast.success("Campista eliminado exitosamente!"); // Muestra un mensaje de éxito
-    } catch (error) {
-      toast.error("Error al eliminar el campista. Intenta de nuevo."); // Muestra un mensaje de error
-    }
-  };
+
 
 
   // Efecto para cargar los campistas al montar el componente
