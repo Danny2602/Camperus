@@ -22,8 +22,11 @@ class CampistaAdapter(CampistaPort):
         campista_db.delete()
 
     def get_id(self, id):
-        return campistadb.objects.filter(id=id)
+        return campistadb.objects.get(id=id)
     
+    def get_by_padre_id(self, padre_id):
+        return campistadb.objects.filter(padre__id=padre_id)
+
     def update(self, campista):
         campista_id=campistadb.objects.get(id=campista.id)
 

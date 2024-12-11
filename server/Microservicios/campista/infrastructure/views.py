@@ -33,7 +33,7 @@ class CampistaView(generics.ListCreateAPIView):
             
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
-    def get(self, request, id=None, **kwargs):
+    def get(self, request, id=None, padre_id=None, **kwargs):
         if id:
             try:
                 campista = self.campista_service.get_id_campista(id)
@@ -43,15 +43,24 @@ class CampistaView(generics.ListCreateAPIView):
                     "fecha_nacimiento": campista.fecha_nacimiento,
                     "edad": campista.edad,
                     "direccion": campista.direccion,
-                    "estado": campista.estado
+                    "estado": campista.estado,
                 }, status=status.HTTP_200_OK)
+            except ValueError as e:
+                return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
+        elif padre_id:
+            try:
+                campistas = self.campista_service.get_campistas_padre(padre_id)
+                serializer = self.serializer_class(campistas, many=True)
+                return Response(serializer.data, status=status.HTTP_200_OK)
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
         else:
             campistas = self.get_queryset()
             serializer = self.serializer_class(campistas, many=True)
             return Response(serializer.data, status=status.HTTP_200_OK)
-            
+
+   
+    
     def delete(self, request, id=None, **kwargs):
         if id:
             try:

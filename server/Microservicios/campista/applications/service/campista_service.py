@@ -21,6 +21,9 @@ class CampistaService:
     
     def get_id_campista(self,id):
         return self.campista_repository.get_id(id)
+    
+    def get_campistas_padre(self,padre_id):
+        return self.campista_repository.get_by_padre_id(padre_id)
 
     def delete_id_campista(self,id):
         if not self.campista_repository.get_id(id):

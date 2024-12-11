@@ -15,3 +15,6 @@ class CampistaPort (ABC):
     @abstractmethod
     def update(self, campista):
         raise NotImplementedError
+    @abstractmethod
+    def get_by_padre_id(self, padre_id):
+        raise NotImplementedError
