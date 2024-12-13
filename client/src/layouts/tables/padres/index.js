@@ -10,7 +10,7 @@ import Table from "components/Tables/Table";
 
 import SoftButton from "components/SoftButton";
 import FormDialog from "layouts/modals/Campista";
-import { getCampistas } from "api/campista/campistaApi";
+import { getCampistasId } from "api/campista/campistaApi";
 import { updateCampista } from "api/campista/campistaApi";
 import { postCampista } from "api/campista/campistaApi";
 import campistaTableData from "layouts/tables/padres/data/campistasTableData";
@@ -30,10 +30,10 @@ function TablesPadres() {
   const [columnsData, setColumnsData] = useState([]);
   const [campistas, setCampistas] = useState([]); // Estado para los campistas
   const [selectedCampista, setSelectedCampista] = useState(null); // Estado para el campista seleccionado
-
+  const padreId = localStorage.getItem('user_id');
   const fetchCampistas = async () => {
     try {
-      const campistas = await getCampistas(); // Llama a tu API para obtener los datos
+      const campistas = await getCampistasId(padreId); // Llama a tu API para obtener los datos
       setCampistas(campistas); // Guarda los campistas en el estado
 
       const tableData = campistaTableData(campistas, handleEditCampista); // Genera los datos de la tabla // Genera los datos de la tabla

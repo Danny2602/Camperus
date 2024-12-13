@@ -22,7 +22,11 @@ class PadreService:
         return padre
     
     def get_id_padre(self,id):
-       return self.padre_repository.get_id(id)
+        if id:
+            return self.padre_repository.get_id(id)
+        else:
+            raise ValueError("Padre no encontrado")
+    
     
     def delete_id_padre(self,id):
         if not self.padre_repository.get_id(id):

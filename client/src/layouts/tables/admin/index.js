@@ -15,14 +15,14 @@ import { updateCampista } from "api/campista/campistaApi";
 import { postCampista } from "api/campista/campistaApi";
 import { deleteCampista } from "api/campista/campistaApi";
 import campistaTableData from "layouts/tables/admin/data/campistasTableData";
-import projectsTableData from "layouts/tables/data/projectsTableData";
+import padresTableData from "./data/padresTableData";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { colors } from "@mui/material";
 
 function TablesAdmin() {
 
-  const { columns: prCols, rows: prRows } = projectsTableData;
+  const { columns: prCols, rows: prRows } = padresTableData;
 
 
   // Estados
@@ -103,6 +103,7 @@ function TablesAdmin() {
       try {
         const newCampistaResponse = await postCampista(newCampista); // Llama a la API para agregar
         setRowsData([...rowsData, newCampistaResponse]); // Asegúrate de que newCampistaResponse contenga los datos correctos
+
         toast.success("Campista agregado exitosamente!");
       } catch (error) {
         toast.error("Error al agregar el campista. Intenta de nuevo.");
@@ -113,6 +114,29 @@ function TablesAdmin() {
   return (
     <DashboardLayout>
       <DashboardNavbar />
+      {/* Tabla de Proyectos */}
+      <Card>
+        <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={3} sx={{ backgroundColor: '#C3ED09' }}>
+          <SoftTypography variant="h6" color='white'>Tabla de Padres</SoftTypography>
+          <SoftButton color="green" onClick={handleOpenDialog}>
+            Añadir
+          </SoftButton>
+        </SoftBox>
+        <SoftBox
+          sx={{
+            "& .MuiTableRow-root:not(:last-child)": {
+              "& td": {
+                borderBottom: ({ borders: { borderWidth, borderColor } }) =>
+                  `${borderWidth[1]} solid ${borderColor}`,
+              },
+            },
+          }}
+        >
+          <Table columns={prCols} rows={prRows} />
+
+        </SoftBox>
+
+      </Card>
       <SoftBox py={3}>
         {/* Tabla de Hijos Inscritos */}
         <SoftBox mb={3}>
@@ -140,26 +164,7 @@ function TablesAdmin() {
           </Card>
         </SoftBox>
 
-        {/* Tabla de Proyectos */}
-        <Card>
-          <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={3}>
-            <SoftTypography variant="h6">Projects table</SoftTypography>
-          </SoftBox>
-          <SoftBox
-            sx={{
-              "& .MuiTableRow-root:not(:last-child)": {
-                "& td": {
-                  borderBottom: ({ borders: { borderWidth, borderColor } }) =>
-                    `${borderWidth[1]} solid ${borderColor}`,
-                },
-              },
-            }}
-          >
-            <Table columns={prCols} rows={prRows} />
 
-          </SoftBox>
-
-        </Card>
       </SoftBox>
       <FormDialog
         open={openDialog}

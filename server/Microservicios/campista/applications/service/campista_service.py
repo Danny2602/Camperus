@@ -3,16 +3,21 @@ from Microservicios.campista.domain.repositories.campista_port import CampistaPo
 from Microservicios.tutor.domain.repositories.padre_port import PadrePort
 from Microservicios.tutor.applications.service.padre_service import PadreService
 class CampistaService:
-    def __init__(self,campista_repository:CampistaPort,Padre_repository:PadreService):
+    def __init__(self,campista_repository:CampistaPort,padre_repository:PadrePort):
         self.campista_repository=campista_repository
-        self.padre_service=Padre_repository
+        self.padre_service=padre_repository
     
     def get_all_campistas(self):
         return self.campista_repository.get_all()
     
     def create_campista(self,nombre,fecha_nacimiento,edad,direccion,estado,padre_id):
         try:
-            padre = self.padre_service.get_id_padre(padre_id)
+            # Si se proporciona padre_id, obtener el objeto padre
+            if padre_id is not None:
+                padre = self.padre_service.get_id(padre_id) 
+            else:
+                # Si no se proporciona padre_id, establecer padre como None
+                padre = None 
             
         except ValueError as e:
             raise ValueError(f"Error al crear campista: {e}")

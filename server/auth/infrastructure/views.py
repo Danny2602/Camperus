@@ -4,6 +4,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from auth.infrastructure.repositories.user_adapter import UserAdapter
 from auth.applications.services.user_service import UserService
+from Microservicios.tutor.applications.service.padre_service import PadreService
+from Microservicios.tutor.infrastructure.repositories.padre_adapter import PadreAdapter
 from auth.infrastructure.serializers import UserSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 
@@ -11,7 +13,6 @@ class RegistroView(APIView):
     def post(self, request, *args, **kwargs):
         adapter_user = UserAdapter()  # Implementación de la infraestructura
         servicio_user = UserService(adapter_user)  # Inyección del repositorio
-
         serializer = UserSerializer(data=request.data)
         if serializer.is_valid():
             servicio_user.create_user(
@@ -25,7 +26,7 @@ class LoginView(APIView):
     
     def post(self, request):
         user_adapter = UserAdapter()
-        user_service = UserService(user_adapter)
+        user_service = UserService(user_adapter, PadreAdapter())
 
         email = request.data.get('email')
         password = request.data.get('password')
@@ -36,17 +37,17 @@ class LoginView(APIView):
 
         try:
             # Autenticación del usuario
-            user, user_type = user_service.authenticate_user(email=email, password=password)
+            user, user_type,padre_id = user_service.authenticate_user(email=email, password=password)
             if user is None:
                 return Response({"error": "Credenciales inválidas"}, status=status.HTTP_401_UNAUTHORIZED)
 
             # Obtener tokens
             tokens = user_service.tokens_user(user)
-
             return Response({
                 "message": f"Inicio de sesión exitoso como {user_type}",
                 "tokens": tokens,
-                "user_type": user_type
+                "user_type": user_type,
+                "padre_id": padre_id
             }, status=status.HTTP_200_OK)
         
         except ValueError as e:

@@ -16,13 +16,14 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin }) => {
         { value: "Baja", label: "Baja" },
         { value: "En espera", label: "En espera" },
     ];
+    const padreId = localStorage.getItem('user_id');
     const [formData, setFormData] = useState({
         nombre: "",
         fecha_nacimiento: "",
         edad: "",
         direccion: "",
         estado: isAdmin ? "" : "En espera", // Establecer estado por defecto
-
+        padre_id: isAdmin ? null : padreId
     });
 
     useEffect(() => {
@@ -33,7 +34,7 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin }) => {
                 edad: campistaData.edad,
                 direccion: campistaData.direccion,
                 estado: campistaData.estado || (isAdmin ? "" : "En espera"),
-
+                padre_id: campistaData.padre_id || (isAdmin ? null : padreId) // Restablece padre_id
             });
         } else {
             setFormData({
@@ -42,6 +43,7 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin }) => {
                 edad: "",
                 direccion: "",
                 estado: isAdmin ? "" : "En espera",
+                padre_id: isAdmin ? null : padreId // Restablece padre_id
 
             });
         }

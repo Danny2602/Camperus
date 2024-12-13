@@ -14,6 +14,17 @@ export const getCampistas = async () => {
     }
 };
 
+// Función para realizar una solicitud GET
+export const getCampistasId = async (padreId) => {
+    try {
+        const response = await axios.get(API_URL + `padre/${padreId}/`); // Llama al endpoint con método GET
+        return response.data; // Devuelve la lista de campistas
+    } catch (error) {
+        console.error('Error al obtener los campistas:', error);
+        throw error.response?.data || 'Error al obtener los campistas'; // Manejo de errores
+    }
+};
+
 // Función para realizar una solicitud POST
 export const postCampista = async (CampistaData) => {
     try {
