@@ -1,11 +1,20 @@
-class CampistaPort:
+from abc import ABC, abstractmethod
+class CampistaPort (ABC):
+    @abstractmethod
     def get_all(self):
         raise NotImplementedError
+    @abstractmethod
     def save_campista(self,campista):
         raise NotImplementedError
+    @abstractmethod
     def get_id(self, id):
         raise NotImplementedError
+    @abstractmethod
     def delete_id(self, id):
         raise NotImplementedError
+    @abstractmethod
     def update(self, campista):
+        raise NotImplementedError
+    @abstractmethod
+    def get_by_padre_id(self, padre_id):
         raise NotImplementedError

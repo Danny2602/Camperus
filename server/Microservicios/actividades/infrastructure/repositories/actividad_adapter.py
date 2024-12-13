@@ -12,3 +12,19 @@ class ActividadAdapter(ActividadPort):
             descripcion=actividad.descripcion
         )
         actividades_db.save()
+    def delete_id(self,id):
+        actividades_db=actividadesdb.objects.get(id=id)
+        actividades_db.delete()
+
+    def get_id(self, id):
+        return actividadesdb.objects.get(id=id)
+
+    def update(self, actividad):
+        actividad_id=actividadesdb.objects.get(id=actividad.id)
+        
+        actividad_id.nombre=actividad.nombre
+        actividad_id.fecha=actividad.fecha
+        actividad_id.hora=actividad.hora
+        actividad_id.lugar=actividad.lugar
+        actividad_id.descripcion=actividad.descripcion
+        actividad_id.save()

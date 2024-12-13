@@ -15,7 +15,7 @@ class PadreView(APIView):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.padre_service = PadreService(PadreAdapter(), UserService(UserAdapter()))
+        self.padre_service = PadreService(PadreAdapter(), UserService(UserAdapter(),PadreAdapter()))
   
 
     def get_queryset(self):

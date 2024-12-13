@@ -40,6 +40,11 @@ function SignIn() {
       localStorage.setItem('access_token', data.access);
       localStorage.setItem('refresh_token', data.refresh);
       localStorage.setItem('user_type', data.user_type);
+      if (data.padre_id === null) {
+        localStorage.setItem('user_id', null);
+      } else {
+        localStorage.setItem('user_id', data.padre_id.id);
+      }
       toast.success('Inicio de sesión exitoso!');
 
       // Redirigir según el tipo de usuario

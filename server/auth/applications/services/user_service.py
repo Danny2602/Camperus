@@ -1,11 +1,13 @@
 from auth.domain.entities.user_model import User
 from auth.domain.repositories.user_port import UserPort
+from Microservicios.tutor.domain.repositories.padre_port import PadrePort
 #libreria manejo de tokens de refresco de django resframework
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth.hashers import make_password
 class UserService:
-    def __init__(self,user_repository:UserPort):
+    def __init__(self,user_repository:UserPort,padre_repository:PadrePort):
         self.user_repository=user_repository
+        self.padre_repository=padre_repository
     
     def create_user(self,email,password):
         hashed_password=make_password(password)
@@ -25,9 +27,10 @@ class UserService:
         if user is None:
             raise ValueError("Credenciales invalidas")
         # Determinar el tipo de usuario 
+        padre_id=self.padre_repository.get_by_email(email)
         user_type = "administrador" if user.is_superuser else "padre"
 
-        return user,user_type
+        return user,user_type,padre_id
     
     def tokens_user(self,user):
         # Genera y devuelve los tokens usando JWT

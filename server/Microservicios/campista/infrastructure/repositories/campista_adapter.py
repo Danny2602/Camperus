@@ -11,9 +11,11 @@ class CampistaAdapter(CampistaPort):
             fecha_nacimiento=campista.fecha_nacimiento,
             edad=campista.edad,
             direccion=campista.direccion,
-            estado=campista.estado
+            estado=campista.estado,
+            padre=campista.padre,
         )
         campista_db.save()
+        return campista_db
     
     def delete_id(self, id):
         campista_db=campistadb.objects.get(id=id)
@@ -22,6 +24,9 @@ class CampistaAdapter(CampistaPort):
     def get_id(self, id):
         return campistadb.objects.get(id=id)
     
+    def get_by_padre_id(self, padre_id):
+        return campistadb.objects.filter(padre__id=padre_id)
+
     def update(self, campista):
         campista_id=campistadb.objects.get(id=campista.id)
 
