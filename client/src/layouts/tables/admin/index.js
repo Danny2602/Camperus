@@ -269,13 +269,7 @@ function TablesAdmin() {
               }}
             >
               <Table columns={columnsData} rows={rowsData} />
-              <DataGrid
-                rows={rowsData}
-                columns={columnsData}
-                pageSize={5}
-                rowsPerPageOptions={[5, 10, 15]}
-                autoHeight
-              />
+
             </SoftBox>
           </Card>
         </SoftBox>
