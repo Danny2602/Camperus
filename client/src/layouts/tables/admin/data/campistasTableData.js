@@ -99,7 +99,7 @@ const campistaTableData = (campistas, onEdit, onDelete) => {
 
   const rows = campistas.map(campista => {
 
-    const { id, nombre, edad, direccion, estado, fecha_nacimiento } = campista; // Ajusta los nombres de acuerdo a la API
+    const { nombre, edad, direccion, estado, fecha_nacimiento } = campista; // Ajusta los nombres de acuerdo a la API
     const { color, badgeContent } = getStatusColor(estado); // Asegúrate de que `estado` coincida con el que usas en `getStatusColor`
 
     return {
@@ -108,6 +108,9 @@ const campistaTableData = (campistas, onEdit, onDelete) => {
       // function: <Function job={null} org={null} />, // Asigna `null` si no tienes trabajo u organización
       edad: <SoftTypography variant="caption" color="secondary" fontWeight="medium">
         {edad} años
+      </SoftTypography>,
+      direccion: <SoftTypography variant="caption" color="secondary" fontWeight="medium">
+        {direccion}
       </SoftTypography>,
       estado: (
         <SoftBadge variant="gradient" badgeContent={badgeContent} color={color} size="xs" container />
@@ -127,6 +130,7 @@ const campistaTableData = (campistas, onEdit, onDelete) => {
     columns: [
       { name: "nombre", align: "left" },
       { name: "edad", align: "left" },
+      { name: "direccion", align: "left" },
       { name: "estado", align: "center" }, // Cambié "status" a "estado"
       { name: "fecha_nacimiento", align: "center" },
       { name: "action", align: "center" },

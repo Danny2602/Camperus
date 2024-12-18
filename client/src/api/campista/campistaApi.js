@@ -4,7 +4,7 @@ const API_URL = API_BASE_URL + 'campista/'; // Asegúrate de que esta URL sea co
 
 
 // Función para realizar una solicitud GET
-export const getCampistas = async () => {
+const getCampistas = async () => {
     try {
         const response = await axios.get(API_URL); // Llama al endpoint con método GET
         return response.data; // Devuelve la lista de campistas
@@ -15,7 +15,7 @@ export const getCampistas = async () => {
 };
 
 // Función para realizar una solicitud GET
-export const getCampistasId = async (padreId) => {
+const getCampistasId = async (padreId) => {
     try {
         const response = await axios.get(API_URL + `padre/${padreId}/`); // Llama al endpoint con método GET
         return response.data; // Devuelve la lista de campistas
@@ -26,7 +26,7 @@ export const getCampistasId = async (padreId) => {
 };
 
 // Función para realizar una solicitud POST
-export const postCampista = async (CampistaData) => {
+const postCampista = async (CampistaData) => {
     try {
         const response = await axios.post(API_URL, CampistaData); // Llama al endpoint con método POST
         return response.data; // Devuelve la respuesta del servidor
@@ -36,7 +36,7 @@ export const postCampista = async (CampistaData) => {
     }
 };
 // Función para realizar una solicitud PUT
-export const updateCampista = async (id, campistaData) => {
+const updateCampista = async (id, campistaData) => {
     try {
         const response = await axios.put(`${API_URL}${id}/`, campistaData); // Llama al endpoint con método PUT
         return response.data; // Devuelve la respuesta del servidor
@@ -47,7 +47,7 @@ export const updateCampista = async (id, campistaData) => {
 };
 
 // Función para realizar una solicitud DELETE
-export const deleteCampista = async (id) => {
+const deleteCampista = async (id) => {
     try {
         const response = await axios.delete(`${API_URL}${id}/`); // Llama al endpoint con método DELETE
         return response.data; // Devuelve la respuesta del servidor
@@ -55,4 +55,13 @@ export const deleteCampista = async (id) => {
         console.error('Error al eliminar el campista:', error);
         throw error.response?.data || 'Error al eliminar el campista'; // Manejo de errores
     }
+};
+
+// Exportamos las funciones para usarlas en otros componentes
+export {
+    getCampistas,
+    getCampistasId,
+    postCampista,
+    updateCampista,
+    deleteCampista
 };
