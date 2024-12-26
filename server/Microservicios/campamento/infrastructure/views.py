@@ -2,7 +2,7 @@ from typing import Any
 from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from Microservicios.campamento.infrastructure.serializers import CampamentoSerializador, GrupoSerializer
+from Microservicios.campamento.infrastructure.serializers import CampamentoSerializer, GrupoSerializer
 
 from Microservicios.campamento.infrastructure.repositories.campamento_adapter import CampamentoAdapter
 from Microservicios.campamento.applications.service.campamento_service import CampamentoService
@@ -11,7 +11,7 @@ from Microservicios.campamento.applications.service.grupo_service import GrupoSe
 from Microservicios.campamento.infrastructure.repositories.grupo_adapter import GrupoAdapter
 
 class CampamentoView(generics.ListAPIView):
-    serializer_class=CampamentoSerializador
+    serializer_class=CampamentoSerializer
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.campamento_service=CampamentoService(CampamentoAdapter())

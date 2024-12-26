@@ -44,7 +44,8 @@ INSTALLED_APPS = [
     'Microservicios.campamento.infrastructure.apps.CampamentoInfraConfig',
     'Microservicios.actividades.infrastructure.apps.ActividadesInfraConfig',
     'Microservicios.comportamiento.infrastructure.apps.ComportamientoInfraConfig',
-    'Microservicios.campista.infrastructure.apps.CampistaInfraConfig'
+    'Microservicios.campista.infrastructure.apps.CampistaInfraConfig',
+    'Microservicios.trabajador.infrastructure.apps.TrabajadorInfraConfig',
 ]
 
 MIDDLEWARE = [
