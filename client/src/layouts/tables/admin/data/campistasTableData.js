@@ -96,43 +96,57 @@ function Author({ image, name, email }) {
 
 // Cambia esta parte para que use datos de la API
 const campistaTableData = (campistas, onEdit, onDelete) => {
-
   const rows = campistas.map(campista => {
-
-    const { id, nombre, edad, direccion, estado, fecha_nacimiento } = campista; // Ajusta los nombres de acuerdo a la API
-    const { color, badgeContent } = getStatusColor(estado); // Asegúrate de que `estado` coincida con el que usas en `getStatusColor`
+    const { id, nombre, edad, direccion, estado, fecha_nacimiento } = campista;
+    console.log(campista);
+    const { color, badgeContent } = getStatusColor(estado);
 
     return {
-
-      nombre: <Author image={null} name={nombre} email={null} />, // Usa los datos de la API para la imagen y el correo
-      // function: <Function job={null} org={null} />, // Asigna `null` si no tienes trabajo u organización
-      edad: <SoftTypography variant="caption" color="secondary" fontWeight="medium">
-        {edad} años
-      </SoftTypography>,
+      id: id,
+      nombre: <Author image={null} name={nombre} email={null} />,
+      edad: (
+        <SoftTypography variant="caption" color="secondary" fontWeight="medium">
+          {edad} años
+        </SoftTypography>
+      ),
+      direccion: (
+        <SoftTypography variant="caption" color="secondary" fontWeight="medium">
+          {direccion}
+        </SoftTypography>
+      ),
       estado: (
         <SoftBadge variant="gradient" badgeContent={badgeContent} color={color} size="xs" container />
       ),
       fecha_nacimiento: (
         <SoftTypography variant="caption" color="secondary" fontWeight="medium">
-          {fecha_nacimiento} {/* Cambia esto si tu API devuelve un formato diferente */}
+          {fecha_nacimiento}
         </SoftTypography>
       ),
-
-      action: <ActionMenu onEdit={onEdit} campista={campista} onDelete={onDelete} />, // Pasa la función onEdit y onDelete
-
+      action: <ActionMenu onEdit={onEdit} campista={campista} onDelete={onDelete} />,
     };
   });
 
-  return {
-    columns: [
-      { name: "nombre", align: "left" },
-      { name: "edad", align: "left" },
-      { name: "estado", align: "center" }, // Cambié "status" a "estado"
-      { name: "fecha_nacimiento", align: "center" },
-      { name: "action", align: "center" },
-    ],
-    rows,
-  };
-};
+  const columns = [
+    { field: "nombre", headerName: "Nombre", flex: 2, renderCell: (params) => params.value },
+    { field: "edad", headerName: "Edad", flex: 2, renderCell: (params) => params.value },
+    { field: "direccion", headerName: "Dirección", flex: 2, renderCell: (params) => params.value },
+    {
+      field: "estado",
+      headerName: "Estado",
+      flex: 2,
+      sortable: false,
+      renderCell: (params) => params.value
+    },
+    { field: "fecha_nacimiento", headerName: "Fecha de Nacimiento", flex: 2, renderCell: (params) => params.value },
+    {
+      field: "action",
+      headerName: "Acciones",
+      flex: 2,
+      sortable: false,
+      renderCell: (params) => params.value
+    },
+  ];
 
+  return { columns, rows };
+};
 export default campistaTableData;

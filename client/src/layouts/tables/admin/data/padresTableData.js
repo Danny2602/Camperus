@@ -2,23 +2,19 @@
 // @mui material components
 import Icon from "@mui/material/Icon";
 import React, { useState } from "react";
+import { DataGrid, GridToolbar, esEs } from '@mui/x-data-grid';
 // Soft UI Dashboard React components
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
-import SoftProgress from "components/SoftProgress";
-
-// Images
-import logoSpotify from "assets/images/small-logos/logo-spotify.svg";
-import logoInvesion from "assets/images/small-logos/logo-invision.svg";
-import logoJira from "assets/images/small-logos/logo-jira.svg";
-import logoSlack from "assets/images/small-logos/logo-slack.svg";
-import logoWebDev from "assets/images/small-logos/logo-webdev.svg";
-import logoXD from "assets/images/small-logos/logo-xd.svg";
-
+import SoftAvatar from "components/SoftAvatar";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
+
+import { CustomDataGrid } from "components/datagrid";
+import { AlignHorizontalLeft } from "@mui/icons-material";
+
 // Componente para el menú de acciones
-const ActionMenu = () => {
+const ActionMenu = ({ onEdit, padre, onDelete }) => {
   const [menu, setMenu] = useState(null);
 
   const openMenu = ({ currentTarget }) => setMenu(currentTarget);
@@ -39,9 +35,8 @@ const ActionMenu = () => {
       open={Boolean(menu)}
       onClose={closeMenu}
     >
-      <MenuItem onClick={closeMenu}>Action</MenuItem>
-      <MenuItem onClick={closeMenu}>Another action</MenuItem>
-      <MenuItem onClick={closeMenu}>Something else</MenuItem>
+      <MenuItem onClick={() => { closeMenu(); onEdit(padre); }}>Editar</MenuItem>
+      <MenuItem onClick={() => { closeMenu(); onDelete(padre.id); }}>Eliminar</MenuItem>
     </Menu>
   );
 
@@ -54,95 +49,61 @@ const ActionMenu = () => {
     </SoftBox>
   );
 };
-function Completion({ value, color }) {
+
+function Author({ image, name, email }) {
   return (
-    <SoftBox display="flex" alignItems="center">
-      <SoftTypography variant="caption" color="text" fontWeight="medium">
-        {value}%&nbsp;
-      </SoftTypography>
-      <SoftBox width="8rem">
-        <SoftProgress value={value} color={color} variant="gradient" label={false} />
+    <SoftBox display="flex" alignItems="center" px={1} py={0.5}>
+      <SoftBox mr={2}>
+        <SoftAvatar src={image} alt={name} size="sm" variant="rounded" />
+      </SoftBox>
+      <SoftBox display="flex" flexDirection="column">
+        <SoftTypography variant="button" fontWeight="medium">
+          {name}
+        </SoftTypography>
+        <SoftTypography variant="caption" color="secondary">
+          {email}
+        </SoftTypography>
       </SoftBox>
     </SoftBox>
   );
 }
 
+const padresTableData = (padres, onEdit, onDelete) => {
+  const rows = padres.map(padre => {
+    const { id, nombre, apellido, tlf, email } = padre;
+    const pard = nombre + ' ' + apellido;
 
-
-
-
-
-const padresTableData = {
-  columns: [
-    { name: "project", align: "left" },
-    { name: "budget", align: "left" },
-    { name: "status", align: "left" },
-    { name: "completion", align: "center" },
-    { name: "action", align: "center" },
-  ],
-
-  rows: [
-    {
-      project: [logoSpotify, "Spotift"],
-      budget: (
-        <SoftTypography variant="button" color="text" fontWeight="medium">
-          $2,500
-        </SoftTypography>
-      ),
-      status: (
+    return {
+      id: id,
+      nombre: <Author image={null} name={pard} email={email} />,
+      telefono: (
         <SoftTypography variant="caption" color="text" fontWeight="medium">
-          working
+          {tlf}
         </SoftTypography>
       ),
-      completion: <Completion value={60} color="info" />,
-      action: <ActionMenu />,
+      email: (
+        <SoftTypography variant="caption" color="secondary" fontWeight="medium">
+          {email}
+        </SoftTypography>
+      ),
+      action: <ActionMenu onEdit={onEdit} padre={padre} onDelete={onDelete} />,
+    };
+  });
+
+  const columns = [
+    { field: "nombre", headerName: "Nombre", flex: 2, renderCell: (params) => params.value },
+    { field: "telefono", headerName: "Teléfono", flex: 2, renderCell: (params) => params.value },
+    { field: "email", headerName: "Email", flex: 2, renderCell: (params) => params.value },
+    {
+      field: "action",
+      headerName: "Acciones",
+      flex: 2,
+      sortable: false,
+      renderCell: (params) => params.value,
     },
-    {
-      project: [logoInvesion, "Invesion"],
-      budget: (
-        <SoftTypography variant="button" color="text" fontWeight="medium">
-          $5,000
-        </SoftTypography>
-      ),
-      status: (
-        <SoftTypography variant="caption" color="text" fontWeight="medium">
-          done
-        </SoftTypography>
-      ),
-      completion: <Completion value={100} color="success" />,
-      action: <ActionMenu />,
-    },
-    {
-      project: [logoJira, "Jira"],
-      budget: (
-        <SoftTypography variant="button" color="text" fontWeight="medium">
-          $3,400
-        </SoftTypography>
-      ),
-      status: (
-        <SoftTypography variant="caption" color="text" fontWeight="medium">
-          canceled
-        </SoftTypography>
-      ),
-      completion: <Completion value={30} color="error" />,
-      action: <ActionMenu />,
-    },
-    {
-      project: [logoSlack, "Slack"],
-      budget: (
-        <SoftTypography variant="button" color="text" fontWeight="medium">
-          $1,400
-        </SoftTypography>
-      ),
-      status: (
-        <SoftTypography variant="caption" color="text" fontWeight="medium">
-          canceled
-        </SoftTypography>
-      ),
-      completion: <Completion value={0} color="error" />,
-      action: <ActionMenu />,
-    }
-  ],
+  ];
+
+  return { columns, rows };
 };
 
 export default padresTableData;

@@ -4,4 +4,4 @@ class PadreSerializer(serializers.ModelSerializer):
     
     class Meta:
         model=padresdb
-        fields=['nombre','apellido','email','tlf']
+        fields=['id','nombre','apellido','email','tlf']
