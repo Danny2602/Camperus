@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Card from "@mui/material/Card";
-import { DataGrid } from "@mui/x-data-grid";
+import { DataGrid, GridToolbar, GRID_DEFAULT_LOCALE_TEXT } from "@mui/x-data-grid";
+import { CustomDataGrid } from "components/datagrid";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
@@ -20,9 +21,10 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { colors } from "@mui/material";
 
+
 function TablesAdmin() {
 
-  const { columns: prCols, rows: prRows } = padresTableData;
+
 
 
   // Estados
@@ -67,43 +69,6 @@ function TablesAdmin() {
       toast.error("Error al obtener los campistas");
     }
   };
-  // Columnas para DataGrid
-  const campistasColumns = [
-    { field: "id", headerName: "ID", width: 70 },
-    { field: "nombre", headerName: "Nombre", width: 200 },
-    { field: "edad", headerName: "Edad", width: 100 },
-    { field: "estado", headerName: "Estado", width: 100 },
-    {
-      field: "accion", headerName: "Acción", width: 150, renderCell: (params) => (
-        <>
-          <SoftButton color="info" onClick={() => handleEditCampista(params.row)}>
-            Editar
-          </SoftButton>
-          <SoftButton color="error" onClick={() => handleDeleteCampista(params.row.id)}>
-            Eliminar
-          </SoftButton>
-        </>
-      )
-    },
-  ];
-
-  const padresColumns = [
-    { field: "id", headerName: "ID", width: 70 },
-    { field: "nombre", headerName: "Nombre", width: 200 },
-    { field: "telefono", headerName: "Teléfono", width: 150 },
-    {
-      field: "accion", headerName: "Acción", width: 150, renderCell: (params) => (
-        <>
-          <SoftButton color="info" onClick={() => handleEditPadre(params.row)}>
-            Editar
-          </SoftButton>
-          <SoftButton color="error" onClick={() => handleDeletePadre(params.row.id)}>
-            Eliminar
-          </SoftButton>
-        </>
-      )
-    },
-  ];
 
 
   const handleDeletePadre = async (id) => {
@@ -241,7 +206,10 @@ function TablesAdmin() {
             },
           }}
         >
-          <Table columns={columnsDataPadre} rows={rowsDataPadre} />
+          <CustomDataGrid
+            rows={rowsDataPadre}
+            columns={columnsDataPadre}
+          />
 
         </SoftBox>
 
@@ -268,7 +236,12 @@ function TablesAdmin() {
                 },
               }}
             >
-              <Table columns={columnsData} rows={rowsData} />
+              <CustomDataGrid
+                rows={rowsData}
+                columns={columnsData}
+              />
+
+
 
             </SoftBox>
           </Card>
