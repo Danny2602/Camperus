@@ -6,34 +6,39 @@ from Microservicios.campista.infrastructure.serializers import CampistaSerializa
 from Microservicios.campista.applications.service.campista_service import CampistaService
 from Microservicios.campista.infrastructure.repositories.campista_adapter import CampistaAdapter
 from Microservicios.tutor.infrastructure.repositories.padre_adapter import PadreAdapter
+from Microservicios.campista.applications.service.campista_service_drive import CampistaServiceDrive
+from Microservicios.campista.infrastructure.repositories.campista_drive_adapter import DriveAdapter
 class CampistaView(generics.ListCreateAPIView):
     serializer_class=CampistaSerializador
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         
-        self.campista_service = CampistaService(CampistaAdapter(),PadreAdapter())
+        drive_adapter = DriveAdapter()
+        campista_service_drive = CampistaServiceDrive(drive_adapter)
+        self.campista_service = CampistaService(CampistaAdapter(), PadreAdapter(), campista_service_drive)
+
         
     def get_queryset(self):
         return self.campista_service.get_all_campistas()
     
     def post(self, request, *args, **kwargs):
-        data=request.data
+        data = request.data
         nombre = data.get('nombre')
         fecha_nacimiento = data.get('fecha_nacimiento')
         edad = data.get('edad')
         direccion = data.get('direccion')
         estado = data.get('estado')
         padre_id = data.get('padre_id')
+        imagen = request.FILES.get('imagen')
+        
         try:
             # Llamada al servicio que contiene la lógica de negocio
-            self.campista_service.create_campista(nombre,fecha_nacimiento,edad,direccion,estado,padre_id)
-            return Response({"mensaje": "Campista creado con éxito"}, status=status.HTTP_201_CREATED)
-        
+            campista = self.campista_service.create_campista(nombre, fecha_nacimiento, edad, direccion, estado, padre_id, imagen)
+            serializer = self.serializer_class(campista)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
         except ValueError as e:
             # Captura el ValueError y devuelve un mensaje de error como respuesta
-            
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
-
     def get(self, request, id=None, padre_id=None, **kwargs):
         if id:
             try:

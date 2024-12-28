@@ -23,7 +23,8 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin }) => {
         edad: "",
         direccion: "",
         estado: isAdmin ? "" : "En espera", // Establecer estado por defecto
-        padre_id: isAdmin ? null : padreId
+        padre_id: isAdmin ? null : padreId,
+        imagen: null
     });
 
     useEffect(() => {
@@ -34,7 +35,8 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin }) => {
                 edad: campistaData.edad,
                 direccion: campistaData.direccion,
                 estado: campistaData.estado || (isAdmin ? "" : "En espera"),
-                padre_id: campistaData.padre_id || (isAdmin ? null : padreId) // Restablece padre_id
+                padre_id: campistaData.padre_id || (isAdmin ? null : padreId), // Restablece padre_id
+                imagen: null
             });
         } else {
             setFormData({
@@ -43,29 +45,48 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin }) => {
                 edad: "",
                 direccion: "",
                 estado: isAdmin ? "" : "En espera",
-                padre_id: isAdmin ? null : padreId // Restablece padre_id
-
+                padre_id: isAdmin ? null : padreId, // Restablece padre_id
+                imagen: null
             });
         }
     }, [campistaData]);
 
     const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData({ ...formData, [name]: value });
+        const { name, value, files } = e.target;
+        if (name === 'imagen') {
+            setFormData({
+                ...formData,
+                imagen: files[0]
+            });
+        } else {
+            setFormData({
+                ...formData,
+                [name]: value
+            });
+        }
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
+            // Crear un objeto FormData solo para la imagen
+            const data = new FormData();
+            if (formData.imagen) {
+                data.append('imagen', formData.imagen);
+            }
 
-            onSave(formData);
+            // Llamar a onSave con el objeto FormData para manejar la subida de la imagen
+            await onSave({ ...formData, imagen: data.get('imagen') });
+
+            // Restablecer el formulario
             setFormData({
                 nombre: "",
                 fecha_nacimiento: "",
                 edad: "",
                 direccion: "",
                 estado: "",
-
+                // padre_id: formData.padre_id, // Mantén el padre_id en el estado
+                imagen: null
             });
             onClose();
         } catch (error) {
@@ -112,6 +133,10 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin }) => {
                     onChange={handleChange}
                     required
                 />
+            </SoftBox>
+            <SoftBox mb={2}>
+                <label>Imagen:</label>
+                <SoftInput type="file" name="imagen" onChange={handleChange} />
             </SoftBox>
             <SoftBox mb={2}>
                 <SoftTypography component="label" variant="caption" fontWeight="bold">

@@ -59,12 +59,9 @@ function TablesAdmin() {
     try {
       const campistas = await getCampistas(); // Llama a tu API para obtener los datos
       setCampistas(campistas); // Guarda los campistas en el estado
-
       const tableData = campistaTableData(campistas, handleEditCampista, handleDeleteCampista); // Genera los datos de la tabla // Genera los datos de la tabla
-
       setColumnsData(tableData.columns); // Establece las columnas en el estado
       setRowsData(tableData.rows); // Establece las filas en el estado
-
     } catch (error) {
       toast.error("Error al obtener los campistas");
     }
@@ -162,9 +159,8 @@ function TablesAdmin() {
       // Lógica para actualizar el campista existente
       try {
         const updatedCampista = await updateCampista(selectedCampista.id, newCampista); // Llama a la API para actualizar
-        console.log(selectedCampista.id);
         const updatedRows = rowsData.map(row =>
-          row.nombre.props.name === selectedCampista.nombre ? updatedCampista : row
+          row.id === selectedCampista.id ? { ...row, ...updatedCampista } : row
         );
         setRowsData(updatedRows);
         toast.success("Campista actualizado exitosamente!");

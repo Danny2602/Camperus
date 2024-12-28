@@ -1,5 +1,6 @@
 from Microservicios.campista.domain.repositories.campista_port import CampistaPort
 from Microservicios.campista.infrastructure.models import campistadb
+from Microservicios.campista.domain.repositories.drive_port import DrivePort
 
 class CampistaAdapter(CampistaPort):
     def get_all(self):
@@ -12,7 +13,9 @@ class CampistaAdapter(CampistaPort):
             edad=campista.edad,
             direccion=campista.direccion,
             estado=campista.estado,
+            imagen_url=campista.imagen_url ,
             padre=campista.padre,
+
         )
         campista_db.save()
         return campista_db

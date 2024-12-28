@@ -7,3 +7,4 @@ class campistadb(models.Model):
     direccion=models.TextField()
     estado=models.CharField(max_length=20)
     padre = models.ForeignKey(padresdb, on_delete=models.CASCADE, null=True)
+    imagen_url = models.URLField(max_length=200, null=True, blank=True)  # Nuevo campo para la URL de la imagen
