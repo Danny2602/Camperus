@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from Microservicios.campamento.infrastructure.models import campamentodb,grupodb
       
-class CampamentoSerializador(serializers.ModelSerializer):
+class CampamentoSerializer(serializers.ModelSerializer):
     class Meta:
         model=campamentodb
         fields=['nombre','ubicacion','fecha_inicio','fecha_fin']

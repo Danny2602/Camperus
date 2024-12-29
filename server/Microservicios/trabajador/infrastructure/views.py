@@ -1,0 +1,68 @@
+from typing import Any
+from rest_framework import generics, status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from Microservicios.trabajador.infrastructure.serializers import TrabajadorSerializer
+
+from Microservicios.trabajador.infrastructure.repositories.trabajador_adapter import TrabajadorAdapter
+from Microservicios.trabajador.applications.service.trabajador_service import TrabajadorService
+
+class TrabajadorView(generics.ListAPIView):
+    serializer_class=TrabajadorSerializer
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.trabajador_service=TrabajadorService(TrabajadorAdapter())
+
+    def get_queryset(self):
+        return self.trabajador_service.get_all_trabajadores()
+    
+    def post(self,request):
+        data=request.data
+        nombre = data.get('nombre')
+        telefono = data.get('telefono')
+        cargo = data.get('cargo')
+    
+        try:
+            self.trabajador_service.create_trabajador(nombre, telefono, cargo)
+            return Response({"mensaje": "Trabajador creado con exito"}, status = status.HTTP_201_CREATED)
+
+        except ValueError as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+    
+    def get(self, request, id=None, **kwargs):
+        if id:
+            try: 
+                trabajador = self.trabajador_service.get_id_trabajador(id)
+                return Response({
+                    "id": trabajador.id,
+                    "nombre": trabajador.nombre,
+                    "telefono": trabajador.telefono,
+                    "cargo": trabajador.cargo,
+                }, status=status.HTTP_200_OK)
+            except ValueError as e:
+                return Response({"error": str(e)}, status=status.HTTP_400_NOT_FOUND)
+        else:
+            trabajadores = self.get_queryset()
+            serializer = self.serializer_class(trabajadores, many=True)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def delete(self, request, id=None, **kwargs):
+        if id:
+            try: 
+                self.trabajador_service.delete_id_trabajador(id)
+                return Response({"mensaje": "Trabajador eliminado con exito"}, status=status.HTTP_204_NO_CONTENT)
+            except ValueError as e:
+                return Response({"error": str(e)}, status=status.HTTP_400_NO_FOUND)
+
+
+    def put(self, request, id):
+        data=request.data
+        nombre=data.get('nombre')
+        telefono=data.get('telefono')
+        cargo=data.get('cargo')
+
+        try: 
+            self.trabajador_service.update_id_trabajador(id, nombre, telefono, cargo)
+            return Response({"mensaje": "Trabajador actualizado con exito"}, status=status.HTTP_200_OK)
+        except ValueError as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)

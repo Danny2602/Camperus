@@ -2,14 +2,14 @@
 import logging
 from rest_framework import generics, status
 from rest_framework.response import Response
-from Microservicios.campista.infrastructure.serializers import CampistaSerializador
+from Microservicios.campista.infrastructure.serializers import CampistaSerializer
 from Microservicios.campista.applications.service.campista_service import CampistaService
 from Microservicios.campista.infrastructure.repositories.campista_adapter import CampistaAdapter
 from Microservicios.tutor.infrastructure.repositories.padre_adapter import PadreAdapter
 from Microservicios.campista.applications.service.campista_service_drive import CampistaServiceDrive
 from Microservicios.campista.infrastructure.repositories.campista_drive_adapter import DriveAdapter
 class CampistaView(generics.ListCreateAPIView):
-    serializer_class=CampistaSerializador
+    serializer_class=CampistaSerializer
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         
