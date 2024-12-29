@@ -75,20 +75,20 @@ class CampistaView(generics.ListCreateAPIView):
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_400_NOT_FOUND)
     
-    def put(self,request,id):
-        data=request.data
+    def put(self, request, id):
+        data = request.data
         nombre = data.get('nombre')
         fecha_nacimiento = data.get('fecha_nacimiento')
         edad = data.get('edad')
         direccion = data.get('direccion')
         estado = data.get('estado')
-        
+        padre_id = data.get('padre_id')
+        imagen = request.FILES.get('imagen')
+
         try:
             # Llamada al servicio que contiene la lógica de negocio
-            self.campista_service.update_id_campista(id,nombre, fecha_nacimiento, edad, direccion, estado)
+            self.campista_service.update_id_campista(id, nombre, fecha_nacimiento, edad, direccion, estado, padre_id, imagen)
             return Response({"mensaje": "Campista actualizado"}, status=status.HTTP_200_OK)
-        
         except ValueError as e:
             # Captura el ValueError y devuelve un mensaje de error como respuesta
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
-

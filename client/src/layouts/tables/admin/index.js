@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from "react";
 import Card from "@mui/material/Card";
-import { DataGrid, GridToolbar, GRID_DEFAULT_LOCALE_TEXT } from "@mui/x-data-grid";
 import { CustomDataGrid } from "components/datagrid";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
 import Footer from "examples/Footer";
-import Table from "components/Tables/Table";
 
+import IconButton from "@mui/material/IconButton";
+import RefreshIcon from "@mui/icons-material/Refresh";
 import SoftButton from "components/SoftButton";
 import FormDialog from "layouts/modals/Campista";
 import PadreModal from "layouts/modals/Padre";
@@ -181,6 +181,14 @@ function TablesAdmin() {
     setOpenDialog(false);
     fetchCampistas();  // Cierra el modal
   };
+
+  const handleRefresh = () => {
+    fetchPadres();
+  };
+  const handleRefreshCampista = () => {
+    fetchCampistas();
+  };
+
   return (
     <DashboardLayout>
       <DashboardNavbar />
@@ -188,9 +196,14 @@ function TablesAdmin() {
       <Card>
         <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={3} sx={{ backgroundColor: '#C3ED09' }}>
           <SoftTypography variant="h6" color='white'>Tabla de Padres</SoftTypography>
-          <SoftButton color="green" onClick={handleOpenDialogPadre}>
-            Añadir
-          </SoftButton>
+          <SoftBox display="flex" alignItems="center">
+            <IconButton color="inherit" onClick={handleRefresh}>
+              <RefreshIcon />
+            </IconButton>
+            <SoftButton color="green" onClick={handleOpenDialogPadre}>
+              Añadir
+            </SoftButton>
+          </SoftBox>
         </SoftBox>
         <SoftBox
           sx={{
@@ -218,9 +231,14 @@ function TablesAdmin() {
               <SoftTypography variant="h6" color='white'>
                 Hijos Inscritos  ({rowsData ? rowsData.length : 0})
               </SoftTypography>
-              <SoftButton color="green" onClick={handleOpenDialog}>
-                Añadir
-              </SoftButton>
+              <SoftBox display="flex" alignItems="center">
+                <IconButton color="inherit" onClick={handleRefreshCampista}>
+                  <RefreshIcon color="white" />
+                </IconButton>
+                <SoftButton color="green" onClick={handleOpenDialog}>
+                  Añadir
+                </SoftButton>
+              </SoftBox>
             </SoftBox>
             <SoftBox
               sx={{
@@ -251,7 +269,7 @@ function TablesAdmin() {
         onSave={handleSaveCampista}
         campistaData={selectedCampista} // Pasa los datos del campista si es necesario
         isAdmin={true}
-
+        padres={padres}
       />
       <PadreModal
         open={openDialogPadre}

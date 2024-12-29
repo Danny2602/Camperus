@@ -57,13 +57,33 @@ class CampistaService:
         
         self.campista_repository.delete_id(id)
 
-    def update_id_campista(self,id,nombre,fecha_nacimiento,edad,direccion,estado):
-        campista_id=self.campista_repository.get_id(id)
+    def update_id_campista(self, id, nombre, fecha_nacimiento, edad, direccion, estado, padre_id, imagen=None):
+        campista_id = self.campista_repository.get_id(id)
         if not campista_id:
             raise ValueError("Campista no encontrado")
-        campista_id.nombre=nombre
-        campista_id.fecha_nacimiento=fecha_nacimiento
-        campista_id.edad=edad
-        campista_id.direccion=direccion
-        campista_id.estado=estado
+
+        # Actualizar la imagen si se proporciona una nueva
+        if imagen:
+            # Eliminar la imagen antigua si existe
+            if campista_id.imagen_url:
+                old_file_id = campista_id.imagen_url.split('id=')[-1]
+                self.campista_service_drive.delete_image_from_drive(old_file_id)
+
+            # Subir la nueva imagen
+            with tempfile.NamedTemporaryFile(delete=False) as temp_file:
+                for chunk in imagen.chunks():
+                    temp_file.write(chunk)
+                temp_file_path = temp_file.name
+            new_imagen_url = self.campista_service_drive.upload_image_to_drive(temp_file_path)
+            os.remove(temp_file_path)  # Eliminar el archivo temporal después de subirlo
+        else:
+            new_imagen_url = campista_id.imagen_url
+
+        campista_id.nombre = nombre
+        campista_id.fecha_nacimiento = fecha_nacimiento
+        campista_id.edad = edad
+        campista_id.direccion = direccion
+        campista_id.estado = estado
+        campista_id.imagen_url = new_imagen_url
+        campista_id.padre_id = padre_id
         self.campista_repository.update(campista_id)
