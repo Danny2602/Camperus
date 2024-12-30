@@ -6,10 +6,11 @@ import SoftTypography from "components/SoftTypography";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CustomModal from "components/modal/FormDialog";
-import { grey } from "@mui/material/colors";
+import Autocomplete from '@mui/material/Autocomplete';
+import TextField from '@mui/material/TextField';
 import SoftSelect from "components/softSelect";
-
-const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin }) => {
+import { useDropzone } from "react-dropzone";
+const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) => {
     const estadoOptions = [
         { value: "Activo", label: "Activo" },
         { value: "Inactivo", label: "Inactivo" },
@@ -23,9 +24,10 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin }) => {
         edad: "",
         direccion: "",
         estado: isAdmin ? "" : "En espera", // Establecer estado por defecto
-        padre_id: isAdmin ? null : padreId
+        padre_id: isAdmin ? null : padreId,
+        imagen: null
     });
-
+    const [previewImage, setPreviewImage] = useState(null);
     useEffect(() => {
         if (campistaData) {
             setFormData({
@@ -34,8 +36,10 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin }) => {
                 edad: campistaData.edad,
                 direccion: campistaData.direccion,
                 estado: campistaData.estado || (isAdmin ? "" : "En espera"),
-                padre_id: campistaData.padre_id || (isAdmin ? null : padreId) // Restablece padre_id
+                padre_id: campistaData.padre_id || (isAdmin ? null : padreId), // Restablece padre_id
+                imagen: null
             });
+            setPreviewImage(campistaData.imagen_url || null);
         } else {
             setFormData({
                 nombre: "",
@@ -43,35 +47,84 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin }) => {
                 edad: "",
                 direccion: "",
                 estado: isAdmin ? "" : "En espera",
-                padre_id: isAdmin ? null : padreId // Restablece padre_id
-
+                padre_id: isAdmin ? null : padreId, // Restablece padre_id
+                imagen: null
             });
+            setPreviewImage(null);
         }
     }, [campistaData]);
 
+
+
+
+
     const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData({ ...formData, [name]: value });
+        const { name, value, files } = e.target;
+        if (name === 'imagen') {
+            const file = files[0];
+            setFormData({
+                ...formData,
+                imagen: file
+            });
+            setPreviewImage(URL.createObjectURL(file));
+        } else {
+            setFormData({
+                ...formData,
+                [name]: value
+            });
+        }
     };
+
+    const handleDrop = (acceptedFiles) => {
+        const file = acceptedFiles[0];
+        setFormData({
+            ...formData,
+            imagen: file
+        });
+        setPreviewImage(URL.createObjectURL(file));
+    };
+
+    const { getRootProps, getInputProps } = useDropzone({
+        onDrop: handleDrop,
+        accept: 'image/*',
+        multiple: false
+    });
+
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
+            // Crear un objeto FormData para enviar todos los datos del formulario, incluyendo la imagen
+            const data = new FormData();
+            for (const key in formData) {
+                data.append(key, formData[key]);
+            }
 
-            onSave(formData);
+            // Llamar a onSave con el objeto FormData para manejar la subida de la imagen
+            await onSave(data);
+
+            // Restablecer el formulario
             setFormData({
                 nombre: "",
                 fecha_nacimiento: "",
                 edad: "",
                 direccion: "",
                 estado: "",
-
+                // padre_id: formData.padre_id, // Mantén el padre_id en el estado
+                imagen: null
             });
+            setPreviewImage(null);
             onClose();
         } catch (error) {
             console.error("Error al guardar el campista:", error);
             toast.error("Error al agregar el campista. Intenta de nuevo.");
         }
+    };
+    const handlePadreChange = (event, value) => {
+        setFormData({
+            ...formData,
+            padre_id: value ? value.id : null
+        });
     };
 
     return (
@@ -115,6 +168,23 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin }) => {
             </SoftBox>
             <SoftBox mb={2}>
                 <SoftTypography component="label" variant="caption" fontWeight="bold">
+                    Imagen
+                </SoftTypography>
+                {previewImage && (
+                    <div>
+                        <img src={previewImage} alt="Vista previa" style={{ width: '100%', marginBottom: '10px', maxHeight: '200px', objectFit: 'cover' }} />
+                    </div>
+                )}
+                <div {...getRootProps()} style={{ border: '2px dashed #ccc', padding: '20px', textAlign: 'center', cursor: 'pointer' }}>
+                    <input {...getInputProps()} />
+                    <SoftTypography component="label" variant="caption" fontWeight="bold">
+                        Arrastra y suelta una imagen aquí, o haz clic para seleccionar una imagen
+                    </SoftTypography>
+
+                </div>
+            </SoftBox>
+            <SoftBox mb={2}>
+                <SoftTypography component="label" variant="caption" fontWeight="bold">
                     Dirección
                 </SoftTypography>
                 <SoftInput
@@ -125,7 +195,47 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin }) => {
                     required
                 />
             </SoftBox>
-
+            {isAdmin && (
+                <SoftBox mb={2}>
+                    <SoftTypography component="label" variant="caption" fontWeight="bold">
+                        Padre
+                    </SoftTypography>
+                    <Autocomplete
+                        options={padres}
+                        getOptionLabel={(option) => `${option.nombre} ${option.apellido}`}
+                        value={padres.find(padre => padre.id === formData.padre_id) || null}
+                        onChange={handlePadreChange}
+                        renderInput={(params) => (
+                            <TextField
+                                {...params}
+                                label="Selecciona un padre"
+                                variant="outlined"
+                                fullWidth
+                                InputProps={{
+                                    ...params.InputProps,
+                                    style: {
+                                        borderRadius: '8px',
+                                        padding: '10px',
+                                        border: '1px solid #ccc',
+                                        fontSize: '14px',
+                                    },
+                                }}
+                                InputLabelProps={{
+                                    style: {
+                                        fontSize: '14px',
+                                        fontWeight: 'bold',
+                                    },
+                                }}
+                            />
+                        )}
+                    />
+                    {!formData.padre_id && (
+                        <SoftTypography variant="caption" color="error">
+                            No tiene ningún padre asignado
+                        </SoftTypography>
+                    )}
+                </SoftBox>
+            )}
             {
                 isAdmin && (
                     <SoftBox mb={2}>
@@ -155,6 +265,7 @@ FormDialog.propTypes = {
     onSave: PropTypes.func.isRequired,
     campistaData: PropTypes.object, // Propiedad opcional para los datos del campista
     isAdmin: PropTypes.bool, //  validación para isAdmin
+    padres: PropTypes.array.isRequired, // Lista de padres
 };
 FormDialog.defaultProps = {
     campistaData: null, // Valor por defecto para campistaData

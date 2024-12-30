@@ -18,7 +18,10 @@ class TrabajadorAdapter(TrabajadorPort):
         trabajador_db.delete()
 
     def get_id(self, id):
-        return trabajadordb.objects.get(id=id)
+        try:
+            return trabajadordb.objects.get(id=id)
+        except trabajadordb.DoesNotExist:
+            raise ValueError(f"Trabajador con id {id} no existe.")
     
     def update(self, trabajador):
         trabajador_id=trabajadordb.objects.get(id=trabajador.id)

@@ -28,7 +28,11 @@ const getCampistasId = async (padreId) => {
 // Función para realizar una solicitud POST
 const postCampista = async (CampistaData) => {
     try {
-        const response = await axios.post(API_URL, CampistaData); // Llama al endpoint con método POST
+        const response = await axios.post(API_URL, CampistaData, {
+            headers: {
+                'Content-Type': 'multipart/form-data'
+            }
+        }); // Llama al endpoint con método POST
         return response.data; // Devuelve la respuesta del servidor
     } catch (error) {
         console.error('Error al agregar un campista:', error);

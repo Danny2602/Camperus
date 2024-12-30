@@ -25,5 +25,9 @@ urlpatterns = [
     path('api/',include('Microservicios.campista.infrastructure.urls')),
     path('api/',include('Microservicios.comportamiento.infrastructure.urls')),
     path('api/',include('Microservicios.actividades.infrastructure.urls')),
-    path('api/',include('Microservicios.trabajador.infrastructure.urls'))
+    path('api/',include('Microservicios.trabajador.infrastructure.urls')),
+    path('api/',include('Microservicios.reglas.infrastructure.urls')),
+    path('api/',include('Microservicios.notificacion.infrastructure.urls')),
+    path('api/',include('Microservicios.formularios.infrastructure.urls')),
+    
 ]

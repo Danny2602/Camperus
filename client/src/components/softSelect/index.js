@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import SoftInput from 'components/SoftInput';// Asegúrate de que la ruta sea correcta
+import SoftInput from 'components/SoftInput'; // Asegúrate de que la ruta sea correcta
 
-const SoftSelect = ({ name, value, onChange, options, placeholder }) => {
+const SoftSelect = ({ name, value, onChange, options, placeholder = "Selecciona una opción" }) => {
     return (
         <SoftInput
             as="select"
@@ -39,10 +39,6 @@ SoftSelect.propTypes = {
         })
     ).isRequired,
     placeholder: PropTypes.string,
-};
-
-SoftSelect.defaultProps = {
-    placeholder: "Selecciona una opción",
 };
 
 export default SoftSelect;

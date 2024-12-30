@@ -14,12 +14,12 @@
   },
   "dependencies": {
     "@emotion/cache": "11.11.0",
-    "@emotion/react": "11.11.0",
-    "@emotion/styled": "11.11.0",
-    "@mui/icons-material": "5.11.16",
-    "@mui/material": "5.13.0",
+    "@emotion/react": "^11.11.0",
+    "@emotion/styled": "^11.11.0",
+    "@mui/icons-material": "^5.11.16",
+    "@mui/material": "^5.13.0",
     "@mui/styled-engine": "5.12.3",
-    "@mui/x-data-grid": "^7.23.3",
+    "@mui/x-data-grid": "^7.23.5",
     "@testing-library/jest-dom": "5.16.5",
     "@testing-library/react": "14.0.0",
     "@testing-library/user-event": "14.4.3",
@@ -31,6 +31,7 @@
     "react-chartjs-2": "3.0.5",
     "react-countup": "6.4.2",
     "react-dom": ">=16.8.0",
+    "react-dropzone": "^14.3.5",
     "react-flatpickr": "3.10.13",
     "react-router-dom": "6.11.1",
     "react-scripts": "5.0.1",
@@ -69,7 +70,6 @@
     ]
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "ajv": "^7.2.4",
     "eslint": "8.40.0",
     "eslint-config-prettier": "8.8.0",

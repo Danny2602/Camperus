@@ -40,7 +40,7 @@ class TrabajadorView(generics.ListAPIView):
                     "cargo": trabajador.cargo,
                 }, status=status.HTTP_200_OK)
             except ValueError as e:
-                return Response({"error": str(e)}, status=status.HTTP_400_NOT_FOUND)
+                return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
         else:
             trabajadores = self.get_queryset()
             serializer = self.serializer_class(trabajadores, many=True)

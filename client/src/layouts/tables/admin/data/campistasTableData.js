@@ -10,6 +10,7 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import defaultImage from "assets/images/logos/imgesc.jpg";
 // Función para determinar el color del estado
 const getStatusColor = (status) => {
 
@@ -77,10 +78,13 @@ function Function({ job, org }) {
 }
 
 function Author({ image, name, email }) {
+  // defaultImage = `https://drive.google.com/thumbnail?id=1GRmMWwjTMzKS0x4xULDODYudj3mCgX0-`;
+  console.log(image);
   return (
     <SoftBox display="flex" alignItems="center" px={1} py={0.5}>
       <SoftBox mr={2}>
-        <SoftAvatar src={image} alt={name} size="sm" variant="rounded" />
+        <SoftAvatar src={image || defaultImage} alt={name} size="sm" variant="rounded" />
+
       </SoftBox>
       <SoftBox display="flex" flexDirection="column">
         <SoftTypography variant="button" fontWeight="medium">
@@ -97,13 +101,13 @@ function Author({ image, name, email }) {
 // Cambia esta parte para que use datos de la API
 const campistaTableData = (campistas, onEdit, onDelete) => {
   const rows = campistas.map(campista => {
-    const { id, nombre, edad, direccion, estado, fecha_nacimiento } = campista;
-    console.log(campista);
+    const { id, nombre, edad, direccion, estado, fecha_nacimiento, imagen_url } = campista;
+
     const { color, badgeContent } = getStatusColor(estado);
 
     return {
       id: id,
-      nombre: <Author image={null} name={nombre} email={null} />,
+      nombre: <Author image={imagen_url} name={nombre} email={null} />,
       edad: (
         <SoftTypography variant="caption" color="secondary" fontWeight="medium">
           {edad} años

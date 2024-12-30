@@ -24,14 +24,16 @@ class ActividadView(generics.ListAPIView):
         hora=data.get('hora')
         lugar=data.get('lugar')
         descripcion=data.get('descripcion')
+        estado=data.get('estado')
+        asignado=data.get('asignado')
         try:
             # Llamada al servicio que contiene la lógica de negocio
-            self.actividad_service.create_actividad(nombre,fecha,hora,lugar,descripcion)
+            self.actividad_service.create_actividad(nombre,fecha,hora,lugar,descripcion,estado,asignado)
             return Response({"mensaje": "Actividad creada con éxito"}, status=status.HTTP_201_CREATED)
-        
         except ValueError as e:
             # Captura el ValueError y devuelve un mensaje de error como respuesta
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
     def get(self, request, id=None, **kwargs):
         if id:
             try:
@@ -42,11 +44,13 @@ class ActividadView(generics.ListAPIView):
                     "fecha": actividad.fecha,
                     "hora": actividad.hora,
                     "lugar": actividad.lugar,
-                    "descripcion": actividad.descripcion
+                    "descripcion": actividad.descripcion,
+                    "estado": actividad.estado, 
+                    "asignado": actividad.asignado
                 }, status=status.HTTP_200_OK)
             except ValueError as e:
                 # Captura el ValueError y devuelve un mensaje de error como respuesta
-                return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+                return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
         else: 
             actividades =self.get_queryset()
             serializer = self.serializer_class(actividades, many=True)
@@ -68,9 +72,11 @@ class ActividadView(generics.ListAPIView):
         hora=data.get('hora')
         lugar=data.get('lugar')
         descripcion=data.get('descripcion')
+        estado=data.get('estado')
+        asignado=data.get('asignado')
         try:
             # Llamada al servicio que contiene la lógica de negocio
-            self.actividad_service.update_id_actividad(id,nombre,fecha,hora,lugar,descripcion)
+            self.actividad_service.update_id_actividad(id,nombre,fecha,hora,lugar,descripcion,estado,asignado)
             return Response({"mensaje": "Actividad actualizada"}, status=status.HTTP_200_OK)
         except ValueError as e:
             # Captura el ValueError y devuelve un mensaje de error como respuesta

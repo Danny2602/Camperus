@@ -39,7 +39,7 @@ function Author({ image, name, email }) {
   return (
     <SoftBox display="flex" alignItems="center" px={1} py={0.5}>
       <SoftBox mr={2}>
-        <SoftAvatar src={image} alt={name} size="sm" variant="rounded" />
+        <SoftAvatar src={image || defaultImage} alt={name} size="sm" variant="rounded" />
       </SoftBox>
       <SoftBox display="flex" flexDirection="column">
         <SoftTypography variant="button" fontWeight="medium">
@@ -52,22 +52,24 @@ function Author({ image, name, email }) {
     </SoftBox>
   );
 }
-
 // Cambia esta parte para que use datos de la API
 const campistaTableData = (campistas, onEdit) => {
-
   const rows = campistas.map(campista => {
-
-    const { id, nombre, edad, direccion, estado, fecha_nacimiento } = campista; // Ajusta los nombres de acuerdo a la API
+    const { id, nombre, edad, direccion, estado, fecha_nacimiento, imagen_url } = campista; // Ajusta los nombres de acuerdo a la API
     const { color, badgeContent } = getStatusColor(estado); // Asegúrate de que `estado` coincida con el que usas en `getStatusColor`
 
     return {
-
-      nombre: <Author image={null} name={nombre} email={null} />, // Usa los datos de la API para la imagen y el correo
-      // function: <Function job={null} org={null} />, // Asigna `null` si no tienes trabajo u organización
-      edad: <SoftTypography variant="caption" color="secondary" fontWeight="medium">
-        {edad} años
-      </SoftTypography>,
+      nombre: <Author image={imagen_url} name={nombre} email={null} />, // Usa los datos de la API para la imagen y el correo
+      edad: (
+        <SoftTypography variant="caption" color="secondary" fontWeight="medium">
+          {edad} años
+        </SoftTypography>
+      ),
+      direccion: (
+        <SoftTypography variant="caption" color="secondary" fontWeight="medium">
+          {direccion}
+        </SoftTypography>
+      ),
       estado: (
         <SoftBadge variant="gradient" badgeContent={badgeContent} color={color} size="xs" container />
       ),
@@ -88,7 +90,6 @@ const campistaTableData = (campistas, onEdit) => {
           Editar
         </SoftTypography>
       ),
-
     };
   });
 
@@ -96,6 +97,7 @@ const campistaTableData = (campistas, onEdit) => {
     columns: [
       { name: "nombre", align: "left" },
       { name: "edad", align: "left" },
+      { name: "direccion", align: "left" }, // Cambié "address" a "direccion"
       { name: "estado", align: "center" }, // Cambié "status" a "estado"
       { name: "fecha_nacimiento", align: "center" },
       { name: "action", align: "center" },
