@@ -1,5 +1,6 @@
 from Microservicios.campista.domain.repositories.campista_port import CampistaPort
 from Microservicios.campista.infrastructure.models import campistadb
+from Microservicios.campista.domain.repositories.drive_port import DrivePort
 
 class CampistaAdapter(CampistaPort):
     def get_all(self):
@@ -12,7 +13,9 @@ class CampistaAdapter(CampistaPort):
             edad=campista.edad,
             direccion=campista.direccion,
             estado=campista.estado,
+            imagen_url=campista.imagen_url ,
             padre=campista.padre,
+
         )
         campista_db.save()
         return campista_db
@@ -26,13 +29,14 @@ class CampistaAdapter(CampistaPort):
     
     def get_by_padre_id(self, padre_id):
         return campistadb.objects.filter(padre__id=padre_id)
-
+    
     def update(self, campista):
-        campista_id=campistadb.objects.get(id=campista.id)
-
-        campista_id.nombre=campista.nombre
-        campista_id.fecha_nacimiento=campista.fecha_nacimiento
-        campista_id.edad=campista.edad
-        campista_id.direccion=campista.direccion
-        campista_id.estado=campista.estado
+        campista_id = campistadb.objects.get(id=campista.id)
+        campista_id.nombre = campista.nombre
+        campista_id.fecha_nacimiento = campista.fecha_nacimiento
+        campista_id.edad = campista.edad
+        campista_id.direccion = campista.direccion
+        campista_id.estado = campista.estado
+        campista_id.imagen_url = campista.imagen_url
+        campista_id.padre = campista.padre
         campista_id.save()
