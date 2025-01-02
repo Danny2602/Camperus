@@ -12,6 +12,7 @@ class PadreAdapter(PadrePort):
             user=padre.user
         )
         padres_db.save()
+        return padres_db
 
     def get_all(self):
         return padresdb.objects.all()

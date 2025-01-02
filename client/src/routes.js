@@ -10,6 +10,7 @@ import TablesPadres from "layouts/tables/padres";
 
 
 import Billing from "layouts/billing";
+import Grupos from "layouts/grupos";
 import VirtualReality from "layouts/virtual-reality";
 import RTL from "layouts/rtl";
 import Profile from "layouts/profile";
@@ -83,13 +84,23 @@ const adminRoutes = [
   },
   {
     type: "collapse",
-    name: "Billing",
-    key: "billing",
-    route: "/billing",
+    name: "Grupos",
+    key: "grupos",
+    route: "/grupos",
     icon: <CreditCard size="12px" />,
-    component: <Billing />,
+    component: <Grupos />,
     noCollapse: true,
   },
+  // Agrega más rutas específicas para administradores aquí
+  {
+        type: "collapse",
+        name: "Billing",
+        key: "billing",
+        route: "/billing",
+        icon: <CreditCard size="12px" />,
+        component: <Billing />,
+        noCollapse: true,
+      },
   {
     type: "collapse",
     name: "RTL",

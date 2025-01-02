@@ -7,4 +7,5 @@ urlpatterns = [
     path("campamento/<id>/", CampamentoView.as_view(), name="campamento-id-delete"),
 
     path("grupo/", GrupoView.as_view(), name="grupo-create"),
+    path("grupo/<id>/",  GrupoView.as_view(), name="grupo-id-delete"),
 ]

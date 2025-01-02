@@ -2,10 +2,13 @@
 import logging
 from rest_framework import generics, status
 from rest_framework.response import Response
+from rest_framework.views import APIView
+from django.db import transaction
 from Microservicios.campista.infrastructure.serializers import CampistaSerializer
 from Microservicios.campista.applications.service.campista_service import CampistaService
 from Microservicios.campista.infrastructure.repositories.campista_adapter import CampistaAdapter
 from Microservicios.tutor.infrastructure.repositories.padre_adapter import PadreAdapter
+from Microservicios.campamento.infrastructure.repositories.grupo_adapter import GrupoAdapter
 from Microservicios.campista.applications.service.campista_service_drive import CampistaServiceDrive
 from Microservicios.campista.infrastructure.repositories.campista_drive_adapter import DriveAdapter
 class CampistaView(generics.ListCreateAPIView):
@@ -15,7 +18,7 @@ class CampistaView(generics.ListCreateAPIView):
         
         drive_adapter = DriveAdapter()
         campista_service_drive = CampistaServiceDrive(drive_adapter)
-        self.campista_service = CampistaService(CampistaAdapter(), PadreAdapter(), campista_service_drive)
+        self.campista_service = CampistaService(CampistaAdapter(), PadreAdapter(),GrupoAdapter(), campista_service_drive)
 
         
     def get_queryset(self):
@@ -39,7 +42,7 @@ class CampistaView(generics.ListCreateAPIView):
         except ValueError as e:
             # Captura el ValueError y devuelve un mensaje de error como respuesta
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
-    def get(self, request, id=None, padre_id=None, **kwargs):
+    def get(self, request, id=None, padre_id=None,grupo_id=None, **kwargs):
         if id:
             try:
                 campista = self.campista_service.get_id_campista(id)
@@ -56,6 +59,13 @@ class CampistaView(generics.ListCreateAPIView):
         elif padre_id:
             try:
                 campistas = self.campista_service.get_campistas_padre(padre_id)
+                serializer = self.serializer_class(campistas, many=True)
+                return Response(serializer.data, status=status.HTTP_200_OK)
+            except ValueError as e:
+                return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
+        elif grupo_id:
+            try:
+                campistas = self.campista_service.get_campistas_grupo(grupo_id)
                 serializer = self.serializer_class(campistas, many=True)
                 return Response(serializer.data, status=status.HTTP_200_OK)
             except ValueError as e:
@@ -92,3 +102,23 @@ class CampistaView(generics.ListCreateAPIView):
         except ValueError as e:
             # Captura el ValueError y devuelve un mensaje de error como respuesta
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+class UpdateCampistaGroupView(APIView):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.campista_service = CampistaService(CampistaAdapter(), PadreAdapter(), GrupoAdapter(), CampistaServiceDrive(DriveAdapter()))
+
+    @transaction.atomic
+    def put(self, request, *args, **kwargs):
+        data = request.data
+        campista_ids = data.get('campista_ids', [])
+        grupo_id = data.get('grupo_id')
+
+        if not campista_ids:
+            return Response({"error": "campista_ids es requerido"}, status=status.HTTP_400_BAD_REQUEST)
+
+        try:
+            self.campista_service.update_campista_grupos(campista_ids, grupo_id)
+            return Response({"mensaje": "Grupo actualizado para los campistas seleccionados"}, status=status.HTTP_200_OK)
+        except ValueError as e:
+            return Response({"Error": str(e)}, status=status.HTTP_400_BAD_REQUEST)

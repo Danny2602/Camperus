@@ -24,7 +24,15 @@ const getCampistasId = async (padreId) => {
         throw error.response?.data || 'Error al obtener los campistas'; // Manejo de errores
     }
 };
-
+const getCampistasGrupoId = async (grupoId) => {
+    try {
+        const response = await axios.get(API_URL + `grupo/${grupoId}/`); // Llama al endpoint con método GET
+        return response.data; // Devuelve la lista de campistas
+    } catch (error) {
+        console.error('Error al obtener los campistas:', error);
+        throw error.response?.data || 'Error al obtener los campistas'; // Manejo de errores
+    }
+};
 // Función para realizar una solicitud POST
 const postCampista = async (CampistaData) => {
     try {
@@ -50,6 +58,8 @@ const updateCampista = async (id, campistaData) => {
     }
 };
 
+// Función para realizar una solicitud PUT para actualizar el grupo de varios campistas
+
 // Función para realizar una solicitud DELETE
 const deleteCampista = async (id) => {
     try {
@@ -67,5 +77,7 @@ export {
     getCampistasId,
     postCampista,
     updateCampista,
-    deleteCampista
+    deleteCampista,
+    getCampistasGrupoId
+ 
 };

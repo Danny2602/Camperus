@@ -31,8 +31,6 @@ const StyledDataGrid = styled(DataGrid)(({ theme }) => ({
         padding: theme.spacing(1),
         display: 'flex',
         alignItems: 'center',
-        // justifyContent: 'center', // Centrar el contenido de las celdas
-        // textAlign: 'center', // Centrar el texto de las celdas
     },
     '& .MuiDataGrid-cell:hover': {
         backgroundColor: '#c6ecce',
@@ -45,12 +43,12 @@ const StyledDataGrid = styled(DataGrid)(({ theme }) => ({
     },
     '& .MuiDataGrid-row.Mui-selected:hover': {
         backgroundColor: '#c6ecce',
-
     },
-
 }));
 
-const CustomDataGrid = ({ rows, columns }) => {
+const CustomDataGrid = ({ rows, columns, checkboxSelection, onSelectionModelChange }) => {
+    const [rowSelectionModel, setRowSelectionModel] = React.useState([]);
+
     return (
         <StyledDataGrid
             rows={rows}
@@ -67,11 +65,24 @@ const CustomDataGrid = ({ rows, columns }) => {
             disableSelectionOnClick
             localeText={localeText}
             autoHeight
+            checkboxSelection={checkboxSelection}
+            onRowSelectionModelChange={(newRowSelectionModel) => {
+                setRowSelectionModel(newRowSelectionModel);
+                console.log("Selection Changed:", newRowSelectionModel); // Verifica qué datos se están enviando
+                if (onSelectionModelChange) {
+                    onSelectionModelChange(newRowSelectionModel);
+                }
+            }}
+            rowSelectionModel={rowSelectionModel}
         />
     );
 };
+
 CustomDataGrid.propTypes = {
     rows: PropTypes.array.isRequired,
     columns: PropTypes.array.isRequired,
+    checkboxSelection: PropTypes.bool,
+    onSelectionModelChange: PropTypes.func,
 };
+
 export { CustomDataGrid };

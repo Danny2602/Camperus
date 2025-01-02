@@ -10,6 +10,9 @@ class CampistaPort (ABC):
     def get_id(self, id):
         raise NotImplementedError
     @abstractmethod
+    def get_by_ids(self, ids):
+        raise NotImplementedError
+    @abstractmethod
     def delete_id(self, id):
         raise NotImplementedError
     @abstractmethod
@@ -17,4 +20,8 @@ class CampistaPort (ABC):
         raise NotImplementedError
     @abstractmethod
     def get_by_padre_id(self, padre_id):
+        raise NotImplementedError
+
+    @abstractmethod
+    def get_by_grupo_id(self, grupo_id):
         raise NotImplementedError

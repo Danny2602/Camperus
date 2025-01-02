@@ -10,4 +10,4 @@ class CampamentoSerializer(serializers.ModelSerializer):
 class GrupoSerializer(serializers.ModelSerializer):
     class Meta:
         model=grupodb
-        fields=['nombre']
+        fields=['id','nombre','descripcion']

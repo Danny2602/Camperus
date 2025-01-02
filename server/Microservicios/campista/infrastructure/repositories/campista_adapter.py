@@ -14,7 +14,8 @@ class CampistaAdapter(CampistaPort):
             direccion=campista.direccion,
             estado=campista.estado,
             imagen_url=campista.imagen_url ,
-            padre=campista.padre,
+            padre_id=campista.padre,
+            grupo=campista.grupo
 
         )
         campista_db.save()
@@ -30,13 +31,19 @@ class CampistaAdapter(CampistaPort):
     def get_by_padre_id(self, padre_id):
         return campistadb.objects.filter(padre__id=padre_id)
     
+    def get_by_grupo_id(self, grupo_id):
+        return campistadb.objects.filter(grupo__id=grupo_id)
+    
     def update(self, campista):
-        campista_id = campistadb.objects.get(id=campista.id)
-        campista_id.nombre = campista.nombre
-        campista_id.fecha_nacimiento = campista.fecha_nacimiento
-        campista_id.edad = campista.edad
-        campista_id.direccion = campista.direccion
-        campista_id.estado = campista.estado
-        campista_id.imagen_url = campista.imagen_url
-        campista_id.padre = campista.padre
-        campista_id.save()
+        campista_db = campistadb.objects.get(id=campista.id)
+        campista_db.nombre = campista.nombre
+        campista_db.fecha_nacimiento = campista.fecha_nacimiento
+        campista_db.edad = campista.edad
+        campista_db.direccion = campista.direccion
+        campista_db.estado = campista.estado
+        campista_db.imagen_url = campista.imagen_url
+        campista_db.padre_id = campista.padre.id if campista.padre else None
+        campista_db.grupo_id = campista.grupo.id if campista.grupo else None
+        campista_db.save()
+    def get_by_ids(self, ids):
+        return campistadb.objects.filter(id__in=ids)

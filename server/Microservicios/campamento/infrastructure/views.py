@@ -1,4 +1,4 @@
-from typing import Any
+
 from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -10,7 +10,7 @@ from Microservicios.campamento.applications.service.campamento_service import Ca
 from Microservicios.campamento.applications.service.grupo_service import GrupoService
 from Microservicios.campamento.infrastructure.repositories.grupo_adapter import GrupoAdapter
 
-class CampamentoView(generics.ListAPIView):
+class CampamentoView(APIView):
     serializer_class=CampamentoSerializer
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
@@ -19,6 +19,8 @@ class CampamentoView(generics.ListAPIView):
     def get_queryset(self):
         return self.campamento_service.get_all_campamentos()
     
+
+
     def post(self,request):
         data=request.data
         nombre = data.get('nombre')
@@ -73,7 +75,7 @@ class CampamentoView(generics.ListAPIView):
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
     
 
-class GrupoView(APIView):
+class GrupoView(generics.ListCreateAPIView):
     serializer_class=GrupoSerializer
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
@@ -82,16 +84,50 @@ class GrupoView(APIView):
     def get_queryset(self):
         return self.grupo_service.get_all_grupos()
     
+    def get(self, request, id=None, **kwargs):
+        if id:
+            try:
+                grupo = self.grupo_service.get_id_grupo(id)
+                return Response({
+                    "id": grupo.id,
+                    "nombre": grupo.nombre,
+                    "descripcion": grupo.descripcion,
+                }, status=status.HTTP_200_OK)
+            except ValueError as e:
+                return Response({"error": str(e)}, status=status.HTTP_400_NOT_FOUND)
+        else:
+            GrupoSerializer = self.get_queryset()
+            serializer = self.serializer_class(GrupoSerializer, many=True)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+
     def post(self,request):
         data=request.data
         nombre=data.get('nombre')
+        descripcion=data.get('descripcion')
 
         try:
             # Llamada al servicio que contiene la lógica de negocio
-            self.grupo_service.create_grupo(nombre)
+            self.grupo_service.create_grupo(nombre, descripcion)
             return Response({"mensaje": "Grupo creado con éxito"}, status=status.HTTP_201_CREATED)
         
         except ValueError as e:
             # Captura el ValueError y devuelve un mensaje de error como respuesta
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
     
+    def delete(self, request, id=None, **kwargs):
+        if id:
+            try:
+                self.grupo_service.delete_id_grupo(id)  # Llamada al servicio para eliminar
+                return Response({"mensaje": "grupo eliminado con éxito"}, status=status.HTTP_204_NO_CONTENT)
+            except ValueError as e:
+                return Response({"error": str(e)}, status=status.HTTP_400_NOT_FOUND)
+
+    def put(self, request,id):
+        data = request.data
+        nombre = data.get('nombre')
+        descripcion = data.get('descripcion')
+        try: 
+            self.grupo_service.update_id_grupo(id, nombre, descripcion)
+            return Response({"mensaje": "Grupo actualizado con éxito"}, status=status.HTTP_200_OK)
+        except ValueError as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
