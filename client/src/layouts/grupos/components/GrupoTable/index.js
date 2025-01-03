@@ -10,15 +10,13 @@ import SoftInput from "components/SoftInput";
 import GrupoModal from "layouts/modals/Grupos";
 import SoftButton from "components/SoftButton";
 import { useInsertGrupo } from "hooks/grupos/useInserGrupo";
-import {useDeleteGrupo} from "hooks/grupos/useDeleteGrupo";
+import { useDeleteGrupo } from "hooks/grupos/useDeleteGrupo";
 import { useUpdateGrupo } from "hooks/grupos/useUpdateGrupo";
-
-import { toast,ToastContainer } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import IconButton from "@mui/material/IconButton";
 
-
-function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull }) {
+function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull, setSelectedGrupoId }) {
   const { grupos, loading, error, fetchGrupos } = useFetchGrupos();
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -79,11 +77,19 @@ function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull }) {
     setIsModalOpen(true); // Abre el modal
   };
 
+  const handleRowClick = (params) => {
+    setSelectedGrupoId(params.id); // Establece el ID del grupo seleccionado
+  };
+
+  const handleNombreClick = (id) => {
+    setSelectedGrupoId(id); // Establece el ID del grupo seleccionado
+  };
+
   const filteredGrupos = grupos.filter((grupo) =>
     grupo.nombre.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const { columns, rows } = GruposTableData(filteredGrupos, handleAddButtonClick, handleDeleteButtonClick, handleEditButtonClick);
+  const { columns, rows } = GruposTableData(filteredGrupos, handleAddButtonClick, handleDeleteButtonClick, handleEditButtonClick, handleNombreClick);
 
   const handleRefreshGrupo = () => {
     fetchGrupos(); // Llama a la función para volver a obtener los datos
@@ -118,6 +124,7 @@ function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull }) {
             columns={columns} 
             disableSelectionOnClick
             autoHeight
+            onRowClick={handleRowClick} // Manejar el clic en la fila
           />
         </SoftBox>
       </SoftBox>
@@ -136,6 +143,7 @@ GrupoTable.propTypes = {
   onEnableCheckboxes: PropTypes.func.isRequired,
   setGrupoId: PropTypes.func.isRequired,
   setFilterByNull: PropTypes.func.isRequired,
+  setSelectedGrupoId: PropTypes.func.isRequired,
 };
 
 export default GrupoTable;

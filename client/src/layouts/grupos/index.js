@@ -13,11 +13,9 @@ import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
 import Footer from "examples/Footer";
 
-// Billing page components
-import PaymentMethod from "layouts/grupos/components/PaymentMethod";
-
 import GrupoTable from "layouts/grupos/components/GrupoTable";
 import CampistaTable from "layouts/grupos/components/CampistaTable";
+import ActividadTable from "layouts/grupos/components/ActividadTable";
 import { useFetchCampistasGrupo } from "hooks/campistas/useCampista";
 
 function Grupos() {
@@ -25,6 +23,7 @@ function Grupos() {
   const [grupoId, setGrupoId] = useState(null);
   const [filterByNull, setFilterByNull] = useState(false);
   const [selectedCampistas, setSelectedCampistas] = useState([]);
+  const [selectedGrupoId, setSelectedGrupoId] = useState(null); // Estado para el ID del grupo seleccionado
   const { fetchCampistasByGrupoId } = useFetchCampistasGrupo(grupoId);
 
   const handleEnableCheckboxes = () => {
@@ -44,6 +43,7 @@ function Grupos() {
                 setFilterByNull={setFilterByNull} 
                 fetchCampistasByGrupoId={fetchCampistasByGrupoId} 
                 setSelectedCampistas={setSelectedCampistas} 
+                setSelectedGrupoId={setSelectedGrupoId} // Pasa la función para establecer el ID del grupo seleccionado
               />
             </Grid>
             <Grid item xs={12} md={6}>
@@ -59,6 +59,7 @@ function Grupos() {
           </Grid>
         </SoftBox>
         <SoftBox my={3}>
+          <ActividadTable grupoId={selectedGrupoId} /> {/* Pasa el ID del grupo seleccionado */}
         </SoftBox>
       </SoftBox>
       <Footer />

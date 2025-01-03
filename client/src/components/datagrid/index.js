@@ -46,7 +46,7 @@ const StyledDataGrid = styled(DataGrid)(({ theme }) => ({
     },
 }));
 
-const CustomDataGrid = ({ rows, columns, checkboxSelection, onSelectionModelChange }) => {
+const CustomDataGrid = ({ rows, columns, checkboxSelection, onSelectionModelChange, autoHeight = true, pageSize = 7 }) => {
     const [rowSelectionModel, setRowSelectionModel] = React.useState([]);
 
     return (
@@ -56,15 +56,15 @@ const CustomDataGrid = ({ rows, columns, checkboxSelection, onSelectionModelChan
             initialState={{
                 pagination: {
                     paginationModel: {
-                        pageSize: 7,
+                        pageSize: pageSize,
                     },
                 },
             }}
-            pageSizeOptions={[7]}
+            pageSizeOptions={[pageSize]}
             components={{ Toolbar: GridToolbar }}
             disableSelectionOnClick
             localeText={localeText}
-            autoHeight
+            autoHeight={autoHeight}
             checkboxSelection={checkboxSelection}
             onRowSelectionModelChange={(newRowSelectionModel) => {
                 setRowSelectionModel(newRowSelectionModel);
@@ -83,6 +83,8 @@ CustomDataGrid.propTypes = {
     columns: PropTypes.array.isRequired,
     checkboxSelection: PropTypes.bool,
     onSelectionModelChange: PropTypes.func,
+    autoHeight: PropTypes.bool,
+    pageSize: PropTypes.number,
 };
 
 export { CustomDataGrid };

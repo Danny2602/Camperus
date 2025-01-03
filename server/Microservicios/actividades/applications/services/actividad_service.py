@@ -1,18 +1,24 @@
 from Microservicios.actividades.domain.repositories.actividad_port import ActividadPort
 from Microservicios.actividades.domain.entities.actividad_model import Actividad
+from Microservicios.campamento.domain.repositories.grupo_port import GrupoPort
 class ActividadService:
-    def __init__(self,actividad_repository:ActividadPort):
+    def __init__(self,actividad_repository:ActividadPort,grupo_repository:GrupoPort):
         self.actividad_repository=actividad_repository
+        self.grupo_repository=grupo_repository
 
     def get_all_actividades(self):
         return self.actividad_repository.get_all()
     
-    def create_actividad(self,nombre,fecha,hora,lugar,descripcion):
-        actividad=Actividad(nombre,fecha,hora,lugar,descripcion)
+    def create_actividad(self,nombre,fecha,hora,lugar,descripcion, grupo_id):
+        grupo = self.grupo_repository.get_id(grupo_id)
+        actividad=Actividad(nombre,fecha,hora,lugar,descripcion,grupo)
         self.actividad_repository.save_actividad(actividad)
         
     def get_id_actividad(self, id):
         return self.actividad_repository.get_id(id)
+
+    def get_actividad_grupo(self, id):
+        return self.actividad_repository.get_by_grupo_id(id)
 
     def delete_id_actividad(self, id):
         if not self.actividad_repository.get_id(id):

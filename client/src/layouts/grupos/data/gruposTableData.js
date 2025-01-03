@@ -5,7 +5,7 @@ import SoftButton from "components/SoftButton";
 import Icon from "@mui/material/Icon";
 import SoftBox from "components/SoftBox";
 
-const GruposTableData = (grupos, handleAddButtonClick, handleDeleteButtonClick, handleEditButtonClick) => {
+const GruposTableData = (grupos, handleAddButtonClick, handleDeleteButtonClick, handleEditButtonClick, handleNombreClick) => {
   const rows = grupos.map(grupo => {
     const { id, nombre, descripcion } = grupo;
 
@@ -25,7 +25,7 @@ const GruposTableData = (grupos, handleAddButtonClick, handleDeleteButtonClick, 
       </SoftBox>
     )},
     { field: "nombre", headerName: "Nombre", flex: 1, renderCell: (params) => (
-      <SoftTypography variant="button" fontWeight="medium">
+      <SoftTypography variant="button" fontWeight="medium" onClick={() => handleNombreClick(params.row.id)}>
         {params.value}
       </SoftTypography>
     )},
@@ -60,6 +60,7 @@ GruposTableData.propTypes = {
   handleAddButtonClick: PropTypes.func.isRequired,
   handleDeleteButtonClick: PropTypes.func.isRequired,
   handleEditButtonClick: PropTypes.func.isRequired,
+  handleNombreClick: PropTypes.func.isRequired,
 };
 
 export default GruposTableData;

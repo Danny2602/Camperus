@@ -9,7 +9,8 @@ class ActividadAdapter(ActividadPort):
             fecha=actividad.fecha,
             hora=actividad.hora,
             lugar=actividad.lugar,
-            descripcion=actividad.descripcion
+            descripcion=actividad.descripcion,
+            grupo=actividad.grupo
         )
         actividades_db.save()
     def delete_id(self,id):
@@ -28,3 +29,6 @@ class ActividadAdapter(ActividadPort):
         actividad_id.lugar=actividad.lugar
         actividad_id.descripcion=actividad.descripcion
         actividad_id.save()
+    
+    def get_by_grupo_id(self, id):
+        return actividadesdb.objects.filter(grupo__id=id)
