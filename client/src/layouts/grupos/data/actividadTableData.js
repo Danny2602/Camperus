@@ -2,8 +2,11 @@ import React from "react";
 import PropTypes from "prop-types";
 import SoftTypography from "components/SoftTypography";
 import SoftBox from "components/SoftBox";
+import IconButton from "@mui/material/IconButton";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
 
-const ActividadTableData = (actividades) => {
+const ActividadTableData = (actividades, handleEditButtonClick, handleDeleteButtonClick) => {
   const rows = actividades.map(actividad => {
     const { id, nombre, fecha, hora, lugar, descripcion } = actividad;
 
@@ -18,6 +21,11 @@ const ActividadTableData = (actividades) => {
   });
 
   const columns = [
+    { field: "edit", headerName: "", width: 50, renderCell: (params) => (
+      <IconButton onClick={() => handleEditButtonClick(params.row)}>
+        <EditIcon />
+      </IconButton>
+    )},
     { field: "nombre", headerName: "Nombre", flex: 1, renderCell: (params) => (
       <SoftTypography variant="button" fontWeight="medium">
         {params.value}
@@ -43,6 +51,11 @@ const ActividadTableData = (actividades) => {
         {params.value}
       </SoftTypography>
     )},
+    { field: "delete", headerName: "", width: 10, renderCell: (params) => (
+      <IconButton onClick={() => handleDeleteButtonClick(params.row)}>
+        <DeleteIcon />
+      </IconButton>
+    )},
   ];
 
   return { columns, rows };
@@ -59,6 +72,8 @@ ActividadTableData.propTypes = {
       descripcion: PropTypes.string.isRequired,
     })
   ).isRequired,
+  handleEditButtonClick: PropTypes.func.isRequired,
+  handleDeleteButtonClick: PropTypes.func.isRequired,
 };
 
 export default ActividadTableData;
