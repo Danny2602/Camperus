@@ -15,4 +15,6 @@ class TrabajadorPort(ABC):
         raise NotImplementedError
     @abstractmethod
     def update(self, trabajador):
-        raise NotImplementedError    
+        raise NotImplementedError  
+    def get_by_email(self, email):
+        raise NotImplementedError  

@@ -7,7 +7,8 @@ class TrabajadorAdapter(TrabajadorPort):
         trabajador_db=trabajadordb(
             nombre=trabajador.nombre,
             telefono=trabajador.telefono,
-            cargo=trabajador.cargo
+            cargo=trabajador.cargo,
+            email=trabajador.email
         )
         trabajador_db.save()
 
@@ -30,3 +31,6 @@ class TrabajadorAdapter(TrabajadorPort):
         trabajador_id.telefono=trabajador.telefono
         trabajador_id.cargo=trabajador.cargo
         trabajador_id.save()
+    
+    def get_by_email(self, email):
+        return trabajadordb.objects.filter(email=email).values('id').first()

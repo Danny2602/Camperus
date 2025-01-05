@@ -74,7 +74,7 @@ REST_FRAMEWORK = {
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),
 }
-
+AUTH_USER_MODEL = 'auth_infrastructure.User'
 ROOT_URLCONF = 'server.urls'
 
 TEMPLATES = [

@@ -3,7 +3,7 @@ class ActividadPort(ABC):
     @abstractmethod
     def get_all(self):
         raise NotImplementedError
-    @abstractmethod    
+    @abstractmethod
     def save_actividad(self,actividad):
         raise NotImplementedError
     @abstractmethod
@@ -15,3 +15,7 @@ class ActividadPort(ABC):
     @abstractmethod
     def update(self, actividad):
         raise NotImplementedError
+    @abstractmethod
+    def get_by_grupo_id(self, id):
+        raise NotImplementedError
+    

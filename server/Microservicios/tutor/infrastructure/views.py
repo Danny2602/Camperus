@@ -8,6 +8,7 @@ from auth.applications.services.user_service import UserService
 from Microservicios.tutor.applications.service.padre_service import PadreService
 from Microservicios.tutor.infrastructure.repositories.padre_adapter import PadreAdapter
 from auth.infrastructure.repositories.user_adapter import UserAdapter
+from Microservicios.trabajador.infrastructure.repositories.trabajador_adapter import TrabajadorAdapter
 
 class PadreView(APIView):
     serializer_class=PadreSerializer
@@ -15,7 +16,7 @@ class PadreView(APIView):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.padre_service = PadreService(PadreAdapter(), UserService(UserAdapter(),PadreAdapter()))
+        self.padre_service = PadreService(PadreAdapter(), UserService(UserAdapter(),PadreAdapter(),TrabajadorAdapter))
   
 
     def get_queryset(self):
@@ -29,13 +30,13 @@ class PadreView(APIView):
         email = data.get('email')
         tlf = data.get('tlf')
         password = data.get('password')  # Obtén la contraseña del request
-        
+
         try:
             # Llamada al servicio que contiene la lógica de negocio
             padre = self.padre_service.create_padre(nombre, apellido, email, tlf, password)
             serializer = self.serializer_class(padre)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
-        
+
         except ValueError as e:
             # Captura el ValueError y devuelve un mensaje de error como respuesta
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
@@ -44,6 +45,7 @@ class PadreView(APIView):
             # Registrar el error exacto antes de enviar la respuesta genérica
             logging.error(f"Error inesperado: {str(e)}", exc_info=True)  # Agrega exc_info para más detalles
             return Response({"error": "Ocurrió un error inesperado"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
 
     # def post(self, request, *args, **kwargs):
     #     serializer = self.serializer_class(data=request.data)

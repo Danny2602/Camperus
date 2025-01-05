@@ -5,14 +5,14 @@ from rest_framework.views import APIView
 from Microservicios.actividades.applications.services.actividad_service import ActividadService
 from Microservicios.actividades.infrastructure.serializers import ActividadSerializer
 from Microservicios.actividades.infrastructure.repositories.actividad_adapter import ActividadAdapter
-
+from Microservicios.campamento.infrastructure.repositories.grupo_adapter import GrupoAdapter
 
 
 class ActividadView(generics.ListAPIView):
     serializer_class=ActividadSerializer
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.actividad_service=ActividadService(ActividadAdapter())
+        self.actividad_service=ActividadService(ActividadAdapter(),GrupoAdapter())
 
     def get_queryset(self):
         return self.actividad_service.get_all_actividades()
@@ -24,17 +24,15 @@ class ActividadView(generics.ListAPIView):
         hora=data.get('hora')
         lugar=data.get('lugar')
         descripcion=data.get('descripcion')
-        estado=data.get('estado')
-        asignado=data.get('asignado')
+        grupo_id = data.get('grupo')
         try:
             # Llamada al servicio que contiene la lógica de negocio
-            self.actividad_service.create_actividad(nombre,fecha,hora,lugar,descripcion,estado,asignado)
+            self.actividad_service.create_actividad(nombre,fecha,hora,lugar,descripcion,grupo_id)
             return Response({"mensaje": "Actividad creada con éxito"}, status=status.HTTP_201_CREATED)
         except ValueError as e:
             # Captura el ValueError y devuelve un mensaje de error como respuesta
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
-
-    def get(self, request, id=None, **kwargs):
+    def get(self, request, id=None,grupo_id=None, **kwargs):
         if id:
             try:
                 actividad=self.actividad_service.get_id_actividad(id)
@@ -50,6 +48,13 @@ class ActividadView(generics.ListAPIView):
                 }, status=status.HTTP_200_OK)
             except ValueError as e:
                 # Captura el ValueError y devuelve un mensaje de error como respuesta
+                return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        elif grupo_id:
+            try:
+                actividades = self.actividad_service.get_actividad_grupo(grupo_id)
+                serializer = self.serializer_class(actividades, many=True)
+                return Response(serializer.data, status=status.HTTP_200_OK)
+            except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
         else: 
             actividades =self.get_queryset()

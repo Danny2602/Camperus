@@ -5,6 +5,7 @@ import Dashboard from "layouts/dashboard";
 //importar el dahsboard del padre
 import ParentDashboard from "layouts/parentDashboard";
 import AdminDashboard from "layouts/adminDashboard";
+import TrabajadorDashboard from "layouts/trabajadorDashboard";
 import TablesAdmin from "layouts/tables/admin";
 import TablesPadres from "layouts/tables/padres";
 
@@ -112,7 +113,18 @@ const adminRoutes = [
   },
   // Agrega más rutas específicas para administradores aquí
 ];
+const trabajadorRoutes = [
+  {
+    type: "collapse",
+    name: "Trabajador",
+    key: "trabajadorDashboard",
+    route: "/trabajadorDashboard",
+    icon: <Cube size="12px" />,
+    component: <TrabajadorDashboard />,
+    noCollapse: true,
+  },
 
+];
 // Rutas comunes
 const commonRoutes = [
   {
@@ -135,7 +147,7 @@ const commonRoutes = [
   },
 ];
 
-export { parentRoutes, adminRoutes, commonRoutes };
+export { parentRoutes, adminRoutes,trabajadorRoutes, commonRoutes };
 // const routes = [
 //   //ruta padre
 //   {

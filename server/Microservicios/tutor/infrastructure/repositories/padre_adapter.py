@@ -27,6 +27,7 @@ class PadreAdapter(PadrePort):
             return padresdb.objects.get(id=id)
         except padresdb.DoesNotExist:
             raise ValueError(f"Padre con id {id} does not exist.")
+
     def get_by_email(self, email):
         return padresdb.objects.filter(email=email).values('id').first()
 

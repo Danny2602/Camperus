@@ -11,8 +11,7 @@ class ActividadAdapter(ActividadPort):
             hora=actividad.hora,
             lugar=actividad.lugar,
             descripcion=actividad.descripcion,
-            estado=actividad.estado,
-            asignado=actividad.asignado
+            grupo=actividad.grupo
         )
         actividades_db.save()
         
@@ -37,3 +36,6 @@ class ActividadAdapter(ActividadPort):
         actividad_id.estado=actividad.estado
         actividad_id.asignado=actividad.asignado
         actividad_id.save()
+    
+    def get_by_grupo_id(self, id):
+        return actividadesdb.objects.filter(grupo__id=id)

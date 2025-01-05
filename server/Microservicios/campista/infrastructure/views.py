@@ -33,7 +33,7 @@ class CampistaView(generics.ListCreateAPIView):
         estado = data.get('estado')
         padre_id = data.get('padre_id')
         imagen = request.FILES.get('imagen')
-        
+
         try:
             # Llamada al servicio que contiene la lógica de negocio
             campista = self.campista_service.create_campista(nombre, fecha_nacimiento, edad, direccion, estado, padre_id, imagen)

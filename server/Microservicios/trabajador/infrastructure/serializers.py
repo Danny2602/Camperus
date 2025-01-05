@@ -4,4 +4,4 @@ from Microservicios.trabajador.infrastructure.models import trabajadordb
 class TrabajadorSerializer(serializers.ModelSerializer):
     class Meta:
         model=trabajadordb
-        fields=['nombre','telefono','cargo']
+        fields=['nombre','telefono','cargo','email']

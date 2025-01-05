@@ -10,6 +10,7 @@ import Autocomplete from '@mui/material/Autocomplete';
 import TextField from '@mui/material/TextField';
 import SoftSelect from "components/softSelect";
 import { useDropzone } from "react-dropzone";
+
 const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) => {
     const estadoOptions = [
         { value: "Activo", label: "Activo" },
@@ -17,7 +18,9 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
         { value: "Baja", label: "Baja" },
         { value: "En espera", label: "En espera" },
     ];
+
     const padreId = localStorage.getItem('user_id');
+
     const [formData, setFormData] = useState({
         nombre: "",
         fecha_nacimiento: "",
@@ -27,7 +30,9 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
         padre_id: isAdmin ? null : padreId,
         imagen: null
     });
+
     const [previewImage, setPreviewImage] = useState(null);
+
     useEffect(() => {
         if (campistaData) {
             setFormData({
@@ -52,11 +57,7 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
             });
             setPreviewImage(null);
         }
-    }, [campistaData]);
-
-
-
-
+    }, [campistaData, isAdmin, padreId]);
 
     const handleChange = (e) => {
         const { name, value, files } = e.target;
@@ -90,7 +91,6 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
         multiple: false
     });
 
-
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
@@ -109,8 +109,8 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
                 fecha_nacimiento: "",
                 edad: "",
                 direccion: "",
-                estado: "",
-                // padre_id: formData.padre_id, // Mantén el padre_id en el estado
+                estado: isAdmin ? "" : "En espera",
+                padre_id: isAdmin ? null : padreId, // Mantén el padre_id en el estado
                 imagen: null
             });
             setPreviewImage(null);
@@ -120,6 +120,7 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
             toast.error("Error al agregar el campista. Intenta de nuevo.");
         }
     };
+
     const handlePadreChange = (event, value) => {
         setFormData({
             ...formData,
@@ -180,7 +181,6 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
                     <SoftTypography component="label" variant="caption" fontWeight="bold">
                         Arrastra y suelta una imagen aquí, o haz clic para seleccionar una imagen
                     </SoftTypography>
-
                 </div>
             </SoftBox>
             <SoftBox mb={2}>
@@ -236,28 +236,25 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
                     )}
                 </SoftBox>
             )}
-            {
-                isAdmin && (
-                    <SoftBox mb={2}>
-                        <SoftTypography component="label" variant="caption" fontWeight="bold" >
-                            Selecciona el estado
-                        </SoftTypography>
-                        <SoftBox></SoftBox>
-                        <SoftSelect
-                            name="estado"
-                            value={formData.estado}
-                            onChange={handleChange}
-                            options={estadoOptions}
-                            placeholder="Selecciona un estado"
-                        />
-                    </SoftBox>
-                )
-            }
+            {isAdmin && (
+                <SoftBox mb={2}>
+                    <SoftTypography component="label" variant="caption" fontWeight="bold">
+                        Selecciona el estado
+                    </SoftTypography>
+                    <SoftBox></SoftBox>
+                    <SoftSelect
+                        name="estado"
+                        value={formData.estado}
+                        onChange={handleChange}
+                        options={estadoOptions}
+                        placeholder="Selecciona un estado"
+                    />
+                </SoftBox>
+            )}
             <ToastContainer />
         </CustomModal>
     );
 };
-
 
 FormDialog.propTypes = {
     open: PropTypes.bool.isRequired,
@@ -267,10 +264,10 @@ FormDialog.propTypes = {
     isAdmin: PropTypes.bool, //  validación para isAdmin
     padres: PropTypes.array.isRequired, // Lista de padres
 };
+
 FormDialog.defaultProps = {
     campistaData: null, // Valor por defecto para campistaData
     isAdmin: false, // Valor por defecto para isAdmin
 };
-
 
 export default FormDialog;

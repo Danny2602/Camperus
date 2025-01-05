@@ -4,8 +4,9 @@ import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
 import Icon from "@mui/material/Icon";
 import SoftBox from "components/SoftBox";
-
-const GruposTableData = (grupos, handleAddButtonClick, handleDeleteButtonClick, handleEditButtonClick) => {
+import IconButton from "@mui/material/IconButton";
+import EditIcon from "@mui/icons-material/Edit";
+const GruposTableData = (grupos, handleAddButtonClick, handleDeleteButtonClick, handleEditButtonClick, handleNombreClick) => {
   const rows = grupos.map(grupo => {
     const { id, nombre, descripcion } = grupo;
 
@@ -17,15 +18,13 @@ const GruposTableData = (grupos, handleAddButtonClick, handleDeleteButtonClick, 
   });
 
   const columns = [
-    { field: "edit", headerName: "edit", width: 10, renderCell: (params) => (
-      <SoftBox display="flex" justifyContent="center" alignItems="center" width="100%">
-        <SoftButton variant="text" color="primary" onClick={() => handleEditButtonClick(params.row)} sx={{ minWidth: 'auto', padding: '0 4px' }}>
-          <Icon>edit</Icon>
-        </SoftButton>
-      </SoftBox>
+    { field: "edit", headerName: "", width: 10, renderCell: (params) => (
+      <IconButton onClick={() => handleEditButtonClick(params.row)}>
+        <EditIcon />
+      </IconButton>
     )},
     { field: "nombre", headerName: "Nombre", flex: 1, renderCell: (params) => (
-      <SoftTypography variant="button" fontWeight="medium">
+      <SoftTypography variant="button" fontWeight="medium" onClick={() => handleNombreClick(params.row.id)}>
         {params.value}
       </SoftTypography>
     )},
@@ -60,6 +59,7 @@ GruposTableData.propTypes = {
   handleAddButtonClick: PropTypes.func.isRequired,
   handleDeleteButtonClick: PropTypes.func.isRequired,
   handleEditButtonClick: PropTypes.func.isRequired,
+  handleNombreClick: PropTypes.func.isRequired,
 };
 
 export default GruposTableData;

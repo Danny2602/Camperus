@@ -6,26 +6,30 @@ from Microservicios.trabajador.infrastructure.serializers import TrabajadorSeria
 
 from Microservicios.trabajador.infrastructure.repositories.trabajador_adapter import TrabajadorAdapter
 from Microservicios.trabajador.applications.service.trabajador_service import TrabajadorService
-
+from Microservicios.tutor.infrastructure.repositories.padre_adapter import PadreAdapter
+from auth.applications.services.user_service import UserService
+from auth.infrastructure.repositories.user_adapter import UserAdapter
 class TrabajadorView(generics.ListAPIView):
     serializer_class=TrabajadorSerializer
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.trabajador_service=TrabajadorService(TrabajadorAdapter())
+        self.trabajador_service = TrabajadorService(TrabajadorAdapter(), UserService(UserAdapter(),PadreAdapter(),TrabajadorAdapter()))
 
     def get_queryset(self):
         return self.trabajador_service.get_all_trabajadores()
     
-    def post(self,request):
-        data=request.data
+    def post(self, request):
+        data = request.data
         nombre = data.get('nombre')
         telefono = data.get('telefono')
         cargo = data.get('cargo')
-    
-        try:
-            self.trabajador_service.create_trabajador(nombre, telefono, cargo)
-            return Response({"mensaje": "Trabajador creado con exito"}, status = status.HTTP_201_CREATED)
+        email = data.get('email')
+        password = data.get('password')
+        
 
+        try:
+            self.trabajador_service.create_trabajador(nombre, telefono,cargo, email, password)
+            return Response({"mensaje": "Trabajador creado con exito"}, status=status.HTTP_201_CREATED)
         except ValueError as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
     

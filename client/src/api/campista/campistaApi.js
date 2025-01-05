@@ -1,7 +1,6 @@
 import axios from 'axios';
 import API_BASE_URL from 'api/conf';
-const API_URL = API_BASE_URL + 'campista/'; // Asegúrate de que esta URL sea correcta
-
+const API_URL = API_BASE_URL + 'campista/'; 
 
 // Función para realizar una solicitud GET
 const getCampistas = async () => {
