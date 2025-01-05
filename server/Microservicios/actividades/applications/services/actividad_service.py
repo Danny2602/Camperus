@@ -7,9 +7,10 @@ class ActividadService:
     def get_all_actividades(self):
         return self.actividad_repository.get_all()
     
-    def create_actividad(self,nombre,fecha,hora,lugar,descripcion):
-        actividad=Actividad(nombre,fecha,hora,lugar,descripcion)
+    def create_actividad(self,nombre,fecha,hora,lugar,descripcion,estado,asignado):
+        actividad=Actividad(nombre,fecha,hora,lugar,descripcion,estado,asignado)
         self.actividad_repository.save_actividad(actividad)
+        return actividad
         
     def get_id_actividad(self, id):
         return self.actividad_repository.get_id(id)
@@ -19,7 +20,7 @@ class ActividadService:
             raise ValueError("Actividad no encontrada")
         self.actividad_repository.delete_id(id)
 
-    def update_id_actividad(self, id, nombre, fecha, hora, lugar, descripcion):
+    def update_id_actividad(self, id, nombre, fecha, hora, lugar, descripcion, estado, asignado):
         actividad_id=self.actividad_repository.get_id(id)
         if not actividad_id:
             raise ValueError("Actividad no encontrada")
@@ -28,4 +29,6 @@ class ActividadService:
         actividad_id.hora=hora
         actividad_id.lugar=lugar
         actividad_id.descripcion=descripcion
+        actividad_id.estado=estado
+        actividad_id.asignado=asignado
         self.actividad_repository.update(actividad_id)

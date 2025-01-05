@@ -19,7 +19,10 @@ class CampamentoAdapter(CampamentoPort):
         campamento_db.delete()
 
     def get_id(self, id):
-        return campamentodb.objects.get(id=id)
+        try: 
+            return campamentodb.objects.get(id=id)
+        except campamentodb.DoesNotExist:
+            return ValueError(f"Campamento con id {id} no existe.")
 
     def update(self, campamento):
         campamento_id=campamentodb.objects.get(id=campamento.id)
