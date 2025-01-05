@@ -26,7 +26,7 @@ import { CacheProvider } from "@emotion/react";
 import createCache from "@emotion/cache";
 
 // Rutas
-import { parentRoutes, adminRoutes, commonRoutes } from "./routes"; // Asegúrate de que la ruta sea correcta
+import { parentRoutes, adminRoutes,trabajadorRoutes, commonRoutes } from "./routes"; // Asegúrate de que la ruta sea correcta
 
 // Soft UI Dashboard React contexts
 import { useSoftUIController, setMiniSidenav, setOpenConfigurator } from "context";
@@ -93,6 +93,10 @@ export default function App() {
       return parentRoutes.map((route) => (
         <Route key={route.key} path={route.route} element={route.component} />
       ));
+    }else if (userType === "trabajador") {
+      return trabajadorRoutes.map((route) => (
+        <Route key={route.key} path={route.route} element={route.component} />
+      ));
     } else {
       return <Route path="*" element={<Navigate to="/authentication/sign-in" />} />;
     }
@@ -133,7 +137,13 @@ export default function App() {
               color={sidenavColor}
               brand={brand}
               brandName="Camperus"
-              routes={userType === "administrador" ? adminRoutes : parentRoutes}
+              routes={
+                userType === "administrador"
+                ? adminRoutes
+                : userType === "padre"
+                ? parentRoutes
+                : trabajadorRoutes
+              }
               onMouseEnter={handleOnMouseEnter}
               onMouseLeave={handleOnMouseLeave}
             />
@@ -162,7 +172,13 @@ export default function App() {
             color='green'
             brand={brand}
             brandName="Camperus"
-            routes={userType === "administrador" ? adminRoutes : parentRoutes}
+            routes={
+                userType === "administrador"
+                ? adminRoutes
+                : userType === "padre"
+                ? parentRoutes
+                : trabajadorRoutes
+              }
             onMouseEnter={handleOnMouseEnter}
             onMouseLeave={handleOnMouseLeave}
           />

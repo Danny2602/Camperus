@@ -9,4 +9,6 @@ class TrabajadorPort:
     def delete_id(self, id):
         raise NotImplementedError
     def update(self, trabajador):
-        raise NotImplementedError    
+        raise NotImplementedError  
+    def get_by_email(self, email):
+        raise NotImplementedError  

@@ -10,14 +10,12 @@ class PadreService:
     def get_all_padres(self):
         return self.padre_repository.get_all()
 
-    def create_padre(self,nombre,apellido,email,tlf,password):
-
+    def create_padre(self, nombre, apellido, email, tlf, password):
         if not self._validar_telefono(tlf):
             raise ValueError("Número de teléfono no válido")
         # Crear el usuario asociado
-        user=self.user_service.create_user(email,password)
-
-        padre=Padres(nombre,apellido,tlf,email,user)
+        user = self.user_service.create_user(email, password, role='padre')
+        padre = Padres(nombre=nombre, apellido=apellido, tlf=tlf, email=email, user=user)
         self.padre_repository.save_padre(padre)
         return padre
     

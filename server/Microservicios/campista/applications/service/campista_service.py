@@ -5,20 +5,22 @@ from Microservicios.campamento.domain.repositories.grupo_port import GrupoPort
 from Microservicios.campista.applications.service.campista_service_drive import CampistaServiceDrive
 import tempfile
 import os
+
 class CampistaService:
-    def __init__(self,campista_repository:CampistaPort,padre_repository:PadrePort,grupo_repository:GrupoPort, campista_service_drive: CampistaServiceDrive):
-        self.campista_repository=campista_repository
-        self.padre_service=padre_repository
-        self.grupo_repository=grupo_repository
+    def __init__(self, campista_repository: CampistaPort, padre_repository: PadrePort, grupo_repository: GrupoPort, campista_service_drive: CampistaServiceDrive):
+        self.campista_repository = campista_repository
+        self.padre_repository = padre_repository
+        self.grupo_repository = grupo_repository
         self.campista_service_drive = campista_service_drive
+
     def get_all_campistas(self):
         return self.campista_repository.get_all()
-    
+
     def create_campista(self, nombre, fecha_nacimiento, edad, direccion, estado, padre_id, imagen=None):
         try:
             # Si se proporciona padre_id, obtener el objeto padre
             if padre_id is not None:
-                padre = self.padre_service.get_id(padre_id)
+                padre = self.padre_repository.get_id(padre_id)
             else:
                 # Si no se proporciona padre_id, establecer padre como None
                 padre = None
@@ -32,33 +34,32 @@ class CampistaService:
                 os.remove(temp_file_path)  # Eliminar el archivo temporal después de subirlo
             else:
                 imagen_url = None
+
+            campista = Campista(nombre, fecha_nacimiento, edad, direccion, estado, imagen_url, padre, None)
+            campista = self.campista_repository.save_campista(campista)
+            return campista
         except ValueError as e:
             raise ValueError(f"Error al crear campista: {e}")
 
-        campista = Campista(nombre, fecha_nacimiento, edad, direccion, estado, imagen_url, padre,None)
-        campista = self.campista_repository.save_campista(campista)
-        return campista
-
-    
-    def get_id_campista(self,id):
+    def get_id_campista(self, id):
         return self.campista_repository.get_id(id)
-    
-    def get_campistas_padre(self,padre_id):
+
+    def get_campistas_padre(self, padre_id):
         return self.campista_repository.get_by_padre_id(padre_id)
 
-    def get_campistas_grupo(self,grupo_id):
+    def get_campistas_grupo(self, grupo_id):
         return self.campista_repository.get_by_grupo_id(grupo_id)
 
     def delete_id_campista(self, id):
         campista = self.campista_repository.get_id(id)
         if not campista:
             raise ValueError("Campista no encontrado")
-        
+
         # Eliminar la imagen asociada si existe
         if campista.imagen_url:
             file_id = campista.imagen_url.split('id=')[-1]
             self.campista_service_drive.delete_image_from_drive(file_id)
-        
+
         self.campista_repository.delete_id(id)
 
     def update_id_campista(self, id, nombre, fecha_nacimiento, edad, direccion, estado, padre_id, imagen=None):
@@ -89,7 +90,7 @@ class CampistaService:
         campista_id.direccion = direccion
         campista_id.estado = estado
         campista_id.imagen_url = new_imagen_url
-        campista_id.padre_id = padre_id
+        campista_id.padre = self.padre_repository.get_id(padre_id) if padre_id else None
         self.campista_repository.update(campista_id)
 
     def update_campista_grupos(self, campista_ids, grupo_id):

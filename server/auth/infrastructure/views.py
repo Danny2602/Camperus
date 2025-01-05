@@ -6,6 +6,7 @@ from auth.infrastructure.repositories.user_adapter import UserAdapter
 from auth.applications.services.user_service import UserService
 from Microservicios.tutor.applications.service.padre_service import PadreService
 from Microservicios.tutor.infrastructure.repositories.padre_adapter import PadreAdapter
+from Microservicios.trabajador.infrastructure.repositories.trabajador_adapter import TrabajadorAdapter
 from auth.infrastructure.serializers import UserSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 
@@ -26,7 +27,7 @@ class LoginView(APIView):
     
     def post(self, request):
         user_adapter = UserAdapter()
-        user_service = UserService(user_adapter, PadreAdapter())
+        user_service = UserService(user_adapter, PadreAdapter(), TrabajadorAdapter())
 
         email = request.data.get('email')
         password = request.data.get('password')

@@ -50,8 +50,12 @@ function SignIn() {
       // Redirigir según el tipo de usuario
       if (data.user_type === "administrador") {
         navigate('/adminDashboard'); // Redirigir al dashboard del administrador
-      } else {
+      } else if (data.user_type === "padre") {
         navigate('/parentDashboard'); // Redirigir al dashboard del padre
+      } else if (data.user_type === "trabajador") {
+        navigate('/trabajadorDashboard'); // Redirigir al dashboard del trabajador
+      } else {
+        toast.error('Tipo de usuario no reconocido.');
       }
     } catch (error) {
       console.error('Error al iniciar sesión:', error);
