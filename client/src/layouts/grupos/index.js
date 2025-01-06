@@ -4,20 +4,17 @@ import Grid from "@mui/material/Grid";
 // Soft UI Dashboard React components
 import SoftBox from "components/SoftBox";
 
-// Soft UI Dashboard React components
-import MasterCard from "examples/Cards/MasterCard";
-import DefaultInfoCard from "examples/Cards/InfoCards/DefaultInfoCard";
-
 // Soft UI Dashboard React examples
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
 import Footer from "examples/Footer";
+import curved1 from "assets/images/curved-images/curved0.jpg";
 
 import GrupoTable from "layouts/grupos/components/GrupoTable";
 import CampistaTable from "layouts/grupos/components/CampistaTable";
 import ActividadTable from "layouts/grupos/components/ActividadTable";
 import { useFetchCampistasGrupo } from "hooks/campistas/useCampista";
-
+import Header from "components/header/index";
 function Grupos() {
   const [enableCheckboxes, setEnableCheckboxes] = useState(false);
   const [grupoId, setGrupoId] = useState(null);
@@ -32,7 +29,13 @@ function Grupos() {
 
   return (
     <DashboardLayout>
+    <Header
+        image={curved1} // Pasar la URL de la imagen
+        title="GRUPOS CAMPERPLUS" // Pasar el título personalizado
+        subtitle="GRUPOS, ACTIVIDADES & CAMPISTAS" // Pasar el subtítulo personalizado
+      />
       <DashboardNavbar />
+      
       <SoftBox mt={8}>
         <SoftBox mb={12}>
           <Grid container spacing={2}>

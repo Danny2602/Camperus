@@ -20,7 +20,8 @@ import padresTableData from "layouts/tables/admin/data/padresTableData";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import {useFetchCampistas} from 'hooks/campistas/useCampista';
-
+import Header from "components/header";
+import curved14 from "assets/images/curved-images/curved0.jpg";
 function TablesAdmin() {
   // Estados
   const [openDialog, setOpenDialog] = useState(false);
@@ -185,6 +186,11 @@ function TablesAdmin() {
 
   return (
     <DashboardLayout>
+    <Header
+        image={curved14} // Pasar la URL de la imagen
+        title="ADMINISTRADOR" // Pasar el título personalizado
+        subtitle="PADRES & CAMPISTAS" // Pasar el subtítulo personalizado
+      />
       <DashboardNavbar />
       {/* Tabla de Proyectos */}
       <Card>

@@ -12,6 +12,7 @@ import TablesPadres from "layouts/tables/padres";
 
 import Billing from "layouts/billing";
 import Grupos from "layouts/grupos";
+import Reglas from "layouts/reglas";
 import VirtualReality from "layouts/virtual-reality";
 import RTL from "layouts/rtl";
 import Profile from "layouts/profile";
@@ -90,6 +91,14 @@ const adminRoutes = [
     route: "/grupos",
     icon: <CreditCard size="12px" />,
     component: <Grupos />,
+    noCollapse: true,
+  },{
+    type: "collapse",
+    name: "Reglas",
+    key: "reglas",
+    route: "/reglas",
+    icon: <CustomerSupport size="12px" />,
+    component: <Reglas />,
     noCollapse: true,
   },
   // Agrega más rutas específicas para administradores aquí

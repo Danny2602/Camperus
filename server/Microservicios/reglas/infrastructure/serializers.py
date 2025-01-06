@@ -3,4 +3,4 @@ from Microservicios.reglas.infrastructure.models import reglasdb
 class ReglaSerializer(serializers.ModelSerializer):
     class Meta:
         model=reglasdb
-        fields=['nombre','descripcion','asignado']
+        fields=['id','nombre','descripcion','asignado']
