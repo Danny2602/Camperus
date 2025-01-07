@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Card from "@mui/material/Card";
+import { useNavigate } from "react-router-dom"; // Importar useNavigate
 
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
@@ -20,7 +21,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { colors } from "@mui/material";
 
 function TablesPadres() {
-
+  const navigate = useNavigate();
   const { columns: prCols, rows: prRows } = projectsTableData;
 
 
@@ -36,7 +37,7 @@ function TablesPadres() {
       const campistas = await getCampistasId(padreId); // Llama a tu API para obtener los datos
       setCampistas(campistas); // Guarda los campistas en el estado
 
-      const tableData = campistaTableData(campistas, handleEditCampista); // Genera los datos de la tabla // Genera los datos de la tabla
+      const tableData = campistaTableData(campistas, handleEditCampista, handleViewCampista); // Genera los datos de la tabla // Genera los datos de la tabla
 
       setColumnsData(tableData.columns); // Establece las columnas en el estado
       setRowsData(tableData.rows); // Establece las filas en el estado
@@ -52,6 +53,9 @@ function TablesPadres() {
     setOpenDialog(true); // Abre el modal
   };
 
+  const handleViewCampista = (campista) => {
+    navigate(`/campista-overview/${campista.id}`); // Navegar con estado
+  };
 
 
   // Efecto para cargar los campistas al montar el componente

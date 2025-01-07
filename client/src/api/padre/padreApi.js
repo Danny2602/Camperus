@@ -11,6 +11,16 @@ const getPadres = async () => {
         throw error.response?.data || 'Error al obtener los campistas'; // Manejo de errores
     }
 };
+
+const getPadreId = async (padreId) => {
+    try {
+        const response = await axios.get(API_URL + `${padreId}/`); // Llama al endpoint con método GET
+        return response.data; // Devuelve la lista de campistas
+    } catch (error) {
+        console.error('Error al obtener los padres:', error);
+        throw error.response?.data || 'Error al obtener los padres'; // Manejo de errores
+    }
+};
 // Función para realizar una solicitud POST
 const postPadres = async (PadreData) => {
     try {
@@ -42,4 +52,4 @@ const deletePadre = async (id) => {
 };
 
 
-export { getPadres, postPadres, updatePadre, deletePadre }
+export { getPadres, postPadres, updatePadre, deletePadre,getPadreId }

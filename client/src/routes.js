@@ -8,7 +8,7 @@ import AdminDashboard from "layouts/adminDashboard";
 import TrabajadorDashboard from "layouts/trabajadorDashboard";
 import TablesAdmin from "layouts/tables/admin";
 import TablesPadres from "layouts/tables/padres";
-
+import CampistaOverView from "layouts/CampistaOverView";
 
 import Billing from "layouts/billing";
 import Grupos from "layouts/grupos";
@@ -60,7 +60,12 @@ const parentRoutes = [
     component: <Profile />,
     noCollapse: true,
   },
-
+  {
+    route: "/campista-overview/:campistaId",
+    component: <CampistaOverView />,
+    noCollapse: true,
+    hidden: true,
+  },
   // Agrega más rutas específicas para padres aquí
 ];
 
@@ -120,6 +125,7 @@ const adminRoutes = [
     component: <RTL />,
     noCollapse: true,
   },
+  
   // Agrega más rutas específicas para administradores aquí
 ];
 const trabajadorRoutes = [

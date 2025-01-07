@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'; // Importar useCallback
-import { getCampistas, getCampistasGrupoId } from 'api/campista/campistaApi';
+import { getCampistas, getCampistasGrupoId,getCampistasId,getByCampistaId } from 'api/campista/campistaApi';
 
 const useFetchCampistas = () => {
   const [campistas, setCampistas] = useState([]);
@@ -50,4 +50,60 @@ const useFetchCampistasGrupo = (grupoId) => {
   return { campistas, loading, error, fetchCampistasByGrupoId };
 };
 
-export { useFetchCampistasGrupo, useFetchCampistas };
+const useCampistasByPadre = (padreId) => {
+  const [campistas, setCampistas] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const fetchCampistas = useCallback(async () => {
+    setLoading(true);
+    try {
+      const data = await getCampistasId(padreId);
+      setCampistas(data);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setLoading(false);
+    }
+  }, [padreId]);
+
+  useEffect(() => {
+    if (padreId) {
+      fetchCampistas();
+    }
+  }, [padreId, fetchCampistas]);
+
+  return { campistas, loading, error, fetchCampistas };
+};
+// Nuevo Hook: useCampistaById
+const useCampistaById = (campistaId) => {
+  const [campista, setCampista] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const fetchCampista = useCallback(async () => {
+    if (!campistaId) {
+      setError("No se proporcionó un ID de campista.");
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const data = await getByCampistaId(campistaId);
+      setCampista(data);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setLoading(false);
+    }
+  }, [campistaId]);
+
+  useEffect(() => {
+    fetchCampista();
+  }, [fetchCampista]);
+
+  return { campista, loading, error, fetchCampista };
+};
+
+export { useFetchCampistasGrupo, useFetchCampistas,useCampistasByPadre,useCampistaById };

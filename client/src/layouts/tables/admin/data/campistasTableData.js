@@ -78,8 +78,7 @@ function Function({ job, org }) {
 }
 
 function Author({ image, name, email }) {
-  // defaultImage = `https://drive.google.com/thumbnail?id=1GRmMWwjTMzKS0x4xULDODYudj3mCgX0-`;
-  console.log(image);
+
   return (
     <SoftBox display="flex" alignItems="center" px={1} py={0.5}>
       <SoftBox mr={2}>

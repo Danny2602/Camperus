@@ -91,6 +91,7 @@ class CampistaService:
         campista_id.estado = estado
         campista_id.imagen_url = new_imagen_url
         campista_id.padre = self.padre_repository.get_id(padre_id) if padre_id else None
+        
         self.campista_repository.update(campista_id)
 
     def update_campista_grupos(self, campista_ids, grupo_id):

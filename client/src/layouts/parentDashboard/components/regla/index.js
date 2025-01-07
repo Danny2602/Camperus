@@ -1,30 +1,43 @@
-/**
-=========================================================
-* Soft UI Dashboard React - v4.0.1
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/soft-ui-dashboard-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
+import React from "react";
+import { useFetchReglas } from "hooks/regla/useReglas"; // Import the hook
 
 // @mui material components
 import Card from "@mui/material/Card";
 import Icon from "@mui/material/Icon";
+import CircularProgress from "@mui/material/CircularProgress";
 
 // Soft UI Dashboard React components
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 
 // Images
-import ivancik from "assets/images/ivancik.jpg";
 
-function WorkWithTheRockets() {
+import curved2 from "assets/images/curved-images/curved2.jpg"
+
+function Reglas() {
+  const { reglas, loading, error } = useFetchReglas(); // Use the hook
+
+  // Filter reglas assigned to "Campista"
+  const filteredReglas = reglas.filter(regla => regla.asignado === "Campista");
+
+  if (loading) {
+    return (
+      <Card sx={{ height: "100%", display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <CircularProgress />
+      </Card>
+    );
+  }
+
+  if (error) {
+    return (
+      <Card sx={{ height: "100%", display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <SoftTypography variant="h6" color="error">
+          Error al cargar las reglas.
+        </SoftTypography>
+      </Card>
+    );
+  }
+
   return (
     <Card sx={{ height: "100%" }}>
       <SoftBox position="relative" height="100%" p={2}>
@@ -40,21 +53,31 @@ function WorkWithTheRockets() {
               `${linearGradient(
                 rgba(gradients.dark.main, 0.8),
                 rgba(gradients.dark.state, 0.8)
-              )}, url(${ivancik})`,
+              )}, url(${curved2})`,
             backgroundSize: "cover",
           }}
         >
           <SoftBox mb={3} pt={1}>
             <SoftTypography variant="h5" color="white" fontWeight="bold">
-              Work with the rockets
+              Reglas para Campistas
             </SoftTypography>
           </SoftBox>
-          <SoftBox mb={2}>
+          {filteredReglas.length === 0 ? (
             <SoftTypography variant="body2" color="white">
-              Wealth creation is an evolutionarily recent positive-sum game. It is all about who
-              take the opportunity first.
+              No hay reglas asignadas para Campistas.
             </SoftTypography>
-          </SoftBox>
+          ) : (
+            filteredReglas.map((regla) => (
+              <SoftBox key={regla.id} mb={2}>
+                <SoftTypography variant="h6" color="white">
+                  {regla.nombre}
+                </SoftTypography>
+                <SoftTypography variant="body2" color="white">
+                  {regla.descripcion}
+                </SoftTypography>
+              </SoftBox>
+            ))
+          )}
           <SoftTypography
             component="a"
             href="#"
@@ -79,7 +102,7 @@ function WorkWithTheRockets() {
               },
             }}
           >
-            Read More
+            Leer Más
             <Icon sx={{ fontWeight: "bold" }}>arrow_forward</Icon>
           </SoftTypography>
         </SoftBox>
@@ -88,4 +111,4 @@ function WorkWithTheRockets() {
   );
 }
 
-export default WorkWithTheRockets;
+export default Reglas;
