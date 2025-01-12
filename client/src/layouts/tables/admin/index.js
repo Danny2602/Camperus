@@ -185,17 +185,19 @@ function TablesAdmin() {
   }
 
   return (
+    
     <DashboardLayout>
-    <Header
+    
+      <DashboardNavbar />
+      <Header
         image={curved14} // Pasar la URL de la imagen
         title="ADMINISTRADOR" // Pasar el título personalizado
         subtitle="PADRES & CAMPISTAS" // Pasar el subtítulo personalizado
       />
-      <DashboardNavbar />
       {/* Tabla de Proyectos */}
       <Card>
         <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={3} sx={{ backgroundColor: '#C3ED09' }}>
-          <SoftTypography variant="h6" color='white'>Tabla de Padres</SoftTypography>
+          <SoftTypography variant="h4" fontWeight="bold" gutterBottom color="white">Tabla de Padres</SoftTypography>
           <SoftBox display="flex" alignItems="center">
             <IconButton color="inherit" onClick={handleRefresh}>
               <RefreshIcon />
@@ -226,7 +228,7 @@ function TablesAdmin() {
         <SoftBox mb={3}>
           <Card>
             <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={3} sx={{ backgroundColor: '#255632' }}>
-              <SoftTypography variant="h6" color='white'>
+              <SoftTypography variant="h4" fontWeight="bold" gutterBottom color="white">
                 Hijos Inscritos  ({rowsData ? rowsData.length : 0})
               </SoftTypography>
               <SoftBox display="flex" alignItems="center">

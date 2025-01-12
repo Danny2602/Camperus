@@ -79,7 +79,7 @@ function CampistaTable({ enableCheckboxes, setEnableCheckboxes, grupoId, filterB
   return (
     <Card sx={{ height: "100%" }}>
       <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#255632' }}>
-        <SoftTypography variant="h6" fontWeight="medium" textTransform="capitalize" color="white">
+        <SoftTypography variant="h4" fontWeight="bold" gutterBottom color="white">
           Campistas
         </SoftTypography>
         {enableCheckboxes && (

@@ -76,7 +76,7 @@ function ActividadTable({ grupoId }) {
     <Card sx={{ height: "100%" }}>
       <ToastContainer />
       <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#255632' }}>
-        <SoftTypography variant="h6" fontWeight="medium" textTransform="capitalize" color="white">
+        <SoftTypography variant="h4" fontWeight="bold" gutterBottom color="white">
           Actividades
         </SoftTypography>
         <SoftBox display="flex" alignItems="center">

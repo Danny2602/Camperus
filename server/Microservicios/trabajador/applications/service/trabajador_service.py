@@ -2,7 +2,7 @@ from django.db import transaction
 from Microservicios.trabajador.domain.repositories.trabajador_port import TrabajadorPort
 from Microservicios.trabajador.domain.entities.trabajador_model import Trabajador
 from auth.applications.services.user_service import UserService
-
+from django.db import transaction
 class TrabajadorService:
     def __init__(self, trabajador_repository: TrabajadorPort, user_service: UserService):
         self.trabajador_repository = trabajador_repository
@@ -14,9 +14,9 @@ class TrabajadorService:
     @transaction.atomic
     def create_trabajador(self, nombre, telefono, cargo, email, password):
         try:
-            # Crear el usuario asociado con el rol de "trabajador"
+
             user = self.user_service.create_user(email, password, role=cargo)
-            trabajador = Trabajador(nombre, telefono, cargo, email)
+            trabajador = Trabajador(nombre, telefono, cargo, email,user=user)
             self.trabajador_repository.save_trabajador(trabajador)
         except Exception as e:
             # Si ocurre un error, la transacción se revertirá automáticamente
@@ -24,18 +24,34 @@ class TrabajadorService:
 
 
     def get_id_trabajador(self, id):
+        
         return self.trabajador_repository.get_id(id)
+    
 
+    @transaction.atomic
     def delete_id_trabajador(self, id):
-        if not self.trabajador_repository.get_id(id):
+        trabajador = self.trabajador_repository.get_id(id)
+        if not trabajador:
             raise ValueError("Trabajador no encontrado")
-        self.trabajador_repository.delete_id(id)
 
-    def update_id_trabajador(self, id, nombre, telefono, cargo):
-        trabajador_id = self.trabajador_repository.get_id(id)
-        if not trabajador_id:
+        self.trabajador_repository.delete_id(id)
+        self.user_service.user_repository.delete_user(trabajador.user.id)
+
+
+    @transaction.atomic
+    def update_id_trabajador(self, id, nombre, telefono, cargo, email):
+        trabajador = self.trabajador_repository.get_id(id)
+        if not trabajador:
             raise ValueError("Trabajador no encontrado")
-        trabajador_id.nombre = nombre
-        trabajador_id.telefono = telefono
-        trabajador_id.cargo = cargo
-        self.trabajador_repository.update(trabajador_id)
+        
+        trabajador.nombre = nombre
+        trabajador.telefono = telefono
+        trabajador.cargo = cargo
+        trabajador.email = email
+        self.trabajador_repository.update(trabajador)
+
+        # Actualizar el usuario asociado
+        user = trabajador.user
+        user.email = email
+        user.role = cargo
+        self.user_service.user_repository.update_user(user)

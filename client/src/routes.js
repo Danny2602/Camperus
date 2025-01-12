@@ -6,6 +6,7 @@ import Dashboard from "layouts/dashboard";
 import ParentDashboard from "layouts/parentDashboard";
 import AdminDashboard from "layouts/adminDashboard";
 import TrabajadorDashboard from "layouts/trabajadorDashboard";
+import Trabajador from "layouts/trabajador";
 import TablesAdmin from "layouts/tables/admin";
 import TablesPadres from "layouts/tables/padres";
 import CampistaOverView from "layouts/CampistaOverView";
@@ -13,8 +14,7 @@ import CampistaOverView from "layouts/CampistaOverView";
 import Billing from "layouts/billing";
 import Grupos from "layouts/grupos";
 import Reglas from "layouts/reglas";
-import VirtualReality from "layouts/virtual-reality";
-import RTL from "layouts/rtl";
+
 import Profile from "layouts/profile";
 import SignIn from "layouts/authentication/sign-in";
 import SignUp from "layouts/authentication/sign-up";
@@ -106,6 +106,15 @@ const adminRoutes = [
     component: <Reglas />,
     noCollapse: true,
   },
+  {
+    type: "collapse",
+    name: "Trabajadores",
+    key: "Trabajadores",
+    route: "/Trabajadores",
+    icon: <CustomerSupport size="12px" />,
+    component: <Trabajador />,
+    noCollapse: true,
+  },
   // Agrega más rutas específicas para administradores aquí
   {
         type: "collapse",
@@ -116,15 +125,7 @@ const adminRoutes = [
         component: <Billing />,
         noCollapse: true,
       },
-  {
-    type: "collapse",
-    name: "RTL",
-    key: "rtl",
-    route: "/rtl",
-    icon: <Settings size="12px" />,
-    component: <RTL />,
-    noCollapse: true,
-  },
+  
   
   // Agrega más rutas específicas para administradores aquí
 ];

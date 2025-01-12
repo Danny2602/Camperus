@@ -26,7 +26,6 @@ class TrabajadorView(generics.ListAPIView):
         email = data.get('email')
         password = data.get('password')
         
-
         try:
             self.trabajador_service.create_trabajador(nombre, telefono,cargo, email, password)
             return Response({"mensaje": "Trabajador creado con exito"}, status=status.HTTP_201_CREATED)
@@ -40,6 +39,7 @@ class TrabajadorView(generics.ListAPIView):
                 return Response({
                     "id": trabajador.id,
                     "nombre": trabajador.nombre,
+                    "email": trabajador.email,
                     "telefono": trabajador.telefono,
                     "cargo": trabajador.cargo,
                 }, status=status.HTTP_200_OK)
@@ -64,9 +64,9 @@ class TrabajadorView(generics.ListAPIView):
         nombre=data.get('nombre')
         telefono=data.get('telefono')
         cargo=data.get('cargo')
-
+        email=data.get('email')
         try: 
-            self.trabajador_service.update_id_trabajador(id, nombre, telefono, cargo)
+            self.trabajador_service.update_id_trabajador(id, nombre, telefono, cargo,email)
             return Response({"mensaje": "Trabajador actualizado con exito"}, status=status.HTTP_200_OK)
         except ValueError as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)

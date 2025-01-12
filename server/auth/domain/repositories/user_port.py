@@ -19,5 +19,9 @@ class UserPort(ABC):
     @abstractmethod
     def tokens_auth(self,user):
         pass
-
-
+    @abstractmethod
+    def delete_user(self,id):
+        pass
+    @abstractmethod    
+    def update_user(self,user):
+        pass

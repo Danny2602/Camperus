@@ -98,7 +98,7 @@ function Reglas() {
     };
 
   const handleUpdateRegla = async (reglaData,formData) => {
-    console.log(formData);
+  
       try {
           await updateRegla(reglaData, formData);
           fetchReglas() // Refresca la lista de actividades
@@ -119,14 +119,16 @@ function Reglas() {
   );
   const { columns, rows } = ReglasTableData(reglas,handleDeleteButtonClick,handleEditButtonClick);
   return (
+    
     <DashboardLayout>
-      <Header
-        image={curved14} // Pasar la URL de la imagen
-        title="REGLAS DE CAMPERPLUS" // Pasar el título personalizado
-        subtitle="REGLAS CAMPISTAS & TRABAJADORES" // Pasar el subtítulo personalizado
-      />
+      
       
       <SoftBox mt={5} mb={3}>
+      <Header
+        image={curved14}
+        title="REGLAS DE CAMPERPLUS" 
+        subtitle="REGLAS CAMPISTAS & TRABAJADORES" 
+      />
         <Grid container spacing={3}>
           <Grid item xs={12} md={6} xl={4}>
             <Card sx={{ padding: 2 }}>
@@ -233,23 +235,7 @@ function Reglas() {
 
               />
       </SoftBox>
-      <SoftBox mb={3}>
-        <Card>
-          <SoftBox pt={2} px={2}>
-            <SoftBox mb={0.5}>
-              <SoftTypography variant="h6" fontWeight="medium">
-                Projects
-              </SoftTypography>
-            </SoftBox>
-            <SoftBox mb={1}>
-              <SoftTypography variant="button" fontWeight="regular" color="text">
-                Architects design houses
-              </SoftTypography>
-            </SoftBox>
-          </SoftBox>
-          
-        </Card>
-      </SoftBox>
+
 
       <Footer />
     </DashboardLayout>

@@ -38,7 +38,7 @@ function Header({ image, title, subtitle }) {
 
   return (
     <SoftBox position="relative">
-      <DashboardNavbar absolute light />
+      
       <SoftBox
         display="flex"
         alignItems="center"
@@ -72,16 +72,18 @@ function Header({ image, title, subtitle }) {
           <Grid item>
             <SoftBox height="100%" mt={0.5} lineHeight={1}>
               <SoftTypography variant="h5" fontWeight="medium">
-                {title} {/* Usar el título pasado como prop */}
+                {title} 
               </SoftTypography>
               <SoftTypography variant="button" color="text" fontWeight="medium">
-                {subtitle} {/* Usar el subtítulo pasado como prop */}
+                {subtitle} 
               </SoftTypography>
             </SoftBox>
           </Grid>
         </Grid>
       </Card>
+      
     </SoftBox>
+  
   );
 }
 

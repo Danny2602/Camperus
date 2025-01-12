@@ -30,3 +30,14 @@ class UserAdapter(UserPort):
             'refresh': str(refresh),
             'access': str(refresh.access_token),
         }
+    
+    def delete_user(self, id):
+        user = DjangoUser.objects.get(id=id)
+        user.delete()  
+    
+    def update_user(self, user):
+        user_id = DjangoUser.objects.get(id=user.id)
+        user_id.email = user.email
+        user_id.role = user.role
+        user_id.save()
+        return user_id

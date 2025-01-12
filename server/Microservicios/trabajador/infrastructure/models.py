@@ -1,7 +1,9 @@
 from django.db import models
+from django.conf import settings
 
 class trabajadordb(models.Model):
     nombre = models.CharField(max_length=50)
     telefono = models.CharField(max_length=30)
     cargo = models.CharField(max_length=30)
-    email = models.EmailField(unique=True,null=True,blank=True)
+    email = models.EmailField(unique=True, null=True, blank=True)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,null=True,blank=True)  # Relación con User

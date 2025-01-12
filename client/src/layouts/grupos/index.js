@@ -29,13 +29,13 @@ function Grupos() {
 
   return (
     <DashboardLayout>
-    <Header
-        image={curved1} // Pasar la URL de la imagen
-        title="GRUPOS CAMPERPLUS" // Pasar el título personalizado
-        subtitle="GRUPOS, ACTIVIDADES & CAMPISTAS" // Pasar el subtítulo personalizado
-      />
+    
       <DashboardNavbar />
-      
+      <Header
+        image={curved1}
+        title="GRUPOS CAMPERPLUS" 
+        subtitle="GRUPOS, ACTIVIDADES & CAMPISTAS" 
+      />
       <SoftBox mt={8}>
         <SoftBox mb={12}>
           <Grid container spacing={2}>
