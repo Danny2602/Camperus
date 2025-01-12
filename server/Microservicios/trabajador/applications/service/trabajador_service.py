@@ -24,7 +24,6 @@ class TrabajadorService:
 
 
     def get_id_trabajador(self, id):
-        
         return self.trabajador_repository.get_id(id)
     
 

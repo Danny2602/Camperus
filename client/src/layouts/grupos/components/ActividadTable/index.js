@@ -15,7 +15,7 @@ import { useInsertActividad } from "hooks/actividades/useInsertActividad";
 import { useUpdateActividad } from "hooks/actividades/useUpdateActividad";
 import { useDeleteActividad } from "hooks/actividades/useDeleteActividad";
 
-function ActividadTable({ grupoId }) {
+function ActividadTable({ grupoId, grupoNombre }) {
   const { actividades, loading, error, fetchActividadesByGrupoId } = useFetchActividadesGrupo(grupoId);
   const { insertActividad } = useInsertActividad();
   const { updateActividad } = useUpdateActividad();
@@ -77,7 +77,7 @@ function ActividadTable({ grupoId }) {
       <ToastContainer />
       <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#255632' }}>
         <SoftTypography variant="h4" fontWeight="bold" gutterBottom color="white">
-          Actividades
+          Actividades del grupo {grupoNombre}
         </SoftTypography>
         <SoftBox display="flex" alignItems="center">
           <IconButton color="white" onClick={handleRefreshActividades}><RefreshIcon /></IconButton>
@@ -129,6 +129,7 @@ function ActividadTable({ grupoId }) {
 
 ActividadTable.propTypes = {
   grupoId: PropTypes.number,
+  grupoNombre: PropTypes.string,
 };
 
 export default ActividadTable;

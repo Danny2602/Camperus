@@ -11,6 +11,16 @@ const getTrabajador = async () => {
         throw error.response?.data || 'Error al obtener los trabajador'; // Manejo de errores
     }
 };
+const getTrabajadorId = async (trabajadorId) => {
+    try {
+        const response = await axios.get(API_URL + `${trabajadorId}/`); // Llama al endpoint con método GET
+        return response.data; // Devuelve la lista de campistas
+    } catch (error) {
+        console.error('Error al obtener el trabajador:', error);
+        throw error.response?.data || 'Error al obtener el trabjador'; // Manejo de errores
+    }
+};
+
 const postTrabajador = async (trabajadorData) => {
     try {
         const response = await axios.post(API_URL, trabajadorData); // Llama al endpoint con método POST
@@ -38,4 +48,4 @@ const deleteTrabajador = async (id) => {
         throw error.response?.data || 'Error al eliminar la trabajador'; // Manejo de errores
     }
 };
-export {postTrabajador,getTrabajador,deleteTrabajador,updateTrabajador}
+export {postTrabajador,getTrabajador,deleteTrabajador,updateTrabajador,getTrabajadorId}

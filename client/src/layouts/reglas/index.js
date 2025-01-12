@@ -129,12 +129,13 @@ function Reglas() {
         title="REGLAS DE CAMPERPLUS" 
         subtitle="REGLAS CAMPISTAS & TRABAJADORES" 
       />
+      
         <Grid container spacing={3}>
           <Grid item xs={12} md={6} xl={4}>
             <Card sx={{ padding: 2 }}>
             <SoftBox component="form" onSubmit={handleSubmit}>
               <SoftBox mb={2}>
-                <SoftTypography variant="h4" fontWeight="bold" gutterBottom>
+                <SoftTypography variant="h4" fontWeight="bold" gutterBottom >
                 Agregar Nuevo Regla
                 <IconButton color="green" onClick={() => fetchReglas()}><RefreshIcon /></IconButton>
                 </SoftTypography>

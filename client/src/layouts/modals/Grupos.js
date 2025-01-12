@@ -13,11 +13,16 @@ import { useUpdateGroupCampista } from "hooks/campistas/useUpdateCampista"; // I
 import CampistaTableData from "layouts/grupos/data/campistaTableData"; // Importar la función para obtener los datos de la tabla
 import RefreshIcon from "@mui/icons-material/Refresh";
 import IconButton from "@mui/material/IconButton";
+import { useFetchTrabajador } from "hooks/trabajadores/useTrabajador";
+import CustomAutocomplete from "components/Autocomplete";
 const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
+  
   const [formData, setFormData] = useState({
     nombre: "",
-    descripcion: ""
+    descripcion: "",
+    trabajador_id: ""
   });
+  const { trabajadores, loading: trabajadorLoad, error:trabajadorError, fetchTrabajador } = useFetchTrabajador();
   const [tempCampistas, setTempCampistas] = useState([]);
   const [selectedCampistaIds, setSelectedCampistaIds] = useState([]);
   const { campistas, loading, error, fetchCampistasByGrupoId } = useFetchCampistasGrupo(grupo ? grupo.id : null); // Usar el hook
@@ -25,15 +30,19 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
 
   useEffect(() => {
     if (grupo) {
+      
       setFormData({
         nombre: grupo.nombre,
-        descripcion: grupo.descripcion
+        descripcion: grupo.descripcion,
+        trabajador_id: grupo.trabajador_id || null
+        
       });
       fetchCampistasByGrupoId(grupo.id); // Obtener los campistas del grupo seleccionado
     } else {
       setFormData({
         nombre: "",
-        descripcion: ""
+        descripcion: "",
+        trabajador_id: null
       });
     }
   }, [grupo, fetchCampistasByGrupoId]);
@@ -48,15 +57,26 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
     setTempCampistas(campistas);
   }, [campistas]);
 
+  useEffect(() => {
+    fetchTrabajador();
+  }, [fetchTrabajador]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
+  const handleTrabajadorChange = (event, newValue) => {
+    setFormData({
+      ...formData,
+      trabajador_id: newValue ? newValue.id : null
+    });
+  };
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       if (!formData.nombre || !formData.descripcion) {
+        
         toast.error("Todos los campos son obligatorios.");
         return;
       }
@@ -72,14 +92,13 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
       setFormData({ nombre: "", descripcion: "" });
       onClose();
     } catch (error) {
-      console.error("Error al guardar el grupo:", error);
+     
       toast.error("Error al guardar el grupo. Intenta de nuevo.");
     }
   };
 
   const handleRemoveCampistas = async () => {
     try {
-        console.log("Campista IDs seleccionados para eliminar:", selectedCampistaIds);
       await updateGroupCampista(selectedCampistaIds, null); // Actualizar los campistas seleccionados con grupo_id=null
       
       toast.success("Campistas eliminados del grupo con éxito");
@@ -89,7 +108,7 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
       toast.error("Error al eliminar los campistas del grupo");
     }
   };
-
+  
   const handleResetCampistas = () => {
     setTempCampistas(campistas);
     setSelectedCampistaIds([]); // Limpiar la lista de IDs seleccionados
@@ -130,7 +149,26 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
         />
       </SoftBox>
       {grupo && (
-        <SoftBox mt={3}>
+        
+
+      <SoftBox mt={3}>
+        <SoftBox mb={2}>
+          <SoftTypography component="label" variant="caption" fontWeight="bold">
+            Trabajador
+          </SoftTypography>
+          <CustomAutocomplete
+            options={trabajadores}
+            value={formData.trabajador_id}
+            onChange={handleTrabajadorChange}
+            getOptionLabel={(option) => `${option.nombre} ${option.email}`}
+            label="Selecciona un trabajador"
+          />
+          {!formData.trabajador_id && (
+            <SoftTypography variant="caption" color="error">
+              No tiene ningún trabajador asignado
+            </SoftTypography>
+          )}
+      </SoftBox>
           <SoftTypography variant="h6" fontWeight="medium">
             Campistas del Grupo
           </SoftTypography>
@@ -161,7 +199,6 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
           )}
         </SoftBox>
       )}
-      <ToastContainer />
     </CustomModal>
   );
 };

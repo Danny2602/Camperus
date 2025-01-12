@@ -8,12 +8,13 @@ import IconButton from "@mui/material/IconButton";
 import EditIcon from "@mui/icons-material/Edit";
 const GruposTableData = (grupos, handleAddButtonClick, handleDeleteButtonClick, handleEditButtonClick, handleNombreClick) => {
   const rows = grupos.map(grupo => {
-    const { id, nombre, descripcion } = grupo;
-
+    const { id, nombre, descripcion, trabajador_id } = grupo;
+    
     return {
       id: id,
       nombre: nombre,
       descripcion: descripcion,
+      trabajador_id: trabajador_id,
     };
   });
 
@@ -24,7 +25,7 @@ const GruposTableData = (grupos, handleAddButtonClick, handleDeleteButtonClick, 
       </IconButton>
     )},
     { field: "nombre", headerName: "Nombre", flex: 1, renderCell: (params) => (
-      <SoftTypography variant="button" fontWeight="medium" onClick={() => handleNombreClick(params.row.id)}>
+      <SoftTypography variant="button" fontWeight="medium" onClick={() => handleNombreClick(params.row.id, params.row.nombre)}>
         {params.value}
       </SoftTypography>
     )},
@@ -54,6 +55,7 @@ GruposTableData.propTypes = {
       id: PropTypes.number.isRequired,
       nombre: PropTypes.string.isRequired,
       descripcion: PropTypes.string.isRequired,
+      trabajador_id: PropTypes.number.isRequired,
     })
   ).isRequired,
   handleAddButtonClick: PropTypes.func.isRequired,

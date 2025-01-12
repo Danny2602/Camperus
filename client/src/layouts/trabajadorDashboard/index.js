@@ -41,7 +41,7 @@ import OrderOverview from "layouts/trabajadorDashboard/components/OrderOverview"
 // Data
 import reportsBarChartData from "layouts/trabajadorDashboard/data/reportsBarChartData";
 import gradientLineChartData from "layouts/trabajadorDashboard/data/gradientLineChartData";
-
+import Header from "layouts/trabajadorDashboard/components/Header";
 function TrabajadorDashboard() {
   const { size } = typography;
   const { chart, items } = reportsBarChartData;
@@ -49,6 +49,7 @@ function TrabajadorDashboard() {
   return (
     <DashboardLayout>
       <DashboardNavbar />
+      <Header />
       <SoftBox py={3}>
         <SoftBox mb={3}>
           <Grid container spacing={3}>

@@ -21,7 +21,8 @@ class GrupoAdapter(GrupoPort):
 
     def update(self, grupo):
         grupodb_id=grupodb.objects.get(id=grupo.id)
-
+        
         grupodb_id.nombre=grupo.nombre
         grupodb_id.descripcion=grupo.descripcion
+        grupodb_id.trabajador=grupo.trabajador if grupo.trabajador else None
         grupodb_id.save()

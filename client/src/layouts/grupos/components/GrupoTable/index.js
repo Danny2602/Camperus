@@ -16,7 +16,7 @@ import { toast, ToastContainer } from "react-toastify";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import IconButton from "@mui/material/IconButton";
 
-function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull, setSelectedGrupoId }) {
+function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull, setSelectedGrupoId, setSelectedGrupoNombre }) {
   const { grupos, loading, error, fetchGrupos } = useFetchGrupos();
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -79,10 +79,12 @@ function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull, setSelect
 
   const handleRowClick = (params) => {
     setSelectedGrupoId(params.id); // Establece el ID del grupo seleccionado
+    setSelectedGrupoNombre(params.row.nombre); // Establece el nombre del grupo seleccionado
   };
 
-  const handleNombreClick = (id) => {
+  const handleNombreClick = (id, nombre) => {
     setSelectedGrupoId(id); // Establece el ID del grupo seleccionado
+    setSelectedGrupoNombre(nombre); // Establece el nombre del grupo seleccionado
   };
 
   const filteredGrupos = grupos.filter((grupo) =>
@@ -144,6 +146,7 @@ GrupoTable.propTypes = {
   setGrupoId: PropTypes.func.isRequired,
   setFilterByNull: PropTypes.func.isRequired,
   setSelectedGrupoId: PropTypes.func.isRequired,
+  setSelectedGrupoNombre: PropTypes.func.isRequired,
 };
 
 export default GrupoTable;

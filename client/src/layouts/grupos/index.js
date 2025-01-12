@@ -15,12 +15,14 @@ import CampistaTable from "layouts/grupos/components/CampistaTable";
 import ActividadTable from "layouts/grupos/components/ActividadTable";
 import { useFetchCampistasGrupo } from "hooks/campistas/useCampista";
 import Header from "components/header/index";
+
 function Grupos() {
   const [enableCheckboxes, setEnableCheckboxes] = useState(false);
   const [grupoId, setGrupoId] = useState(null);
   const [filterByNull, setFilterByNull] = useState(false);
   const [selectedCampistas, setSelectedCampistas] = useState([]);
   const [selectedGrupoId, setSelectedGrupoId] = useState(null); // Estado para el ID del grupo seleccionado
+  const [selectedGrupoNombre, setSelectedGrupoNombre] = useState(""); // Estado para el nombre del grupo seleccionado
   const { fetchCampistasByGrupoId } = useFetchCampistasGrupo(grupoId);
 
   const handleEnableCheckboxes = () => {
@@ -29,7 +31,6 @@ function Grupos() {
 
   return (
     <DashboardLayout>
-    
       <DashboardNavbar />
       <Header
         image={curved1}
@@ -47,6 +48,7 @@ function Grupos() {
                 fetchCampistasByGrupoId={fetchCampistasByGrupoId} 
                 setSelectedCampistas={setSelectedCampistas} 
                 setSelectedGrupoId={setSelectedGrupoId} // Pasa la función para establecer el ID del grupo seleccionado
+                setSelectedGrupoNombre={setSelectedGrupoNombre} // Pasa la función para establecer el nombre del grupo seleccionado
               />
             </Grid>
             <Grid item xs={12} md={6}>
@@ -62,7 +64,10 @@ function Grupos() {
           </Grid>
         </SoftBox>
         <SoftBox my={3}>
-          <ActividadTable grupoId={selectedGrupoId} /> {/* Pasa el ID del grupo seleccionado */}
+          <ActividadTable 
+            grupoId={selectedGrupoId} 
+            grupoNombre={selectedGrupoNombre} // Pasa el nombre del grupo seleccionado
+          />
         </SoftBox>
       </SoftBox>
       <Footer />

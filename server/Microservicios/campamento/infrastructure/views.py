@@ -9,6 +9,7 @@ from Microservicios.campamento.applications.service.campamento_service import Ca
 
 from Microservicios.campamento.applications.service.grupo_service import GrupoService
 from Microservicios.campamento.infrastructure.repositories.grupo_adapter import GrupoAdapter
+from Microservicios.trabajador.infrastructure.repositories.trabajador_adapter import TrabajadorAdapter
 
 class CampamentoView(APIView):
     serializer_class=CampamentoSerializer
@@ -79,7 +80,7 @@ class GrupoView(generics.ListCreateAPIView):
     serializer_class=GrupoSerializer
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.grupo_service=GrupoService(GrupoAdapter())
+        self.grupo_service=GrupoService(GrupoAdapter(),TrabajadorAdapter())
 
     def get_queryset(self):
         return self.grupo_service.get_all_grupos()
@@ -92,6 +93,7 @@ class GrupoView(generics.ListCreateAPIView):
                     "id": grupo.id,
                     "nombre": grupo.nombre,
                     "descripcion": grupo.descripcion,
+                    "trabajador_id": grupo.trabajador.id
                 }, status=status.HTTP_200_OK)
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_400_NOT_FOUND)
@@ -104,6 +106,7 @@ class GrupoView(generics.ListCreateAPIView):
         data=request.data
         nombre=data.get('nombre')
         descripcion=data.get('descripcion')
+
 
         try:
             # Llamada al servicio que contiene la lógica de negocio
@@ -126,8 +129,9 @@ class GrupoView(generics.ListCreateAPIView):
         data = request.data
         nombre = data.get('nombre')
         descripcion = data.get('descripcion')
+        trabajador_id=data.get('trabajador_id')
         try: 
-            self.grupo_service.update_id_grupo(id, nombre, descripcion)
+            self.grupo_service.update_id_grupo(id, nombre, descripcion,trabajador_id)
             return Response({"mensaje": "Grupo actualizado con éxito"}, status=status.HTTP_200_OK)
         except ValueError as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
