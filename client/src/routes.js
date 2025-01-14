@@ -1,7 +1,5 @@
 
 
-// Soft UI Dashboard React layouts
-import Dashboard from "layouts/dashboard";
 //importar el dahsboard del padre
 import ParentDashboard from "layouts/parentDashboard";
 import AdminDashboard from "layouts/adminDashboard";
@@ -10,12 +8,13 @@ import Trabajador from "layouts/trabajador";
 import TablesAdmin from "layouts/tables/admin";
 import TablesPadres from "layouts/tables/padres";
 import CampistaOverView from "layouts/CampistaOverView";
+import GrupoOverView from "layouts/GrupoOverView";
+import Notificar from "layouts/messages"
 
-import Billing from "layouts/billing";
 import Grupos from "layouts/grupos";
 import Reglas from "layouts/reglas";
 
-import Profile from "layouts/profile";
+// import Profile from "layouts/profile";
 import SignIn from "layouts/authentication/sign-in";
 import SignUp from "layouts/authentication/sign-up";
 
@@ -51,15 +50,15 @@ const parentRoutes = [
     component: <TablesPadres />,
     noCollapse: true,
   },
-  {
-    type: "collapse",
-    name: "Profile",
-    key: "profile",
-    route: "/profile",
-    icon: <CustomerSupport size="12px" />,
-    component: <Profile />,
-    noCollapse: true,
-  },
+  // {
+  //   type: "collapse",
+  //   name: "Profile",
+  //   key: "profile",
+  //   route: "/profile",
+  //   icon: <CustomerSupport size="12px" />,
+  //   component: <Profile />,
+  //   noCollapse: true,
+  // },
   {
     route: "/campista-overview/:campistaId",
     component: <CampistaOverView />,
@@ -116,15 +115,15 @@ const adminRoutes = [
     noCollapse: true,
   },
   // Agrega más rutas específicas para administradores aquí
-  {
-        type: "collapse",
-        name: "Billing",
-        key: "billing",
-        route: "/billing",
-        icon: <CreditCard size="12px" />,
-        component: <Billing />,
-        noCollapse: true,
-      },
+  // {
+  //       type: "collapse",
+  //       name: "Billing",
+  //       key: "billing",
+  //       route: "/billing",
+  //       icon: <CreditCard size="12px" />,
+  //       component: <Billing />,
+  //       noCollapse: true,
+  //     },
   
   
   // Agrega más rutas específicas para administradores aquí
@@ -139,6 +138,21 @@ const trabajadorRoutes = [
     component: <TrabajadorDashboard />,
     noCollapse: true,
   },
+  // {
+  //   type: "collapse",
+  //   name: "Notificar",
+  //   key: "Notificar",
+  //   route: "/Notificar",
+  //   icon: <Document size="12px" />,
+  //   component: <Notificar/>,
+  //   noCollapse: true,
+  // },
+  {
+    route: "/grupo-overview/:grupoId",
+    component: <GrupoOverView />,
+    noCollapse: true,
+    hidden: true,
+  },
 
 ];
 // Rutas comunes
@@ -152,15 +166,16 @@ const commonRoutes = [
     component: <SignIn />,
     noCollapse: true,
   },
-  {
-    type: "collapse",
-    name: "Sign Up",
-    key: "sign-up",
-    route: "/authentication/sign-up",
-    icon: <SpaceShip size="12px" />,
-    component: <SignUp />,
-    noCollapse: true,
-  },
+  // {
+  //   type: "collapse",
+  //   name: "Sign Up",
+  //   key: "sign-up",
+  //   route: "/authentication/sign-up",
+  //   icon: <SpaceShip size="12px" />,
+  //   component: <SignUp />,
+  //   noCollapse: true,
+  // },
+  
 ];
 
 export { parentRoutes, adminRoutes,trabajadorRoutes, commonRoutes };

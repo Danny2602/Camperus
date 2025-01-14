@@ -2,10 +2,13 @@ from django.db import transaction
 from Microservicios.trabajador.domain.repositories.trabajador_port import TrabajadorPort
 from Microservicios.trabajador.domain.entities.trabajador_model import Trabajador
 from auth.applications.services.user_service import UserService
+from Microservicios.campamento.domain.repositories.grupo_port import GrupoPort
 from django.db import transaction
 class TrabajadorService:
-    def __init__(self, trabajador_repository: TrabajadorPort, user_service: UserService):
+    def __init__(self, trabajador_repository: TrabajadorPort, user_service: UserService,grupos_repository:GrupoPort):
         self.trabajador_repository = trabajador_repository
+        self.grupos_repository = grupos_repository
+
         self.user_service = user_service
 
     def get_all_trabajadores(self):
@@ -54,3 +57,6 @@ class TrabajadorService:
         user.email = email
         user.role = cargo
         self.user_service.user_repository.update_user(user)
+    
+    def get_by_grupos(self, trabajador_id):
+        return self.grupos_repository.get_by_trabajador_id(trabajador_id)

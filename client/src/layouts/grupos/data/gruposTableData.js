@@ -9,7 +9,7 @@ import EditIcon from "@mui/icons-material/Edit";
 const GruposTableData = (grupos, handleAddButtonClick, handleDeleteButtonClick, handleEditButtonClick, handleNombreClick) => {
   const rows = grupos.map(grupo => {
     const { id, nombre, descripcion, trabajador_id } = grupo;
-    
+ 
     return {
       id: id,
       nombre: nombre,

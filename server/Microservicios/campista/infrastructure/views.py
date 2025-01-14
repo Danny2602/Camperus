@@ -54,6 +54,7 @@ class CampistaView(generics.ListCreateAPIView):
                     "direccion": campista.direccion,
                     "estado": campista.estado,
                     "imagen_url": campista.imagen_url,
+                    "grupo_id": campista.grupo_id,
                 }, status=status.HTTP_200_OK)
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)

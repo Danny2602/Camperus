@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom"; // Importar useNavigate
 import Icon from "@mui/material/Icon";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -7,25 +7,76 @@ import Grid from "@mui/material/Grid";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
+import SoftInput from "components/SoftInput"; // Importar SoftInput
+import { CustomDataGrid } from "components/datagrid";
 
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
 import Footer from "examples/Footer";
 import Reglas from "layouts/parentDashboard/components/regla";
 import { useCampistaById } from "hooks/campistas/useCampista"; // Importar el hook personalizado
+import { useFetchGrupoId } from "hooks/grupos/useGrupos"; // Importar el hook personalizado
+import { useFetchActividadesGrupo } from "hooks/actividades/useActividad";
+import { useFetchTrabajadorId } from "hooks/trabajadores/useTrabajador"; // Importar el hook personalizado
+import ActividadesTableData from "./data/actividadesTableData"; // Importar el componente de datos de la tabla
 
 function CampistaOverView() {
   const { campistaId } = useParams();
   const navigate = useNavigate(); 
 
-  const { campista, loading, error } = useCampistaById(campistaId);
-  
+  const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
+  const [currentActivity, setCurrentActivity] = useState(null);
+
+  const { campista, loading: loadingCampista, error: errorCampista } = useCampistaById(campistaId);
+  const { grupo, loading: loadingGrupo, error: errorGrupo } = useFetchGrupoId(campista?.grupo_id);
+  const { actividades, loading: loadingActividades, error: errorActividades } = useFetchActividadesGrupo(campista?.grupo_id);
+  const { data, loading: loadingTrabajador, error: errorTrabajador } = useFetchTrabajadorId(grupo?.trabajador_id);
 
   const handleGoBack = () => {
     navigate(-1); // Navegar a la página anterior
   };
 
-  if (loading) {
+  const handleDateChange = (event) => {
+    setSelectedDate(event.target.value);
+  };
+
+  const handleTodayClick = () => {
+    const today = new Date().toISOString().split('T')[0];
+    setSelectedDate(today);
+  };
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const now = new Date();
+      const currentHour = now.getHours();
+      const currentMinute = now.getMinutes();
+      const currentActivity = actividades.find(
+        (actividad) => {
+          const actividadDate = new Date(actividad.fecha).toISOString().split('T')[0];
+          const [actividadHour, actividadMinute] = actividad.hora.split(':').map(Number);
+          return actividadDate === selectedDate && actividadHour === currentHour && actividadMinute <= currentMinute;
+        }
+      );
+      setCurrentActivity(currentActivity);
+    }, 60000); // Actualizar cada minuto
+
+    // Ejecutar inmediatamente para establecer la actividad actual al cargar la página
+    const now = new Date();
+    const currentHour = now.getHours();
+    const currentMinute = now.getMinutes();
+    const currentActivity = actividades.find(
+      (actividad) => {
+        const actividadDate = new Date(actividad.fecha).toISOString().split('T')[0];
+        const [actividadHour, actividadMinute] = actividad.hora.split(':').map(Number);
+        return actividadDate === selectedDate && actividadHour === currentHour && actividadMinute <= currentMinute;
+      }
+    );
+    setCurrentActivity(currentActivity);
+
+    return () => clearInterval(interval);
+  }, [actividades, selectedDate]);
+
+  if (loadingCampista || loadingGrupo || loadingActividades || loadingTrabajador) {
     return (
       <DashboardLayout>
         <DashboardNavbar />
@@ -37,19 +88,25 @@ function CampistaOverView() {
     );
   }
 
-  if (error) {
+  if (errorCampista || errorGrupo || errorActividades || errorTrabajador) {
     return (
       <DashboardLayout>
         <DashboardNavbar />
         <SoftBox display="flex" justifyContent="center" alignItems="center" height="100vh">
           <SoftTypography variant="h6" color="error">
-            {error}
+            {errorCampista || errorGrupo || errorActividades || errorTrabajador}
           </SoftTypography>
         </SoftBox>
         <Footer />
       </DashboardLayout>
     );
   }
+
+  const filteredActividades = actividades.filter(
+    (actividad) => new Date(actividad.fecha).toISOString().split('T')[0] === selectedDate
+  );
+
+  const { columns, rows } = ActividadesTableData(filteredActividades);
 
   return (
     <DashboardLayout>
@@ -68,87 +125,204 @@ function CampistaOverView() {
         </SoftBox>
 
         {/* Sección de Detalles del Campista Presentados como Formulario Estilizado */}
-        <SoftBox mb={3} >
+        <SoftBox mb={3}>
           <SoftTypography variant="h4" gutterBottom>
             Detalles de {campista.nombre}
           </SoftTypography>
-          
         </SoftBox>
         <SoftBox mb={3}>
           <Grid container spacing={3}>
             <Grid item xs={12} lg={7}>
-            <SoftBox
-            component={Paper}
-            p={4}
-            boxShadow="sm"
-            borderRadius="lg"
-            sx={{
-              display: "flex",
-              flexDirection: { xs: "column", md: "row" },
-              alignItems: { xs: "stretch", md: "flex-start" },
-              gap: 4,
-              
-              backgroundColor: "green.main",
-            }}
-          >
-            {/* Información del Campista */}
-            <SoftBox sx={{ flex: 1 }}>
-              <SoftBox mb={2}>
-                <SoftTypography variant="subtitle1" color="white">
-                  <strong>Nombre:</strong> {campista.nombre}
-                </SoftTypography>
-                <SoftTypography variant="subtitle1" color="white">
-                  <strong>Fecha de Nacimiento:</strong>{" "}
-                  {new Date(campista.fecha_nacimiento).toLocaleDateString()}
-                </SoftTypography>
-                <SoftTypography variant="subtitle1" color="white">
-                  <strong>Edad:</strong> {campista.edad} años
-                </SoftTypography>
-                <SoftTypography variant="subtitle1" color="white">
-                  <strong>Dirección:</strong> {campista.direccion}
-                </SoftTypography>
-                <SoftTypography variant="subtitle1" color="white">
-                  <strong>Estado:</strong> {campista.estado}
-                </SoftTypography>
-              </SoftBox>
-              {/* Puedes añadir más detalles aquí si es necesario */}
-            </SoftBox>
+              <SoftBox
+                component={Paper}
+                p={4}
+                boxShadow="sm"
+                borderRadius="lg"
+                sx={{
+                  display: "flex",
+                  flexDirection: { xs: "column", md: "row" },
+                  alignItems: { xs: "stretch", md: "flex-start" },
+                  gap: 4,
+                  backgroundColor: "green.main",
+                }}
+              >
+                {/* Información del Campista */}
+                <SoftBox sx={{ flex: 1 }}>
+                  <SoftBox mb={2}>
+                    <SoftTypography variant="subtitle1" color="white">
+                      <strong>Nombre:</strong> {campista.nombre}
+                    </SoftTypography>
+                    <SoftTypography variant="subtitle1" color="white">
+                      <strong>Fecha de Nacimiento:</strong>{" "}
+                      {new Date(campista.fecha_nacimiento).toLocaleDateString()}
+                    </SoftTypography>
+                    <SoftTypography variant="subtitle1" color="white">
+                      <strong>Edad:</strong> {campista.edad} años
+                    </SoftTypography>
+                    <SoftTypography variant="subtitle1" color="white">
+                      <strong>Dirección:</strong> {campista.direccion}
+                    </SoftTypography>
+                    <SoftTypography variant="subtitle1" color="white">
+                      <strong>Estado:</strong> {campista.estado}
+                    </SoftTypography>
+                  </SoftBox>
+                  {/* Puedes añadir más detalles aquí si es necesario */}
+                </SoftBox>
 
-            {/* Imagen del Campista */}
-            <SoftBox
-              sx={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                width: { xs: "100%", md: "30%" },
-              }}
-            >
-              {campista.imagen_url ? (
-                <img
-                  src={campista.imagen_url}
-                  alt={campista.nombre}
-                  style={{
-                    width: "150px",
-                    height: "200px",
-                    objectFit: "cover",
-                    borderRadius: "8px",
-                    boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+                {/* Imagen del Campista */}
+                <SoftBox
+                  sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    width: { xs: "100%", md: "30%" },
                   }}
-                />
-              ) : (
-                <SoftTypography variant="subtitle1" color="text">
-                  No disponible
-                </SoftTypography>
-              )}
-            </SoftBox>
-          </SoftBox>
+                >
+                  {campista.imagen_url ? (
+                    <img
+                      src={campista.imagen_url}
+                      alt={campista.nombre}
+                      style={{
+                        width: "150px",
+                        height: "200px",
+                        objectFit: "cover",
+                        borderRadius: "8px",
+                        boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+                      }}
+                    />
+                  ) : (
+                    <SoftTypography variant="subtitle1" color="text">
+                      No disponible
+                    </SoftTypography>
+                  )}
+                </SoftBox>
+              </SoftBox>
             </Grid>
             <Grid item xs={12} lg={5}>
               <Reglas />
             </Grid>
           </Grid>
         </SoftBox>
-     
+      
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={7}>
+        {/* Sección de Detalles del Grupo */}
+        <SoftBox mb={3}>
+          <SoftTypography variant="h4" gutterBottom>
+            Detalles del Grupo
+          </SoftTypography>
+          <SoftBox
+            component={Paper}
+            p={4}
+            boxShadow="sm"
+            borderRadius="lg"
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+              backgroundColor: "blue.main",
+            }}
+          >
+            <SoftTypography variant="subtitle1">
+              <strong>Nombre del Grupo:</strong> {grupo.nombre}
+            </SoftTypography>
+            <SoftTypography variant="subtitle1">
+              <strong>Descripción:</strong> {grupo.descripcion}
+            </SoftTypography>
+            {/* Puedes añadir más detalles del grupo aquí si es necesario */}
+          </SoftBox>
+        </SoftBox>
+        </Grid>
+        <Grid item xs={12} lg={5}>
+        {/* Sección de Detalles del Trabajador */}
+        <SoftBox mb={3}>
+          <SoftTypography variant="h4" gutterBottom>
+            Detalles del Trabajador
+          </SoftTypography>
+          <SoftBox
+            component={Paper}
+            p={4}
+            boxShadow="sm"
+            borderRadius="lg"
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+              backgroundColor: "blue.main",
+            }}
+          >
+            <SoftTypography variant="subtitle1">
+              <strong>Trabajador a cargo:</strong> {data.nombre}
+            </SoftTypography>
+            <SoftTypography variant="subtitle1">
+              <strong>Email:</strong> {data.email}
+            </SoftTypography>
+            <SoftTypography variant="subtitle1">
+              <strong>Teléfono:</strong> {data.telefono}
+            </SoftTypography>
+            {/* Puedes añadir más detalles del trabajador aquí si es necesario */}
+          </SoftBox>
+        </SoftBox>
+          </Grid>
+          </Grid>
+        {/* Sección de Actividades */}
+        <SoftBox mb={3}>
+          <SoftTypography variant="h4" gutterBottom>
+            Actividades del Grupo
+          </SoftTypography>
+          <SoftBox mb={2} display="flex" alignItems="center">
+            <SoftInput
+              type="date"
+              value={selectedDate}
+              onChange={handleDateChange}
+              sx={{ mr: 2 }}
+            />
+            <SoftButton variant="contained" color="green" onClick={handleTodayClick}>
+              Hoy
+            </SoftButton>
+          </SoftBox>
+          <SoftBox
+            component={Paper}
+            p={4}
+            boxShadow="sm"
+            borderRadius="lg"
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+              backgroundColor: "blue.main",
+            }}
+          >
+            <CustomDataGrid
+              rows={rows}
+              columns={columns}
+              checkboxSelection={false}
+              autoHeight
+              pageSize={5}
+            />
+          </SoftBox>
+        </SoftBox>
+        {/* <SoftBox mb={3}>
+          <SoftTypography variant="h4" gutterBottom>
+            Actividad Actual
+          </SoftTypography>
+          <SoftBox
+            component={Paper}
+            p={4}
+            boxShadow="sm"
+            borderRadius="lg"
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+              backgroundColor: "blue.main",
+            }}
+          >
+            <SoftTypography variant="subtitle1">
+              {currentActivity ? currentActivity.nombre : "No hay actividad actual"}
+            </SoftTypography>
+          </SoftBox>
+        </SoftBox> */}
       </SoftBox>
       <Footer />
     </DashboardLayout>

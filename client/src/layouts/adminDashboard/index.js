@@ -1,8 +1,7 @@
-
-
 // @mui material components
 import Grid from "@mui/material/Grid";
 import Icon from "@mui/material/Icon";
+import CircularProgress from "@mui/material/CircularProgress"; // Importar CircularProgress
 
 // Soft UI Dashboard React components
 import SoftBox from "components/SoftBox";
@@ -13,123 +12,139 @@ import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
 import Footer from "examples/Footer";
 import MiniStatisticsCard from "examples/Cards/StatisticsCards/MiniStatisticsCard";
-import ReportsBarChart from "examples/Charts/BarCharts/ReportsBarChart";
-import GradientLineChart from "examples/Charts/LineCharts/GradientLineChart";
 
 // Soft UI Dashboard React base styles
 import typography from "assets/theme/base/typography";
 
 // Dashboard layout components
-import BuildByDevelopers from "layouts/adminDashboard/components/BuildByDevelopers";
-import WorkWithTheRockets from "layouts/adminDashboard/components/WorkWithTheRockets";
-import Projects from "layouts/adminDashboard/components/Projects";
-import OrderOverview from "layouts/adminDashboard/components/OrderOverview";
+import Header from "./components/Header";
 
-// Data
-import reportsBarChartData from "layouts/adminDashboard/data/reportsBarChartData";
-import gradientLineChartData from "layouts/adminDashboard/data/gradientLineChartData";
+// Hooks
+import { useFetchGrupos } from "hooks/grupos/useGrupos";
+import { useFetchReglas } from "hooks/regla/useReglas";
+import { useFetchCampistas } from "hooks/campistas/useCampista";
 
 function AdminDashboard() {
     const { size } = typography;
-    const { chart, items } = reportsBarChartData;
+
+    // Llamar a los hooks para obtener los datos
+    const { grupos, loading: loadingGrupos, error: errorGrupos } = useFetchGrupos();
+    const { reglas, loading: loadingReglas, error: errorReglas } = useFetchReglas();
+    const { campistas, loading: loadingCampistas, error: errorCampistas } = useFetchCampistas();
+
+    if (loadingGrupos || loadingReglas || loadingCampistas) {
+        return (
+            <DashboardLayout>
+                <DashboardNavbar />
+                <SoftBox display="flex" justifyContent="center" alignItems="center" height="100vh">
+                    <CircularProgress />
+                </SoftBox>
+                <Footer />
+            </DashboardLayout>
+        );
+    }
+
+    if (errorGrupos || errorReglas || errorCampistas) {
+        return (
+            <DashboardLayout>
+                <DashboardNavbar />
+                <SoftBox display="flex" justifyContent="center" alignItems="center" height="100vh">
+                    <SoftTypography variant="h6" color="error">
+                        {errorGrupos || errorReglas || errorCampistas}
+                    </SoftTypography>
+                </SoftBox>
+                <Footer />
+            </DashboardLayout>
+        );
+    }
 
     return (
         <DashboardLayout>
             <DashboardNavbar />
+            <Header />
             <SoftBox py={3}>
                 <SoftBox mb={3}>
                     <Grid container spacing={3}>
                         <Grid item xs={12} sm={6} xl={3}>
                             <MiniStatisticsCard
-                                title={{ text: "today's money" }}
-                                count="$53,000"
-                                percentage={{ color: "success", text: "+55%" }}
-                                icon={{ color: "info", component: "paid" }}
+                                title={{ text: "Total Grupos" }}
+                                count={grupos.length}
+                            
+                                icon={{ color: "success", component: "group" }}
                             />
                         </Grid>
                         <Grid item xs={12} sm={6} xl={3}>
                             <MiniStatisticsCard
-                                title={{ text: "today's users" }}
-                                count="2,300"
-                                percentage={{ color: "success", text: "+3%" }}
-                                icon={{ color: "info", component: "public" }}
+                                title={{ text: "Total Reglas" }}
+                                count={reglas.length}
+                         
+                                icon={{ color: "success", component: "rule" }}
                             />
                         </Grid>
                         <Grid item xs={12} sm={6} xl={3}>
                             <MiniStatisticsCard
-                                title={{ text: "new clients" }}
-                                count="+3,462"
-                                percentage={{ color: "error", text: "-2%" }}
-                                icon={{ color: "info", component: "emoji_events" }}
+                                title={{ text: "Total Campistas" }}
+                                count={campistas.length}
+                       
+                                icon={{ color: "warning", component: "face" }}
                             />
                         </Grid>
                         <Grid item xs={12} sm={6} xl={3}>
                             <MiniStatisticsCard
-                                title={{ text: "sales" }}
-                                count="$103,430"
-                                percentage={{ color: "success", text: "+5%" }}
-                                icon={{
-                                    color: "info",
-                                    component: "shopping_cart",
+                                title={{ text: "Administrar" }}
+                                count="3 Nuevos"
+                              
+                                icon={{ color: "info", component: "admin_panel_settings" }}
+                            />
+                        </Grid>
+                    </Grid>
+                </SoftBox>
+                <SoftBox mb={3}>
+                    <Grid container spacing={3}>
+                        <Grid item xs={12} lg={7}>
+                            <SoftBox
+                                component="div"
+                                p={3}
+                                borderRadius="lg"
+                                shadow="lg"
+                                sx={{
+                                    backgroundColor: "green.main",
                                 }}
-                            />
+                            >
+                                <SoftTypography variant="h6" fontWeight="medium" color="white">
+                                    ADMINSITRAR
+                                </SoftTypography>
+                                <SoftTypography variant="body2" color="white">
+                                    Administra las actividades de los campistas.
+                                </SoftTypography>
+                            </SoftBox>
+                        </Grid>
+                        <Grid item xs={12} lg={5}>
+                            <SoftBox
+                                component="div"
+                                p={3}
+                                borderRadius="lg"
+                                shadow="lg"
+                                sx={{
+                                    backgroundColor: "green.main",
+                                }}
+                            >
+                                <SoftTypography variant="h6" fontWeight="medium" color="white">
+                                    GESTIONA LOS GRUPOS
+                                </SoftTypography>
+                                <SoftTypography variant="body2" color="white">
+                                    Ver y gestionar grupos de campistas.
+                                </SoftTypography>
+                            </SoftBox>
                         </Grid>
                     </Grid>
                 </SoftBox>
                 <SoftBox mb={3}>
                     <Grid container spacing={3}>
-                        <Grid item xs={12} lg={7}>
-                            <BuildByDevelopers />
-                        </Grid>
-                        <Grid item xs={12} lg={5}>
-                            <WorkWithTheRockets />
-                        </Grid>
+                       
+                       
                     </Grid>
                 </SoftBox>
-                <SoftBox mb={3}>
-                    <Grid container spacing={3}>
-                        <Grid item xs={12} lg={5}>
-                            <ReportsBarChart
-                                title="active users"
-                                description={
-                                    <>
-                                        (<strong>+23%</strong>) than last week
-                                    </>
-                                }
-                                chart={chart}
-                                items={items}
-                            />
-                        </Grid>
-                        <Grid item xs={12} lg={7}>
-                            <GradientLineChart
-                                title="Sales Overview"
-                                description={
-                                    <SoftBox display="flex" alignItems="center">
-                                        <SoftBox fontSize={size.lg} color="success" mb={0.3} mr={0.5} lineHeight={0}>
-                                            <Icon className="font-bold">arrow_upward</Icon>
-                                        </SoftBox>
-                                        <SoftTypography variant="button" color="text" fontWeight="medium">
-                                            4% more{" "}
-                                            <SoftTypography variant="button" color="text" fontWeight="regular">
-                                                in 2021
-                                            </SoftTypography>
-                                        </SoftTypography>
-                                    </SoftBox>
-                                }
-                                height="20.25rem"
-                                chart={gradientLineChartData}
-                            />
-                        </Grid>
-                    </Grid>
-                </SoftBox>
-                <Grid container spacing={3}>
-                    <Grid item xs={12} md={6} lg={8}>
-                        <Projects />
-                    </Grid>
-                    <Grid item xs={12} md={6} lg={4}>
-                        <OrderOverview />
-                    </Grid>
-                </Grid>
             </SoftBox>
             <Footer />
         </DashboardLayout>

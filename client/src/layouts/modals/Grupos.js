@@ -30,7 +30,7 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
 
   useEffect(() => {
     if (grupo) {
-      
+     
       setFormData({
         nombre: grupo.nombre,
         descripcion: grupo.descripcion,

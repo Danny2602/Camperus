@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { getTrabajador, getTrabajadorId } from "api/trabajador/trabajadorApi"; // Importa la función getTrabajador
+import { getGrupoByTrabajadorId } from "api/trabajador/TrabajadorApiDif";
 
 const useFetchTrabajador = () => {
   const [trabajadores, setTrabajadores] = useState([]); // Estado para almacenar los trabajadores
@@ -54,4 +55,30 @@ const useFetchTrabajadorId = (trabajadorId) => {
   return { data, loading, error, fetchTrabajador };
 };
 
-export { useFetchTrabajador, useFetchTrabajadorId };
+const useFetchTrabajadorGrupoId = (trabajadorId) => {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const fetchTrabajadorGrupo = useCallback(async () => {
+    setLoading(true);
+    try {
+      const result = await getGrupoByTrabajadorId(trabajadorId);
+      setData(result);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setLoading(false);
+    }
+  }, [trabajadorId]);
+
+  useEffect(() => {
+    if (trabajadorId) {
+      fetchTrabajadorGrupo();
+    }
+  }, [trabajadorId, fetchTrabajadorGrupo]);
+
+  return { data, loading, error, fetchTrabajadorGrupo };
+};
+
+export { useFetchTrabajador, useFetchTrabajadorId, useFetchTrabajadorGrupoId };

@@ -3,17 +3,18 @@ from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from Microservicios.trabajador.infrastructure.serializers import TrabajadorSerializer
-
 from Microservicios.trabajador.infrastructure.repositories.trabajador_adapter import TrabajadorAdapter
 from Microservicios.trabajador.applications.service.trabajador_service import TrabajadorService
 from Microservicios.tutor.infrastructure.repositories.padre_adapter import PadreAdapter
 from auth.applications.services.user_service import UserService
 from auth.infrastructure.repositories.user_adapter import UserAdapter
+from Microservicios.campamento.infrastructure.repositories.grupo_adapter import GrupoAdapter
+
 class TrabajadorView(generics.ListAPIView):
     serializer_class=TrabajadorSerializer
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.trabajador_service = TrabajadorService(TrabajadorAdapter(), UserService(UserAdapter(),PadreAdapter(),TrabajadorAdapter()))
+        self.trabajador_service = TrabajadorService(TrabajadorAdapter(), UserService(UserAdapter(),PadreAdapter(),TrabajadorAdapter()),GrupoAdapter())
 
     def get_queryset(self):
         return self.trabajador_service.get_all_trabajadores()
@@ -32,7 +33,7 @@ class TrabajadorView(generics.ListAPIView):
         except ValueError as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
     
-    def get(self, request, id=None, **kwargs):
+    def get(self, request, id=None,trabajador_id=None, **kwargs):
         if id:
             try: 
                 trabajador = self.trabajador_service.get_id_trabajador(id)
@@ -43,6 +44,20 @@ class TrabajadorView(generics.ListAPIView):
                     "telefono": trabajador.telefono,
                     "cargo": trabajador.cargo,
                 }, status=status.HTTP_200_OK)
+            except ValueError as e:
+                return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
+        elif trabajador_id:
+            try:
+                grupos = self.trabajador_service.get_by_grupos(trabajador_id)
+                grupos_data = [
+                    {
+                        "id": grupo.id,
+                        "nombre": grupo.nombre,
+                        "descripcion": grupo.descripcion,
+                        "trabajador": grupo.trabajador.id,
+                    } for grupo in grupos
+                ]
+                return Response(grupos_data, status=status.HTTP_200_OK)
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
         else:
@@ -70,3 +85,4 @@ class TrabajadorView(generics.ListAPIView):
             return Response({"mensaje": "Trabajador actualizado con exito"}, status=status.HTTP_200_OK)
         except ValueError as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+

@@ -68,7 +68,7 @@ const CustomDataGrid = ({ rows, columns, checkboxSelection, onSelectionModelChan
             checkboxSelection={checkboxSelection}
             onRowSelectionModelChange={(newRowSelectionModel) => {
                 setRowSelectionModel(newRowSelectionModel);
-                console.log("Selection Changed:", newRowSelectionModel); // Verifica qué datos se están enviando
+               
                 if (onSelectionModelChange) {
                     onSelectionModelChange(newRowSelectionModel);
                 }

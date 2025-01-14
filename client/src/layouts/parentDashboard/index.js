@@ -13,19 +13,14 @@ import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
 import Footer from "examples/Footer";
 import MiniStatisticsCard from "examples/Cards/StatisticsCards/MiniStatisticsCard";
-import ReportsBarChart from "examples/Charts/BarCharts/ReportsBarChart";
-import GradientLineChart from "examples/Charts/LineCharts/GradientLineChart";
 
 // Soft UI Dashboard React estilos base
 import typography from "assets/theme/base/typography";
 
 // Componentes de diseño del dashboard
 import Reglas from "layouts/parentDashboard/components/regla";
-import Projects from "layouts/parentDashboard/components/Projects";
-import OrderOverview from "layouts/parentDashboard/components/OrderOverview";
 
 import reportsBarChartData from "layouts/parentDashboard/data/reportsBarChartData";
-import gradientLineChartData from "layouts/parentDashboard/data/gradientLineChartData";
 import Header from "./components/Header";
 import ProfilesList from "components/Lists/ProfilesList"; // Importación actualizada
 

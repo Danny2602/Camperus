@@ -15,15 +15,13 @@ import { getCampistasId } from "api/campista/campistaApi";
 import { updateCampista } from "api/campista/campistaApi";
 import { postCampista } from "api/campista/campistaApi";
 import campistaTableData from "layouts/tables/padres/data/campistasTableData";
-import projectsTableData from "layouts/tables/data/projectsTableData";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { colors } from "@mui/material";
 
 function TablesPadres() {
   const navigate = useNavigate();
-  const { columns: prCols, rows: prRows } = projectsTableData;
-
+ 
 
   // Estados
   const [openDialog, setOpenDialog] = useState(false);
@@ -132,7 +130,7 @@ function TablesPadres() {
         </SoftBox>
 
         {/* Tabla de Proyectos */}
-        <Card>
+        {/* <Card>
           <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={3}>
             <SoftTypography variant="h6">Projects table</SoftTypography>
           </SoftBox>
@@ -150,7 +148,7 @@ function TablesPadres() {
 
           </SoftBox>
 
-        </Card>
+        </Card> */}
       </SoftBox>
       <FormDialog
         open={openDialog}

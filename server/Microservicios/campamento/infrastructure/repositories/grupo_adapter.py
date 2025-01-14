@@ -15,6 +15,9 @@ class GrupoAdapter(GrupoPort):
     def get_id(self, id):
         return grupodb.objects.get(id=id)
     
+    def get_by_trabajador_id(self, trabajador_id):
+        return grupodb.objects.filter(trabajador=trabajador_id)
+    
     def delete_id(self, id):
         grupo_db=grupodb.objects.get(id=id)
         grupo_db.delete()

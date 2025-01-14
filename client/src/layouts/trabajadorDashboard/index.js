@@ -1,50 +1,111 @@
-/**
-=========================================================
-* Soft UI Dashboard React - v4.0.1
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/soft-ui-dashboard-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
-
-// @mui material components
+import React, { useState, useEffect } from "react";
 import Grid from "@mui/material/Grid";
 import Icon from "@mui/material/Icon";
+import CircularProgress from "@mui/material/CircularProgress";
 
 // Soft UI Dashboard React components
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
+import ProfilesList from "components/Lists/ProfilesList"; // Importación actualizada
 
 // Soft UI Dashboard React examples
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
 import Footer from "examples/Footer";
 import MiniStatisticsCard from "examples/Cards/StatisticsCards/MiniStatisticsCard";
-import ReportsBarChart from "examples/Charts/BarCharts/ReportsBarChart";
-import GradientLineChart from "examples/Charts/LineCharts/GradientLineChart";
 
 // Soft UI Dashboard React base styles
 import typography from "assets/theme/base/typography";
 
 // Dashboard layout components
-import BuildByDevelopers from "layouts/trabajadorDashboard/components/BuildByDevelopers";
-import WorkWithTheRockets from "layouts/trabajadorDashboard/components/WorkWithTheRockets";
-import Projects from "layouts/trabajadorDashboard/components/Projects";
-import OrderOverview from "layouts/trabajadorDashboard/components/OrderOverview";
+import Reglas from "layouts/trabajadorDashboard/components/regla";
 
 // Data
 import reportsBarChartData from "layouts/trabajadorDashboard/data/reportsBarChartData";
-import gradientLineChartData from "layouts/trabajadorDashboard/data/gradientLineChartData";
 import Header from "layouts/trabajadorDashboard/components/Header";
+import SoftButton from "components/SoftButton";
+// Importar el hook personalizado
+import { useFetchTrabajadorGrupoId } from "hooks/trabajadores/useTrabajador";
+
 function TrabajadorDashboard() {
   const { size } = typography;
   const { chart, items } = reportsBarChartData;
+  const [currentDate, setCurrentDate] = useState("");
+  const [currentTime, setCurrentTime] = useState("");
+  const [dayOfWeek, setDayOfWeek] = useState("");
+  const [randomStat, setRandomStat] = useState("");
+
+  // Obtener el trabajadorId de localStorage
+  const trabajadorId = localStorage.getItem('user_id');
+
+  // Usar el hook para obtener datos de los grupos del trabajador
+  const { data: grupos, loading, error } = useFetchTrabajadorGrupoId(trabajadorId);
+
+  // Configurar intervalos para actualizar fecha y hora
+  useEffect(() => {
+    const updateDateTime = () => {
+      const now = new Date();
+      const optionsDate = { year: 'numeric', month: 'long', day: 'numeric' };
+      const optionsTime = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      
+      setCurrentDate(now.toLocaleDateString(undefined, optionsDate));
+      setCurrentTime(now.toLocaleTimeString(undefined, optionsTime));
+      
+      const days = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+      setDayOfWeek(days[now.getDay()]);
+      
+      // Generar una estadística aleatoria como ejemplo
+      setRandomStat(`${Math.floor(Math.random() * 1000)} visitas`);
+    };
+
+    // Actualizar inmediatamente
+    updateDateTime();
+
+    // Actualizar cada segundo
+    const timer = setInterval(updateDateTime, 1000);
+
+    // Limpiar el intervalo al desmontar
+    return () => clearInterval(timer);
+  }, []);
+
+  // Manejar estado de carga
+  if (loading) {
+    return (
+      <DashboardLayout>
+        <DashboardNavbar />
+        <SoftBox display="flex" justifyContent="center" alignItems="center" height="100vh">
+          <CircularProgress />
+        </SoftBox>
+      </DashboardLayout>
+    );
+  }
+
+  // Manejar errores
+  if (error) {
+    return (
+      <DashboardLayout>
+        <DashboardNavbar />
+        <SoftBox display="flex" justifyContent="center" alignItems="center" height="100vh">
+          <SoftTypography variant="h6" color="error">
+            Error al cargar los datos de los grupos.
+          </SoftTypography>
+        </SoftBox>
+      </DashboardLayout>
+    );
+  }
+
+  // Mapear los grupos para que coincidan con la estructura requerida por ProfilesList
+  const grupoListData = grupos.map((grupo) => ({
+    id: grupo.id, // Asegúrate de que cada grupo tenga un id único
+    name: grupo.nombre, // Mostrar solo el nombre
+    description: grupo.descripcion, // Incluir descripción
+    action: {
+      type: "internal",
+      route: `/grupo-overview/${grupo.id}`, // Ajusta la ruta según tu configuración de rutas
+      color: "success", // Cambiar a verde
+      label: <SoftButton color="success"><Icon>visibility</Icon></SoftButton>, // Icono de ojo
+    },
+  }));
 
   return (
     <DashboardLayout>
@@ -53,97 +114,57 @@ function TrabajadorDashboard() {
       <SoftBox py={3}>
         <SoftBox mb={3}>
           <Grid container spacing={3}>
+            {/* Card 1: Fecha Actual */}
             <Grid item xs={12} sm={6} xl={3}>
               <MiniStatisticsCard
-                title={{ text: "today's money" }}
-                count="$53,000"
-                percentage={{ color: "success", text: "+55%" }}
-                icon={{ color: "info", component: "paid" }}
+                title={{ text: "Fecha Actual" }}
+                count={currentDate}
+                percentage={{ color: "success", text: "" }}
+                icon={{ color: "success", component: "calendar_today" }}
               />
             </Grid>
+            
+            {/* Card 2: Hora Actual */}
             <Grid item xs={12} sm={6} xl={3}>
               <MiniStatisticsCard
-                title={{ text: "today's users" }}
-                count="2,300"
-                percentage={{ color: "success", text: "+3%" }}
-                icon={{ color: "info", component: "public" }}
+                title={{ text: "Hora Actual" }}
+                count={currentTime}
+                percentage={{ color: "success", text: "" }}
+                icon={{ color: "info", component: "access_time" }}
               />
             </Grid>
+            
+            {/* Card 3: Día de la Semana */}
             <Grid item xs={12} sm={6} xl={3}>
               <MiniStatisticsCard
-                title={{ text: "new clients" }}
-                count="+3,462"
-                percentage={{ color: "error", text: "-2%" }}
-                icon={{ color: "info", component: "emoji_events" }}
+                title={{ text: "Día de la Semana" }}
+                count={dayOfWeek}
+                percentage={{ color: "success", text: "" }}
+                icon={{ color: "warning", component: "event" }}
               />
             </Grid>
-            <Grid item xs={12} sm={6} xl={3}>
-              <MiniStatisticsCard
-                title={{ text: "sales" }}
-                count="$103,430"
-                percentage={{ color: "success", text: "+5%" }}
-                icon={{
-                  color: "info",
-                  component: "shopping_cart",
-                }}
-              />
-            </Grid>
+            
+            {/* Card 4: Estadística Aleatoria */}
+            
           </Grid>
         </SoftBox>
         <SoftBox mb={3}>
           <Grid container spacing={3}>
-            <Grid item xs={12} lg={7}>
-              <BuildByDevelopers />
+            <Grid item xs={12} md={6} lg={8}>
+              {grupoListData.length > 0 ? (
+                <ProfilesList title="Grupos" profiles={grupoListData} /> // Datos dinámicos
+              ) : (
+                <SoftTypography variant="h5" color="textSecondary">
+                  Sin grupos asignados
+                </SoftTypography>
+              )}
             </Grid>
-            <Grid item xs={12} lg={5}>
-              <WorkWithTheRockets />
-            </Grid>
-          </Grid>
-        </SoftBox>
-        <SoftBox mb={3}>
-          <Grid container spacing={3}>
-            <Grid item xs={12} lg={5}>
-              <ReportsBarChart
-                title="active users"
-                description={
-                  <>
-                    (<strong>+23%</strong>) than last week
-                  </>
-                }
-                chart={chart}
-                items={items}
-              />
-            </Grid>
-            <Grid item xs={12} lg={7}>
-              <GradientLineChart
-                title="Sales Overview"
-                description={
-                  <SoftBox display="flex" alignItems="center">
-                    <SoftBox fontSize={size.lg} color="success" mb={0.3} mr={0.5} lineHeight={0}>
-                      <Icon className="font-bold">arrow_upward</Icon>
-                    </SoftBox>
-                    <SoftTypography variant="button" color="text" fontWeight="medium">
-                      4% more{" "}
-                      <SoftTypography variant="button" color="text" fontWeight="regular">
-                        in 2021
-                      </SoftTypography>
-                    </SoftTypography>
-                  </SoftBox>
-                }
-                height="20.25rem"
-                chart={gradientLineChartData}
-              />
+            <Grid item xs={12} md={6} lg={4}>
+              <Reglas />
             </Grid>
           </Grid>
         </SoftBox>
-        <Grid container spacing={3}>
-          <Grid item xs={12} md={6} lg={8}>
-            <Projects />
-          </Grid>
-          <Grid item xs={12} md={6} lg={4}>
-            <OrderOverview />
-          </Grid>
-        </Grid>
+        
       </SoftBox>
       <Footer />
     </DashboardLayout>
