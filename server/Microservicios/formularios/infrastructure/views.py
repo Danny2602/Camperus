@@ -1,12 +1,14 @@
 from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
 from Microservicios.formularios.applications.services.formulario_service import FormularioService
 from Microservicios.formularios.infrastructure.serializers import FormularioSerializer
 from Microservicios.formularios.infrastructure.repositories.formulario_adapter import FormularioAdapter
 
 class FormularioView(generics.ListAPIView):
     serializer_class = FormularioSerializer
+    permission_classes = [IsAuthenticated] 
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)

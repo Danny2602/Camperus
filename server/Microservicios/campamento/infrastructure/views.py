@@ -2,6 +2,7 @@
 from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
 from Microservicios.campamento.infrastructure.serializers import CampamentoSerializer, GrupoSerializer
 
 from Microservicios.campamento.infrastructure.repositories.campamento_adapter import CampamentoAdapter
@@ -13,6 +14,7 @@ from Microservicios.trabajador.infrastructure.repositories.trabajador_adapter im
 
 class CampamentoView(APIView):
     serializer_class=CampamentoSerializer
+    permission_classes = [IsAuthenticated] 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.campamento_service=CampamentoService(CampamentoAdapter())
@@ -77,6 +79,7 @@ class CampamentoView(APIView):
     
 
 class GrupoView(generics.ListCreateAPIView):
+    permission_classes = [] 
     serializer_class=GrupoSerializer
     def __init__(self, **kwargs):
         super().__init__(**kwargs)

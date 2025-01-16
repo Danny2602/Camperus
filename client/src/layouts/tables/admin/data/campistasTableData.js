@@ -15,14 +15,14 @@ import defaultImage from "assets/images/logos/imgesc.jpg";
 const getStatusColor = (status) => {
 
   switch (status) {
-    case 'Activo':
-      return { color: 'success', badgeContent: 'Activo' };
-    case 'De baja':
-      return { color: 'secondary', badgeContent: 'De baja' };
-    case 'Desactivo':
-      return { color: 'warning', badgeContent: 'Desactivo' };
+    case 'Aprobado':
+      return { color: 'success', badgeContent: 'Aprobado' };
+    case 'Suspendido':
+      return { color: 'secondary', badgeContent: 'Suspendido' };
     case 'En espera':
-      return { color: 'green', badgeContent: 'En espera' };
+      return { color: 'warning', badgeContent: 'En espera' };
+    // case 'En espera':
+    //   return { color: 'green', badgeContent: 'En espera' };
     default:
       return { color: 'default', badgeContent: 'Desconocido' };
   }
@@ -101,7 +101,7 @@ function Author({ image, name, email }) {
 const campistaTableData = (campistas, onEdit, onDelete) => {
   const rows = campistas.map(campista => {
     const { id, nombre, edad, direccion, estado, fecha_nacimiento, imagen_url } = campista;
-
+    
     const { color, badgeContent } = getStatusColor(estado);
 
     return {

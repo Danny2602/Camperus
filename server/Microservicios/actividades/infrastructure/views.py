@@ -1,5 +1,6 @@
 import logging
 from rest_framework import generics, status
+from rest_framework.permissions import IsAuthenticated
 
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -11,7 +12,7 @@ from Microservicios.campamento.infrastructure.repositories.grupo_adapter import 
 
 class ActividadView(generics.ListAPIView):
     serializer_class=ActividadSerializer
-  
+    permission_classes = [IsAuthenticated] 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.actividad_service=ActividadService(ActividadAdapter(),GrupoAdapter())

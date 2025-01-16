@@ -1,9 +1,7 @@
-
-
 import { useState, useEffect } from "react";
 
 // react-router components
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link, useNavigate } from "react-router-dom";
 
 // prop-types is a library for typechecking of props.
 import PropTypes from "prop-types";
@@ -41,13 +39,13 @@ import {
   setOpenConfigurator,
 } from "context";
 
-
 function DashboardNavbar({ absolute, light, isMini }) {
   const [navbarType, setNavbarType] = useState();
   const [controller, dispatch] = useSoftUIController();
   const { miniSidenav, transparentNavbar, fixedNavbar, openConfigurator } = controller;
   const [openMenu, setOpenMenu] = useState(false);
   const route = useLocation().pathname.split("/").slice(1);
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Setting the navbar type
@@ -80,6 +78,17 @@ function DashboardNavbar({ absolute, light, isMini }) {
   const handleConfiguratorOpen = () => setOpenConfigurator(dispatch, !openConfigurator);
   const handleOpenMenu = (event) => setOpenMenu(event.currentTarget);
   const handleCloseMenu = () => setOpenMenu(false);
+
+  // Función para manejar el cierre de sesión
+  const handleLogout = () => {
+    // Eliminar los tokens de autenticación del almacenamiento local
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("refresh_token");
+    localStorage.removeItem("user_type");
+    localStorage.removeItem("user_id");
+    // Redirigir al usuario a la página de inicio de sesión
+    navigate("/authentication/sign-in");
+  };
 
   // Render the notifications menu
   const renderMenu = () => (
@@ -114,7 +123,7 @@ function DashboardNavbar({ absolute, light, isMini }) {
           </Icon>
         }
         title={["", "Payment successfully completed"]}
-        date="2 days"
+        date="2 days"}
         onClick={handleCloseMenu}
       /> */}
     </Menu>
@@ -139,24 +148,22 @@ function DashboardNavbar({ absolute, light, isMini }) {
               />
             </SoftBox> */}
             <SoftBox color={light ? "white" : "inherit"}>
-              <Link to="/authentication/sign-in">
-                <IconButton sx={navbarIconButton} size="small">
-                  <Icon
-                    sx={({ palette: { dark, white } }) => ({
-                      color: light ? white.main : dark.main,
-                    })}
-                  >
-                    account_circle
-                  </Icon>
-                  <SoftTypography
-                    variant="button"
-                    fontWeight="medium"
-                    color={light ? "white" : "dark"}
-                  >
-                    Cerrar sesión
-                  </SoftTypography>
-                </IconButton>
-              </Link>
+              <IconButton sx={navbarIconButton} size="small" onClick={handleLogout}>
+                <Icon
+                  sx={({ palette: { dark, white } }) => ({
+                    color: light ? white.main : dark.main,
+                  })}
+                >
+                  account_circle
+                </Icon>
+                <SoftTypography
+                  variant="button"
+                  fontWeight="medium"
+                  color={light ? "white" : "dark"}
+                >
+                  Cerrar sesión
+                </SoftTypography>
+              </IconButton>
               <IconButton
                 size="small"
                 color="inherit"

@@ -20,7 +20,7 @@ import Header from "components/header";
 // Soft UI Dashboard React examples
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import Footer from "examples/Footer";
-
+import DashboardNavbar from "components/Navbars/DashboardNavbar";
 
 // Data
 import ReglasTableData from "./data/reglasTableData";
@@ -122,8 +122,8 @@ function Reglas() {
     
     <DashboardLayout>
       
-      
       <SoftBox mt={5} mb={3}>
+      <DashboardNavbar />
       <Header
         image={curved14}
         title="REGLAS DE CAMPERPLUS" 

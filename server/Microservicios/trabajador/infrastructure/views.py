@@ -2,6 +2,7 @@ from typing import Any
 from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
 from Microservicios.trabajador.infrastructure.serializers import TrabajadorSerializer
 from Microservicios.trabajador.infrastructure.repositories.trabajador_adapter import TrabajadorAdapter
 from Microservicios.trabajador.applications.service.trabajador_service import TrabajadorService
@@ -11,6 +12,8 @@ from auth.infrastructure.repositories.user_adapter import UserAdapter
 from Microservicios.campamento.infrastructure.repositories.grupo_adapter import GrupoAdapter
 
 class TrabajadorView(generics.ListAPIView):
+    permission_classes = [IsAuthenticated] 
+
     serializer_class=TrabajadorSerializer
     def __init__(self, **kwargs):
         super().__init__(**kwargs)

@@ -83,10 +83,10 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
 
       if (grupo) {
         await onUpdate(grupo.id, formData);
-        toast.success("Grupo actualizado con éxito");
+   
       } else {
         await onSave(formData);
-        toast.success("Grupo creado con éxito");
+
       }
 
       setFormData({ nombre: "", descripcion: "" });

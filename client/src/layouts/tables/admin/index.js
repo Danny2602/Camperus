@@ -6,71 +6,62 @@ import SoftTypography from "components/SoftTypography";
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
 import Footer from "examples/Footer";
-
 import IconButton from "@mui/material/IconButton";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import SoftButton from "components/SoftButton";
 import FormDialog from "layouts/modals/Campista";
 import PadreModal from "layouts/modals/Padre";
 import { updateCampista, postCampista, deleteCampista } from "api/campista/campistaApi";
-import { getPadres, updatePadre, deletePadre } from "api/padre/padreApi";
+import { updatePadre, deletePadre } from "api/padre/padreApi";
 import { signUp_service } from "api/authentication/singUp";
 import campistaTableData from "layouts/tables/admin/data/campistasTableData";
 import padresTableData from "layouts/tables/admin/data/padresTableData";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import {useFetchCampistas} from 'hooks/campistas/useCampista';
+import { useFetchCampistas } from 'hooks/campistas/useCampista';
+import {useFetchPadres} from 'hooks/padres/usePadres';
 import Header from "components/header";
 import curved14 from "assets/images/curved-images/curved0.jpg";
+
 function TablesAdmin() {
   // Estados
   const [openDialog, setOpenDialog] = useState(false);
+  const [openDialogPadre, setOpenDialogPadre] = useState(false);
   const [columnsData, setColumnsData] = useState([]);
-  const [rowsData, setRowsData] = useState([]); // Estado para los datos de los campistas
-  const [selectedCampista, setSelectedCampista] = useState(null); // Estado para el campista seleccionado
-  const { campistas, loading, error, fetchCampistas } = useFetchCampistas(); // Usar el hook personalizado
+  const [rowsData, setRowsData] = useState([]);
+  const [selectedCampista, setSelectedCampista] = useState(null);
+  const { campistas, loading: loadingCampistas, error: errorCampistas, fetchCampistas } = useFetchCampistas();
 
   //estados Padres
-  const [rowsDataPadre, setRowsDataPadre] = useState([]); // Cambié a un array vacío
+  const [rowsDataPadre, setRowsDataPadre] = useState([]);
   const [columnsDataPadre, setColumnsDataPadre] = useState([]);
-  const [padres, setPadres] = useState([]); // Estado para los campistas
-  const [openDialogPadre, setOpenDialogPadre] = useState(false); // Estado para el modal del padre
-  const [selectedPadre, setSelectedPadre] = useState(null); // Estado para el padre seleccionado
+  const [selectedPadre, setSelectedPadre] = useState(null);
+  const { padres, loading: loadingPadres, error: errorPadres, fetchPadres } = useFetchPadres();
 
-  //datos del Padre
-  const fetchPadres = async () => {
-    try {
-      const padres = await getPadres(); // Llama a tu API para obtener los datos
-      setPadres(padres); // Guarda los campistas en el estado
-      const tableData = padresTableData(padres, handleEditPadre, handleDeletePadre); // Genera los datos de la tabla // Genera los datos de la tabla
-      setColumnsDataPadre(tableData.columns); // Establece las columnas en el estado
-      setRowsDataPadre(tableData.rows); // Establece las filas en el estado
-    } catch (error) {
-      toast.error("Error al obtener los padres");
+  useEffect(() => {
+    if (!loadingPadres && !errorPadres) {
+      const tableData = padresTableData(padres, handleEditPadre, handleDeletePadre);
+      setColumnsDataPadre(tableData.columns);
+      setRowsDataPadre(tableData.rows);
     }
-  };
+  }, [padres, loadingPadres, errorPadres]);
 
   useEffect(() => {
-    fetchPadres();
-  }, []); // Se ejecuta solo una vez al montar
-
-  useEffect(() => {
-    if (!loading && !error) {
+    if (!loadingCampistas && !errorCampistas) {
       const tableData = campistaTableData(campistas, handleEditCampista, handleDeleteCampista);
       setColumnsData(tableData.columns);
       setRowsData(tableData.rows);
     }
-  }, [campistas, loading, error]);
+  }, [campistas, loadingCampistas, errorCampistas]);
 
   const handleDeletePadre = async (id) => {
     if (window.confirm("¿Estás seguro de que deseas eliminar este Padre?")) {
       try {
-        await deletePadre(id); // Llama a la API para eliminar el campista
-        // Actualiza la tabla eliminando el campista de rowsData
-        setRowsDataPadre((prevRows) => prevRows.filter(row => row.action.props.padre.id !== id));
-        toast.success("Padre eliminado exitosamente!"); // Muestra un mensaje de éxito
+        await deletePadre(id);
+        setRowsDataPadre((prevRows) => prevRows.filter(row => row.id !== id));
+        toast.success("Padre eliminado exitosamente!");
       } catch (error) {
-        toast.error("Error al eliminar el Padre. Intenta de nuevo."); // Muestra un mensaje de error
+        toast.error("Error al eliminar el Padre. Intenta de nuevo.");
       }
     }
   };
@@ -78,48 +69,43 @@ function TablesAdmin() {
   const handleDeleteCampista = async (id) => {
     if (window.confirm("¿Estás seguro de que deseas eliminar este campista?")) {
       try {
-        await deleteCampista(id); // Llama a la API para eliminar el campista
-        // Actualiza la tabla eliminando el campista de rowsData
+        await deleteCampista(id);
         setRowsData((prevRows) => prevRows.filter(row => row.id !== id));
-        toast.success("Campista eliminado exitosamente!"); // Muestra un mensaje de éxito
+        toast.success("Campista eliminado exitosamente!");
       } catch (error) {
-        toast.error("Error al eliminar el campista. Intenta de nuevo."); // Muestra un mensaje de error
+        toast.error("Error al eliminar el campista. Intenta de nuevo.");
       }
     }
   };
 
   const handleEditCampista = (campista) => {
-    setSelectedCampista(campista); // Establece el campista seleccionado
-    setOpenDialog(true); // Abre el modal
+    setSelectedCampista(campista);
+    setOpenDialog(true);
   };
 
   const handleEditPadre = (padre) => {
     setSelectedPadre(padre);
-    setOpenDialogPadre(true); // Abre el modal
+    setOpenDialogPadre(true);
   };
 
-  // Funciones para modal campista
   const handleOpenDialog = () => setOpenDialog(true);
   const handleCloseDialog = () => {
     setOpenDialog(false);
-    setSelectedCampista(null); // Limpia el campista seleccionado al cerrar el modal
+    setSelectedCampista(null);
   };
 
-  //funcion modal para el padre
   const handleOpenDialogPadre = () => setOpenDialogPadre(true);
   const handleCloseDialogPadre = () => {
     setOpenDialogPadre(false);
-    setSelectedPadre(null); // Limpia el padre seleccionado al cerrar el modal
+    setSelectedPadre(null);
   };
 
-  //padre
   const handleSavePadre = async (newPadre) => {
     if (selectedPadre) {
-      // Lógica para actualizar el padre existente
       try {
-        const updatedPadre = await updatePadre(selectedPadre.id, newPadre); // Llama a la API para actualizar
+        const updatedPadre = await updatePadre(selectedPadre.id, newPadre);
         const updatedRows = rowsDataPadre.map(row =>
-          row.nombre.props.name === selectedPadre.nombre ? updatedPadre : row
+          row.id === selectedPadre.id ? { ...row, ...updatedPadre } : row
         );
         setRowsDataPadre(updatedRows);
         toast.success("Padre actualizado exitosamente!");
@@ -127,26 +113,22 @@ function TablesAdmin() {
         toast.error("Error al actualizar el padre. Intenta de nuevo.");
       }
     } else {
-      // Lógica para agregar un nuevo padre
       try {
-        const newPadreResponse = await signUp_service(newPadre); // Llama a la API para agregar
-        setRowsDataPadre([...rowsDataPadre, newPadreResponse]); // Agrega al estado
+        const newPadreResponse = await signUp_service(newPadre);
+        fetchPadres();
         toast.success("Padre agregado exitosamente!");
       } catch (error) {
         toast.error("Error al agregar el padre. Intenta de nuevo.");
       }
     }
     setOpenDialogPadre(false);
-    fetchPadres();  // Cierra el modal
+    fetchPadres();
   };
 
-  //campista
   const handleSaveCampista = async (newCampista) => {
-    console.log(newCampista)
     if (selectedCampista) {
-      // Lógica para actualizar el campista existente
       try {
-        const updatedCampista = await updateCampista(selectedCampista.id, newCampista); // Llama a la API para actualizar
+        const updatedCampista = await updateCampista(selectedCampista.id, newCampista);
         const updatedRows = rowsData.map(row =>
           row.id === selectedCampista.id ? { ...row, ...updatedCampista } : row
         );
@@ -156,17 +138,16 @@ function TablesAdmin() {
         toast.error("Error al actualizar el campista. Intenta de nuevo.");
       }
     } else {
-      // Lógica para agregar un nuevo campista
       try {
-        const newCampistaResponse = await postCampista(newCampista); // Llama a la API para agregar
-        setRowsData([...rowsData, newCampistaResponse]); // Asegúrate de que newCampistaResponse contenga los datos correctos
+        const newCampistaResponse = await postCampista(newCampista);
+        setRowsData([...rowsData, newCampistaResponse]);
         toast.success("Campista agregado exitosamente!");
       } catch (error) {
         toast.error("Error al agregar el campista. Intenta de nuevo.");
       }
     }
     setOpenDialog(false);
-    fetchCampistas();  // Cierra el modal
+    fetchCampistas();
   };
 
   const handleRefresh = () => {
@@ -176,25 +157,22 @@ function TablesAdmin() {
     fetchCampistas();
   };
 
-  if (loading) {
+  if (loadingCampistas || loadingPadres) {
     return <SoftTypography variant="h6">Cargando...</SoftTypography>;
   }
 
-  if (error) {
-    return <SoftTypography variant="h6" color="error">Error: {error}</SoftTypography>;
+  if (errorCampistas || errorPadres) {
+    return <SoftTypography variant="h6" color="error">Error: {errorCampistas?.message || errorPadres?.message}</SoftTypography>;
   }
 
   return (
-    
     <DashboardLayout>
-    
       <DashboardNavbar />
       <Header
-        image={curved14} // Pasar la URL de la imagen
-        title="ADMINISTRADOR" // Pasar el título personalizado
-        subtitle="PADRES & CAMPISTAS" // Pasar el subtítulo personalizado
+        image={curved14}
+        title="ADMINISTRADOR"
+        subtitle="PADRES & CAMPISTAS"
       />
-      {/* Tabla de Proyectos */}
       <Card>
         <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={3} sx={{ backgroundColor: '#C3ED09' }}>
           <SoftTypography variant="h4" fontWeight="bold" gutterBottom color="white">Tabla de Padres</SoftTypography>
@@ -220,11 +198,11 @@ function TablesAdmin() {
           <CustomDataGrid
             rows={rowsDataPadre}
             columns={columnsDataPadre}
+            getRowId={(row) => row.id} // Ensure each row has a unique id
           />
         </SoftBox>
       </Card>
       <SoftBox py={3}>
-        {/* Tabla de Hijos Inscritos */}
         <SoftBox mb={3}>
           <Card>
             <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={3} sx={{ backgroundColor: '#255632' }}>
@@ -253,6 +231,7 @@ function TablesAdmin() {
               <CustomDataGrid
                 rows={rowsData}
                 columns={columnsData}
+                getRowId={(row) => row.id} // Ensure each row has a unique id
               />
             </SoftBox>
           </Card>
@@ -262,7 +241,7 @@ function TablesAdmin() {
         open={openDialog}
         onClose={handleCloseDialog}
         onSave={handleSaveCampista}
-        campistaData={selectedCampista} // Pasa los datos del campista si es necesario
+        campistaData={selectedCampista}
         isAdmin={true}
         padres={padres}
       />
@@ -270,7 +249,7 @@ function TablesAdmin() {
         open={openDialogPadre}
         onClose={handleCloseDialogPadre}
         onSave={handleSavePadre}
-        padreData={selectedPadre} // Cambia a datos específicos del padre si es necesario
+        padreData={selectedPadre}
         isAdmin={true}
       />
       <ToastContainer />

@@ -37,8 +37,9 @@ function SignIn() {
     try {
       const data = await signIn_service(email, password); // Llama a la función signIn
       // Guardar los tokens en localStorage o en el estado global
-      localStorage.setItem('access_token', data.access);
-      localStorage.setItem('refresh_token', data.refresh);
+      localStorage.setItem('access_token', data.tokens.access);
+      localStorage.setItem('refresh_token', data.tokens.refresh);
+      console.log("token recibido"+data.tokens.refresh);
       localStorage.setItem('user_type', data.user_type);
       if (data.padre_id === null) {
         localStorage.setItem('user_id', null);

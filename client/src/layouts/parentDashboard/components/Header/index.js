@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import usePadre from "hooks/padres/usePadres"; // Ajusta la ruta según tu estructura de carpetas
+import {usePadre} from "hooks/padres/usePadres"; // Ajusta la ruta según tu estructura de carpetas
 
 // @mui material components
 import Card from "@mui/material/Card";

@@ -13,9 +13,8 @@ import { useDropzone } from "react-dropzone";
 
 const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) => {
     const estadoOptions = [
-        { value: "Activo", label: "Activo" },
-        { value: "Inactivo", label: "Inactivo" },
-        { value: "Baja", label: "Baja" },
+        { value: "Aprobado", label: "Aprobado" },
+        { value: "Suspendido", label: "Suspendido" },
         { value: "En espera", label: "En espera" },
     ];
 
@@ -177,7 +176,7 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
                     </div>
                 )}
                 <div {...getRootProps()} style={{ border: '2px dashed #ccc', padding: '20px', textAlign: 'center', cursor: 'pointer' }}>
-                    <input {...getInputProps()} />
+                    <input {...getInputProps()} accept="image/*" required />
                     <SoftTypography component="label" variant="caption" fontWeight="bold">
                         Arrastra y suelta una imagen aquí, o haz clic para seleccionar una imagen
                     </SoftTypography>
@@ -211,6 +210,7 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
                                 label="Selecciona un padre"
                                 variant="outlined"
                                 fullWidth
+                                required
                                 InputProps={{
                                     ...params.InputProps,
                                     style: {
@@ -248,6 +248,7 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
                         onChange={handleChange}
                         options={estadoOptions}
                         placeholder="Selecciona un estado"
+                        required
                     />
                 </SoftBox>
             )}

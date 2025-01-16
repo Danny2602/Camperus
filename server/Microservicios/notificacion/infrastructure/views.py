@@ -7,6 +7,7 @@ from Microservicios.notificacion.infrastructure.repositories.notificacion_adapte
 
 class NotificacionView(generics.ListAPIView):
     serializer_class = NotificacionSerializer
+    permission_classes = [] 
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)

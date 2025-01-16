@@ -53,9 +53,6 @@ const ActionMenu = ({ onEdit, padre, onDelete }) => {
 function Author({ image, name, email }) {
   return (
     <SoftBox display="flex" alignItems="center" px={1} py={0.5}>
-      <SoftBox mr={2}>
-        <SoftAvatar src={image} alt={name} size="sm" variant="rounded" />
-      </SoftBox>
       <SoftBox display="flex" flexDirection="column">
         <SoftTypography variant="button" fontWeight="medium">
           {name}
@@ -72,9 +69,9 @@ const padresTableData = (padres, onEdit, onDelete) => {
   const rows = padres.map(padre => {
     const { id, nombre, apellido, tlf, email } = padre;
     const pard = nombre + ' ' + apellido;
-
+    console.log(padre.id)
     return {
-      id: id,
+      id: id || padre.id, // Asegúrate de que id sea único
       nombre: <Author image={null} name={pard} email={email} />,
       telefono: (
         <SoftTypography variant="caption" color="text" fontWeight="medium">

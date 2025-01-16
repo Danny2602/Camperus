@@ -21,7 +21,7 @@ import SoftSelect from "components/softSelect";
 import TrabajadorTableData from "./data/trabajadorTableData";
 import { CustomDataGrid } from "components/datagrid";
 import TrabajadorModal from "layouts/modals/Trabajador";
-
+import DashboardNavbar from "components/Navbars/DashboardNavbar";
 function Trabajador() {
   const opcionesAsignado = [
     { value: "trabajador", label: "Trabajador" },
@@ -101,6 +101,7 @@ const { columns, rows } = TrabajadorTableData(trabajadores,handleDeleteButtonCli
   return (
     <DashboardLayout>
       <SoftBox mt={5} mb={3}>
+      <DashboardNavbar />
         <Header image={curved14} title="Trabajadores" subtitle=" TRABAJADORES" />
         <Grid container spacing={3}>
           <Grid item xs={12} md={6} xl={4}>

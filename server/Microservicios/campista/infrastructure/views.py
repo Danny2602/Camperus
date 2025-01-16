@@ -4,6 +4,7 @@ from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from django.db import transaction
+from rest_framework.permissions import IsAuthenticated
 from Microservicios.campista.infrastructure.serializers import CampistaSerializer
 from Microservicios.campista.applications.service.campista_service import CampistaService
 from Microservicios.campista.infrastructure.repositories.campista_adapter import CampistaAdapter
@@ -12,6 +13,8 @@ from Microservicios.campamento.infrastructure.repositories.grupo_adapter import 
 from Microservicios.campista.applications.service.campista_service_drive import CampistaServiceDrive
 from Microservicios.campista.infrastructure.repositories.campista_drive_adapter import DriveAdapter
 class CampistaView(generics.ListCreateAPIView):
+    permission_classes = [IsAuthenticated] 
+
     serializer_class=CampistaSerializer
     def __init__(self, **kwargs):
         super().__init__(**kwargs)

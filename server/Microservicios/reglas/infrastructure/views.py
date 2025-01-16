@@ -1,11 +1,14 @@
 from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
 from Microservicios.reglas.applications.services.regla_service import ReglaService
 from Microservicios.reglas.infrastructure.serializers import ReglaSerializer
 from Microservicios.reglas.infrastructure.repositories.regla_adapter import ReglaAdapter
 
 class ReglaView(generics.ListAPIView):
+    permission_classes = [IsAuthenticated] 
+
     serializer_class=ReglaSerializer
     def __init__(self, **kwargs):
         super().__init__(**kwargs)

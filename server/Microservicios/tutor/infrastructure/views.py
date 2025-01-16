@@ -2,6 +2,9 @@ import logging
 from rest_framework.views import APIView
 from rest_framework import generics, status
 from rest_framework.response import Response
+from rest_framework.permissions import AllowAny
+
+from rest_framework.permissions import IsAuthenticated
 from Microservicios.tutor.infrastructure.serializers import PadreSerializer
 from auth.infrastructure.repositories.user_adapter import UserAdapter
 from auth.applications.services.user_service import UserService
@@ -12,6 +15,7 @@ from Microservicios.trabajador.infrastructure.repositories.trabajador_adapter im
 
 class PadreView(APIView):
     serializer_class=PadreSerializer
+    permission_classes = [IsAuthenticated] 
 
 
     def __init__(self, **kwargs):
@@ -25,12 +29,18 @@ class PadreView(APIView):
    
     def post(self, request):
         data = request.data
-        serializer = self.serializer_class(data=data)
-        if serializer.is_valid():
-            padre = self.padre_service.create_padre(**serializer.validated_data)
-            return Response(self.serializer_class(padre).data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        nombre = data.get('nombre')
+        apellido = data.get('apellido')
+        email = data.get('email')
+        tlf = data.get('tlf')
+        password = data.get('password')
 
+        try:
+            padre = self.padre_service.create_padre(nombre, apellido, email, tlf, password)
+            serializer = self.serializer_class(padre)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        except ValueError as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
     def get(self, request, id=None, **kwargs):
         if id:
             # Caso cuando se pasa un ID para obtener un padre específico
