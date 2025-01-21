@@ -1,6 +1,4 @@
-
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 // react-router-dom components
 import { Link, useNavigate } from "react-router-dom";
@@ -64,6 +62,20 @@ function SignIn() {
     }
   };
 
+  useEffect(() => {
+    const handleContextMenu = (e) => {
+      e.preventDefault();
+    };
+    const form = document.getElementById("login-form");
+    if (form) {
+      form.addEventListener("contextmenu", handleContextMenu);
+    }
+    return () => {
+      if (form) {
+        form.removeEventListener("contextmenu", handleContextMenu);
+      }
+    };
+  }, []);
 
   return (
     <CoverLayout
@@ -71,11 +83,17 @@ function SignIn() {
       description="Ingrese su email y contraseña para ingresar"
       image={curved9}
     >
-      <SoftBox component="form" role="form" onSubmit={handleSubmit} sx={{ width: '100%', maxWidth: '400px', margin: '0 auto' }}>
+      <SoftBox
+        component="form"
+        role="form"
+        onSubmit={handleSubmit}
+        id="login-form"
+        sx={{ width: '100%', maxWidth: '400px', margin: '0 auto' }}
+      >
         <SoftBox mb={2}>
           <SoftBox mb={1} ml={0.5}>
             <SoftTypography component="label" variant="caption" fontWeight="bold">
-              Correo Electronico
+              Correo Electrónico
             </SoftTypography>
           </SoftBox>
           <SoftInput
@@ -84,6 +102,9 @@ function SignIn() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
+            onCopy={(e) => e.preventDefault()}
+            onPaste={(e) => e.preventDefault()}
+            onCut={(e) => e.preventDefault()}
           />
         </SoftBox>
         <SoftBox mb={2}>
@@ -98,9 +119,12 @@ function SignIn() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
+            onCopy={(e) => e.preventDefault()}
+            onPaste={(e) => e.preventDefault()}
+            onCut={(e) => e.preventDefault()}
           />
         </SoftBox>
-        <SoftBox display="flex" alignItems="center">
+        {/* <SoftBox display="flex" alignItems="center">
           <Switch checked={rememberMe} onChange={handleSetRememberMe} />
           <SoftTypography
             variant="button"
@@ -110,7 +134,7 @@ function SignIn() {
           >
             &nbsp;&nbsp;Recuerdame
           </SoftTypography>
-        </SoftBox>
+        </SoftBox> */}
         <SoftBox mt={4} mb={1}>
           <SoftButton variant="gradient" color="success" fullWidth type="submit">
             Acceder

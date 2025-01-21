@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 // react-router-dom components
@@ -29,6 +28,10 @@ import { ColorLens } from "@mui/icons-material";
 
 function SignUp() {
   const [agreement, setAgremment] = useState(true);
+  const [passwordValidations, setPasswordValidations] = useState({
+    length: false,
+    number: false,
+  });
 
   const handleSetAgremment = () => setAgremment(!agreement);
   {/*Comunicacion con mi Api*/ }
@@ -43,10 +46,39 @@ function SignUp() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
+
+    if (name === 'password') {
+      setPasswordValidations({
+        length: value.length >= 8,
+        number: /\d/.test(value),
+      });
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Validar campos obligatorios
+    for (const key in formData) {
+      if (formData[key] === '') {
+        toast.error(`El campo ${key} es obligatorio.`);
+        return;
+      }
+    }
+
+    // Validar número de teléfono
+    const phoneRegex = /^09\d{8}$/;
+    if (!phoneRegex.test(formData.tlf)) {
+      toast.error('El número de teléfono debe comenzar con "09" y contener exactamente 10 dígitos.');
+      return;
+    }
+
+    // Validar contraseña
+    if (!passwordValidations.length || !passwordValidations.number) {
+      toast.error('La contraseña debe tener al menos 8 caracteres y contener al menos un número.');
+      return;
+    }
+
     try {
       const response = await signUp_service(formData);
       console.log('Usuario registrado:', response);
@@ -61,6 +93,10 @@ function SignUp() {
         email: '',
         tlf: '',
         password: '',
+      });
+      setPasswordValidations({
+        length: false,
+        number: false,
       });
     } catch (error) {
       console.error('Error al registrarse:', error);
@@ -107,15 +143,22 @@ function SignUp() {
             </SoftBox>
             <SoftBox mb={2}>
               <SoftInput name="password" type="password" placeholder="Contraseña" value={formData.password} onChange={handleChange} />
+              <SoftTypography variant="caption" color={passwordValidations.length ? 'success' : 'error'}>
+                {passwordValidations.length ? '✔' : '✘'} Al menos 8 caracteres
+              </SoftTypography>
+              <br />
+              <SoftTypography variant="caption" color={passwordValidations.number ? 'success' : 'error'}>
+                {passwordValidations.number ? '✔' : '✘'} Al menos un número
+              </SoftTypography>
             </SoftBox>
 
-            <SoftBox display="flex" alignItems="center">
+            {/* <SoftBox display="flex" alignItems="center">
               <Checkbox checked={agreement} onChange={handleSetAgremment} />
               <SoftTypography
                 variant="button"
                 fontWeight="regular"
                 onClick={handleSetAgremment}
-                sx={{ cursor: "poiner", userSelect: "none" }}
+                sx={{ cursor: "pointer", userSelect: "none" }}
                 color='light'
               >
                 &nbsp;&nbsp;Aceptas nuestras&nbsp;
@@ -132,7 +175,7 @@ function SignUp() {
               >
                 politicas y condiciones
               </SoftTypography>
-            </SoftBox>
+            </SoftBox> */}
             <SoftBox mt={4} mb={1}>
               <SoftButton variant="gradient" color="green" fullWidth type="submit">
                 Registrarse

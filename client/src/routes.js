@@ -1,4 +1,5 @@
 
+import { Navigate } from "react-router-dom";
 
 //importar el dahsboard del padre
 import ParentDashboard from "layouts/parentDashboard";
@@ -157,6 +158,12 @@ const trabajadorRoutes = [
 ];
 // Rutas comunes
 const commonRoutes = [
+  {
+    path: "/",
+    element: <Navigate to="/authentication/sign-in" replace />,
+    key: "redirect-sign-in",
+    hidden: true,
+  },
   {
     type: "collapse",
     name: "Sign In",
