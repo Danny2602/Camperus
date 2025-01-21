@@ -8,7 +8,6 @@ import "react-toastify/dist/ReactToastify.css";
 import CustomModal from "components/modal/FormDialog";
 
 const PadreModal = ({ open, onClose, onSave, padreData }) => {
-    console.log(padreData);
     const [formData, setFormData] = useState({
         nombre: "",
         apellido: "",
@@ -51,7 +50,14 @@ const PadreModal = ({ open, onClose, onSave, padreData }) => {
                 return;
             }
 
-            onSave(formData); // Enviar datos al padre
+            // Validación del número de teléfono
+            const phoneRegex = /^09\d{8}$/;
+            if (!phoneRegex.test(formData.tlf)) {
+                toast.error('El número de teléfono debe comenzar con "09" y contener exactamente 10 dígitos.');
+                return;
+            }
+
+            await onSave(formData); // Enviar datos al padre
             setFormData({
                 nombre: "",
                 apellido: "",
@@ -61,13 +67,12 @@ const PadreModal = ({ open, onClose, onSave, padreData }) => {
             });
             onClose();
         } catch (error) {
-            console.error("Error al guardar el padre:", error);
-            toast.error("Error al agregar el padre. Intenta de nuevo.");
+            toast.error(error.error || "Error al agregar el padre. Intenta de nuevo.");
         }
     };
 
     return (
-        <CustomModal open={open} onClose={onClose} title="Agregar Padre" onSave={handleSubmit}>
+        <CustomModal open={open} onClose={onClose} title={padreData ? "Actualizar Padre" : "Agregar Padre"} onSave={handleSubmit}>
             <SoftBox mb={2}>
                 <SoftTypography component="label" variant="caption" fontWeight="bold">
                     Nombre
@@ -120,19 +125,21 @@ const PadreModal = ({ open, onClose, onSave, padreData }) => {
                     required
                 />
             </SoftBox>
-            <SoftBox mb={2}>
-                <SoftTypography component="label" variant="caption" fontWeight="bold">
-                    Contraseña
-                </SoftTypography>
-                <SoftInput
-                    type="password"
-                    placeholder="Contraseña"
-                    name="password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    required
-                />
-            </SoftBox>
+            {!padreData && (
+                <SoftBox mb={2}>
+                    <SoftTypography component="label" variant="caption" fontWeight="bold">
+                        Contraseña
+                    </SoftTypography>
+                    <SoftInput
+                        type="password"
+                        placeholder="Contraseña"
+                        name="password"
+                        value={formData.password}
+                        onChange={handleChange}
+                        required
+                    />
+                </SoftBox>
+            )}
             <ToastContainer />
         </CustomModal>
     );

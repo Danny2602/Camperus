@@ -14,6 +14,10 @@ class PadreService:
     @transaction.atomic
     def create_padre(self, nombre, apellido, email, tlf, password):
         try:
+            # Verificar si el correo ya está registrado
+            if self.user_service.user_repository.get_user(email):
+                raise ValueError("El correo ya está registrado")
+
             # Crear el usuario asociado
             user = self.user_service.create_user(email, password, role='padre')
             padre = Padres(nombre, apellido, tlf, email=email, user=user)

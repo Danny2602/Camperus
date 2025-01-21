@@ -13,13 +13,13 @@ import FormDialog from "layouts/modals/Campista";
 import PadreModal from "layouts/modals/Padre";
 import { updateCampista, postCampista, deleteCampista } from "api/campista/campistaApi";
 import { updatePadre, deletePadre } from "api/padre/padreApi";
-import { signUp_service } from "api/authentication/singUp";
+import { useInsertPadre } from "hooks/padres/useInsertPadre";
 import campistaTableData from "layouts/tables/admin/data/campistasTableData";
 import padresTableData from "layouts/tables/admin/data/padresTableData";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useFetchCampistas } from 'hooks/campistas/useCampista';
-import {useFetchPadres} from 'hooks/padres/usePadres';
+import { useFetchPadres } from 'hooks/padres/usePadres';
 import Header from "components/header";
 import curved14 from "assets/images/curved-images/curved0.jpg";
 
@@ -37,6 +37,7 @@ function TablesAdmin() {
   const [columnsDataPadre, setColumnsDataPadre] = useState([]);
   const [selectedPadre, setSelectedPadre] = useState(null);
   const { padres, loading: loadingPadres, error: errorPadres, fetchPadres } = useFetchPadres();
+  const { insertPadre } = useInsertPadre();
 
   useEffect(() => {
     if (!loadingPadres && !errorPadres) {
@@ -109,20 +110,22 @@ function TablesAdmin() {
         );
         setRowsDataPadre(updatedRows);
         toast.success("Padre actualizado exitosamente!");
+        setOpenDialogPadre(false);
+        setSelectedPadre(null);
       } catch (error) {
-        toast.error("Error al actualizar el padre. Intenta de nuevo.");
+        toast.error(error.error || "Error al actualizar el padre. Intenta de nuevo.");
       }
     } else {
       try {
-        const newPadreResponse = await signUp_service(newPadre);
-        fetchPadres();
+        const newPadreResponse = await insertPadre(newPadre);
+        setRowsDataPadre([...rowsDataPadre, newPadreResponse]);
         toast.success("Padre agregado exitosamente!");
+        setOpenDialogPadre(false);
+        setSelectedPadre(null);
       } catch (error) {
-        toast.error("Error al agregar el padre. Intenta de nuevo.");
+        toast.error(error.error || "Error al agregar el padre. Intenta de nuevo.");
       }
     }
-    setOpenDialogPadre(false);
-    fetchPadres();
   };
 
   const handleSaveCampista = async (newCampista) => {

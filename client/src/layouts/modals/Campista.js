@@ -10,6 +10,7 @@ import Autocomplete from '@mui/material/Autocomplete';
 import TextField from '@mui/material/TextField';
 import SoftSelect from "components/softSelect";
 import { useDropzone } from "react-dropzone";
+import CircularProgress from '@mui/material/CircularProgress'; // Importar CircularProgress
 
 const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) => {
     const estadoOptions = [
@@ -31,6 +32,7 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
     });
 
     const [previewImage, setPreviewImage] = useState(null);
+    const [loading, setLoading] = useState(false); // Estado de carga
 
     useEffect(() => {
         if (campistaData) {
@@ -67,12 +69,30 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
                 imagen: file
             });
             setPreviewImage(URL.createObjectURL(file));
+        } else if (name === 'fecha_nacimiento') {
+            const age = calculateAge(value);
+            setFormData({
+                ...formData,
+                fecha_nacimiento: value,
+                edad: age
+            });
         } else {
             setFormData({
                 ...formData,
                 [name]: value
             });
         }
+    };
+
+    const calculateAge = (birthDate) => {
+        const today = new Date();
+        const birthDateObj = new Date(birthDate);
+        let age = today.getFullYear() - birthDateObj.getFullYear();
+        const monthDifference = today.getMonth() - birthDateObj.getMonth();
+        if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDateObj.getDate())) {
+            age--;
+        }
+        return age;
     };
 
     const handleDrop = (acceptedFiles) => {
@@ -92,7 +112,15 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setLoading(true); // Iniciar el estado de carga
         try {
+            // Validar la edad
+            if (formData.edad < 8 || formData.edad > 15) {
+                toast.error("La edad debe estar entre 8 y 15 años.");
+                setLoading(false); // Finalizar el estado de carga
+                return;
+            }
+
             // Crear un objeto FormData para enviar todos los datos del formulario, incluyendo la imagen
             const data = new FormData();
             for (const key in formData) {
@@ -117,6 +145,8 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
         } catch (error) {
             console.error("Error al guardar el campista:", error);
             toast.error("Error al agregar el campista. Intenta de nuevo.");
+        } finally {
+            setLoading(false); // Finalizar el estado de carga
         }
     };
 
@@ -129,130 +159,140 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
 
     return (
         <CustomModal open={open} onClose={onClose} title={campistaData ? "Actualizar Hijo" : "Agregar Hijo"} onSave={handleSubmit} >
-            <SoftBox mb={2}>
-                <SoftTypography component="label" variant="caption" fontWeight="bold">
-                    Nombre del campista
-                </SoftTypography>
-                <SoftInput
-                    type="text"
-                    placeholder="Nombre"
-                    name="nombre"
-                    value={formData.nombre}
-                    onChange={handleChange}
-                    required
-                />
-            </SoftBox>
-            <SoftBox mb={2}>
-                <SoftTypography component="label" variant="caption" fontWeight="bold">
-                    Fecha de nacimiento
-                </SoftTypography>
-                <SoftInput
-                    type="date"
-                    name="fecha_nacimiento"
-                    value={formData.fecha_nacimiento}
-                    onChange={handleChange}
-                    required
-                />
-            </SoftBox>
-            <SoftBox mb={2}>
-                <SoftTypography component="label" variant="caption" fontWeight="bold">
-                    Edad
-                </SoftTypography>
-                <SoftInput
-                    type="number"
-                    name="edad"
-                    value={formData.edad}
-                    onChange={handleChange}
-                    required
-                />
-            </SoftBox>
-            <SoftBox mb={2}>
-                <SoftTypography component="label" variant="caption" fontWeight="bold">
-                    Imagen
-                </SoftTypography>
-                {previewImage && (
-                    <div>
-                        <img src={previewImage} alt="Vista previa" style={{ width: '100%', marginBottom: '10px', maxHeight: '200px', objectFit: 'cover' }} />
-                    </div>
-                )}
-                <div {...getRootProps()} style={{ border: '2px dashed #ccc', padding: '20px', textAlign: 'center', cursor: 'pointer' }}>
-                    <input {...getInputProps()} accept="image/*" required />
-                    <SoftTypography component="label" variant="caption" fontWeight="bold">
-                        Arrastra y suelta una imagen aquí, o haz clic para seleccionar una imagen
-                    </SoftTypography>
-                </div>
-            </SoftBox>
-            <SoftBox mb={2}>
-                <SoftTypography component="label" variant="caption" fontWeight="bold">
-                    Dirección
-                </SoftTypography>
-                <SoftInput
-                    type="text"
-                    name="direccion"
-                    value={formData.direccion}
-                    onChange={handleChange}
-                    required
-                />
-            </SoftBox>
-            {isAdmin && (
-                <SoftBox mb={2}>
-                    <SoftTypography component="label" variant="caption" fontWeight="bold">
-                        Padre
-                    </SoftTypography>
-                    <Autocomplete
-                        options={padres}
-                        getOptionLabel={(option) => `${option.nombre} ${option.apellido}`}
-                        value={padres.find(padre => padre.id === formData.padre_id) || null}
-                        onChange={handlePadreChange}
-                        renderInput={(params) => (
-                            <TextField
-                                {...params}
-                                label="Selecciona un padre"
-                                variant="outlined"
-                                fullWidth
-                                required
-                                InputProps={{
-                                    ...params.InputProps,
-                                    style: {
-                                        borderRadius: '8px',
-                                        padding: '10px',
-                                        border: '1px solid #ccc',
-                                        fontSize: '14px',
-                                    },
-                                }}
-                                InputLabelProps={{
-                                    style: {
-                                        fontSize: '14px',
-                                        fontWeight: 'bold',
-                                    },
-                                }}
-                            />
-                        )}
-                    />
-                    {!formData.padre_id && (
-                        <SoftTypography variant="caption" color="error">
-                            No tiene ningún padre asignado
+            {loading ? (
+                <SoftBox display="flex" justifyContent="center" alignItems="center" height="100%">
+                    <CircularProgress color="success" />
+                    <SoftTypography variant="h6" color="success" ml={2}>Espere...</SoftTypography>
+                </SoftBox>
+            ) : (
+                <>
+                    <SoftBox mb={2}>
+                        <SoftTypography component="label" variant="caption" fontWeight="bold">
+                            Nombre del campista
                         </SoftTypography>
+                        <SoftInput
+                            type="text"
+                            placeholder="Nombre"
+                            name="nombre"
+                            value={formData.nombre}
+                            onChange={handleChange}
+                            required
+                        />
+                    </SoftBox>
+                    <SoftBox mb={2}>
+                        <SoftTypography component="label" variant="caption" fontWeight="bold">
+                            Fecha de nacimiento
+                        </SoftTypography>
+                        <SoftInput
+                            type="date"
+                            name="fecha_nacimiento"
+                            value={formData.fecha_nacimiento}
+                            onChange={handleChange}
+                            required
+                        />
+                    </SoftBox>
+                    <SoftBox mb={2}>
+                        <SoftTypography component="label" variant="caption" fontWeight="bold">
+                            Edad
+                        </SoftTypography>
+                        <SoftInput
+                            type="number"
+                            name="edad"
+                            value={formData.edad}
+                            onChange={handleChange}
+                            required
+                            readOnly // Hacer que el campo de edad sea de solo lectura
+                        />
+                    </SoftBox>
+                    <SoftBox mb={2}>
+                        <SoftTypography component="label" variant="caption" fontWeight="bold">
+                            Imagen
+                        </SoftTypography>
+                        {previewImage && (
+                            <div>
+                                <img src={previewImage} alt="Vista previa" style={{ width: '100%', marginBottom: '10px', maxHeight: '200px', objectFit: 'cover' }} />
+                            </div>
+                        )}
+                        <div {...getRootProps()} style={{ border: '2px dashed #ccc', padding: '20px', textAlign: 'center', cursor: 'pointer' }}>
+                            <input {...getInputProps()} accept="image/*" required />
+                            <SoftTypography component="label" variant="caption" fontWeight="bold">
+                                Arrastra y suelta una imagen aquí, o haz clic para seleccionar una imagen
+                            </SoftTypography>
+                        </div>
+                    </SoftBox>
+                    <SoftBox mb={2}>
+                        <SoftTypography component="label" variant="caption" fontWeight="bold">
+                            Dirección
+                        </SoftTypography>
+                        <SoftInput
+                            type="text"
+                            name="direccion"
+                            value={formData.direccion}
+                            onChange={handleChange}
+                            required
+                        />
+                    </SoftBox>
+                    {isAdmin && (
+                        <SoftBox mb={2}>
+                            <SoftTypography component="label" variant="caption" fontWeight="bold">
+                                Padre
+                            </SoftTypography>
+                            <Autocomplete
+                                options={padres}
+                                getOptionLabel={(option) => `${option.nombre} ${option.apellido}`}
+                                value={padres.find(padre => padre.id === formData.padre_id) || null}
+                                onChange={handlePadreChange}
+                                renderInput={(params) => (
+                                    <TextField
+                                        {...params}
+                                        label="Selecciona un padre"
+                                        variant="outlined"
+                                        fullWidth
+                                        required
+                                        InputProps={{
+                                            ...params.InputProps,
+                                            style: {
+                                                borderRadius: '8px',
+                                                padding: '10px',
+                                                border: '1px solid #ccc',
+                                                fontSize: '14px',
+                                            },
+                                        }}
+                                        InputLabelProps={{
+                                            style: {
+                                                fontSize: '14px',
+                                                fontWeight: 'bold',
+                                            },
+                                        }}
+                                    />
+                                )}
+                            />
+                            {!formData.padre_id && (
+                                <SoftTypography variant="caption" color="error">
+                                    No tiene ningún padre asignado
+                                </SoftTypography>
+                            )}
+                        </SoftBox>
                     )}
-                </SoftBox>
+                    {isAdmin && (
+                        <SoftBox mb={2}>
+                            <SoftTypography component="label" variant="caption" fontWeight="bold">
+                                Selecciona el estado
+                            </SoftTypography>
+                            <SoftBox></SoftBox>
+                            <SoftSelect
+                                name="estado"
+                                value={formData.estado}
+                                onChange={handleChange}
+                                options={estadoOptions}
+                                placeholder="Selecciona un estado"
+                                required
+                            />
+                        </SoftBox>
+                    )}
+                    <ToastContainer />
+                </>
             )}
-            {isAdmin && (
-                <SoftBox mb={2}>
-                    <SoftTypography component="label" variant="caption" fontWeight="bold">
-                        Selecciona el estado
-                    </SoftTypography>
-                    <SoftBox></SoftBox>
-                    <SoftSelect
-                        name="estado"
-                        value={formData.estado}
-                        onChange={handleChange}
-                        options={estadoOptions}
-                        placeholder="Selecciona un estado"
-                        required
-                    />
-                </SoftBox>
-            )}
-            <ToastContainer />
         </CustomModal>
     );
 };
