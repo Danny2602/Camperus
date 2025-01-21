@@ -19,6 +19,10 @@ class UserService:
         return django_user
     
     def create_register_padre(self, nombre, apellido, email, tlf, password):
+        # Verificar si el correo ya está registrado
+        if self.user_repository.get_user(email):
+            raise ValueError("El correo ya está registrado")
+
         # Crear el usuario
         user = self.create_user(email, password, role='padre')
         # Crear el padre asociado

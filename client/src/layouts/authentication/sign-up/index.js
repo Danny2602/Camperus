@@ -101,7 +101,7 @@ function SignUp() {
     } catch (error) {
       console.error('Error al registrarse:', error);
       // Mostrar notificación de error
-      toast.error('Error al registrarse. Intenta de nuevo.');
+      toast.error(error.error || 'Error al registrarse. Intenta de nuevo.');
     }
   };
 
@@ -152,7 +152,7 @@ function SignUp() {
               </SoftTypography>
             </SoftBox>
 
-            {/* <SoftBox display="flex" alignItems="center">
+            <SoftBox display="flex" alignItems="center">
               <Checkbox checked={agreement} onChange={handleSetAgremment} />
               <SoftTypography
                 variant="button"
@@ -175,7 +175,7 @@ function SignUp() {
               >
                 politicas y condiciones
               </SoftTypography>
-            </SoftBox> */}
+            </SoftBox>
             <SoftBox mt={4} mb={1}>
               <SoftButton variant="gradient" color="green" fullWidth type="submit">
                 Registrarse

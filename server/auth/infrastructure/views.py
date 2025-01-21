@@ -12,13 +12,14 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 class RegistroView(APIView):
-    serializer_class=UserSerializer
+    serializer_class = UserSerializer
     permission_classes = [AllowAny]  # No requiere autenticación
+
     def post(self, request, *args, **kwargs):
         adapter_user = UserAdapter()  # Implementación de la infraestructura
         servicio_user = UserService(adapter_user, PadreAdapter(), TrabajadorAdapter())  # Inyección del repositorio
-        data=request.data
-        
+        data = request.data
+
         nombre = data.get('nombre')
         apellido = data.get('apellido')
         tlf = data.get('tlf')
@@ -26,7 +27,7 @@ class RegistroView(APIView):
         password = data.get('password')
         try:
             user, padre = servicio_user.create_register_padre(nombre, apellido, email, tlf, password)
-            return Response( status=status.HTTP_201_CREATED)
+            return Response(status=status.HTTP_201_CREATED)
         except ValueError as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
       
