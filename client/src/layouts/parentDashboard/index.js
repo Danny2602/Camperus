@@ -30,6 +30,7 @@ import { useCampistasByPadre } from "hooks/campistas/useCampista";
 // Importar imagen por defecto
 import imgesc from "assets/images/logos/imgesc.jpg"; // Asegúrate de tener una imagen por defecto
 import SoftButton from "components/SoftButton";
+import DisableTools from "components/DisableTools";
 
 function ParentDashboard() {
   const { size } = typography;
@@ -114,6 +115,7 @@ function ParentDashboard() {
 
   return (
     <DashboardLayout>
+    < DisableTools />
       <DashboardNavbar />
       <Header />
       <SoftBox py={3}>

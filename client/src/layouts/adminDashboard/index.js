@@ -23,6 +23,7 @@ import Header from "./components/Header";
 import { useFetchGrupos } from "hooks/grupos/useGrupos";
 import { useFetchReglas } from "hooks/regla/useReglas";
 import { useFetchCampistas } from "hooks/campistas/useCampista";
+import DisableTools from "components/DisableTools";
 
 function AdminDashboard() {
     const { size } = typography;
@@ -61,6 +62,7 @@ function AdminDashboard() {
     return (
         <DashboardLayout>
             <DashboardNavbar />
+            < DisableTools />
             <Header />
             <SoftBox py={3}>
                 <SoftBox mb={3}>
@@ -89,14 +91,14 @@ function AdminDashboard() {
                                 icon={{ color: "warning", component: "face" }}
                             />
                         </Grid>
-                        <Grid item xs={12} sm={6} xl={3}>
+                        {/* <Grid item xs={12} sm={6} xl={3}>
                             <MiniStatisticsCard
                                 title={{ text: "Administrar" }}
                                 count="3 Nuevos"
                               
                                 icon={{ color: "info", component: "admin_panel_settings" }}
                             />
-                        </Grid>
+                        </Grid> */}
                     </Grid>
                 </SoftBox>
                 <SoftBox mb={3}>

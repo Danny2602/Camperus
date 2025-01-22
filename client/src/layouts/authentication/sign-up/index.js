@@ -12,11 +12,8 @@ import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftInput from "components/SoftInput";
 import SoftButton from "components/SoftButton";
-
 // Authentication layout components
 import BasicLayout from "layouts/authentication/components/BasicLayout";
-import Socials from "layouts/authentication/components/Socials";
-import Separator from "layouts/authentication/components/Separator";
 //llamado de mi api
 import { signUp_service } from "api/authentication/singUp";
 //llamada toast notificaciones 
@@ -24,7 +21,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 // Images
 import curved6 from "assets/images/curved-images/curved14.webp";
-import { ColorLens } from "@mui/icons-material";
+import DisableTools from "components/DisableTools";
 
 function SignUp() {
   const [agreement, setAgremment] = useState(true);
@@ -111,6 +108,7 @@ function SignUp() {
       description="Crea una nueva cuenta para empezar a explorar"
       image={curved6}
     >
+    < DisableTools />
       <Card style={{ backgroundColor: '#255632' }} >
         {/* <SoftBox p={3} mb={1} textAlign="center">
           <SoftTypography variant="h5" fontWeight="medium">
@@ -152,7 +150,7 @@ function SignUp() {
               </SoftTypography>
             </SoftBox>
 
-            <SoftBox display="flex" alignItems="center">
+            {/* <SoftBox display="flex" alignItems="center">
               <Checkbox checked={agreement} onChange={handleSetAgremment} />
               <SoftTypography
                 variant="button"
@@ -175,7 +173,7 @@ function SignUp() {
               >
                 politicas y condiciones
               </SoftTypography>
-            </SoftBox>
+            </SoftBox> */}
             <SoftBox mt={4} mb={1}>
               <SoftButton variant="gradient" color="green" fullWidth type="submit">
                 Registrarse

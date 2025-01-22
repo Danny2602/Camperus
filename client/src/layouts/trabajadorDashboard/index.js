@@ -26,6 +26,7 @@ import Header from "layouts/trabajadorDashboard/components/Header";
 import SoftButton from "components/SoftButton";
 // Importar el hook personalizado
 import { useFetchTrabajadorGrupoId } from "hooks/trabajadores/useTrabajador";
+import DisableTools from "components/DisableTools";
 
 function TrabajadorDashboard() {
   const { size } = typography;
@@ -110,6 +111,7 @@ function TrabajadorDashboard() {
   return (
     <DashboardLayout>
       <DashboardNavbar />
+      < DisableTools />
       <Header />
       <SoftBox py={3}>
         <SoftBox mb={3}>

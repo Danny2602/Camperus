@@ -148,14 +148,16 @@ function DashboardNavbar({ absolute, light, isMini }) {
               />
             </SoftBox> */}
             <SoftBox color={light ? "white" : "inherit"}>
-              <IconButton sx={navbarIconButton} size="small" onClick={handleLogout}>
+              <IconButton  size="small" onClick={handleLogout}>
                 <Icon
                   sx={({ palette: { dark, white } }) => ({
                     color: light ? white.main : dark.main,
                   })}
                 >
                   account_circle
+                  
                 </Icon>
+                
                 <SoftTypography
                   variant="button"
                   fontWeight="medium"

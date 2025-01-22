@@ -18,6 +18,7 @@ import { useFetchActividadesGrupo } from "hooks/actividades/useActividad"; // Im
 import { CustomDataGrid } from "components/datagrid"; // Importar CustomDataGrid
 import campistaTableData from "./data/campistasTableData"; // Importar campistaTableData
 import actividadesTableData from "./data/actividadesTableData"; // Importar actividadesTableData
+import DisableTools from "components/DisableTools";
 
 function GrupoOverView() {
   const { grupoId } = useParams(); // Obtener el grupoId de los parámetros de la URL
@@ -82,6 +83,7 @@ function GrupoOverView() {
     return (
       <DashboardLayout>
         <DashboardNavbar />
+        
         <SoftBox display="flex" justifyContent="center" alignItems="center" height="100vh">
           <SoftBox mb={3} display="flex" alignItems="center">
             <SoftButton
@@ -109,6 +111,7 @@ function GrupoOverView() {
   return (
     <DashboardLayout>
       <DashboardNavbar />
+      < DisableTools />
       <SoftBox py={3}>
         {/* Botón de Regresar */}
         <SoftBox mb={3} display="flex" alignItems="center">

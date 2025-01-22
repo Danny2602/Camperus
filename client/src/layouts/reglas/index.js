@@ -29,6 +29,7 @@ import { useInsertRegla } from "hooks/regla/useInsertRegla";
 import { useFetchReglas } from "hooks/regla/useReglas";
 import { useDeleteRegla } from "hooks/regla/useDeleteRegla";
 import { useUpdateRegla } from "hooks/regla/useUpdateRegla";
+import DisableTools from "components/DisableTools";
 
 function Reglas() {
 
@@ -121,7 +122,7 @@ function Reglas() {
   return (
     
     <DashboardLayout>
-      
+      < DisableTools />
       <SoftBox mt={5} mb={3}>
       <DashboardNavbar />
       <Header

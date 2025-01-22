@@ -17,7 +17,7 @@ import { postCampista } from "api/campista/campistaApi";
 import campistaTableData from "layouts/tables/padres/data/campistasTableData";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { colors } from "@mui/material";
+import DisableTools from "components/DisableTools";
 
 function TablesPadres() {
   const navigate = useNavigate();
@@ -101,6 +101,7 @@ function TablesPadres() {
   };
   return (
     <DashboardLayout>
+    < DisableTools />
       <DashboardNavbar />
       <SoftBox py={3}>
         {/* Tabla de Hijos Inscritos */}

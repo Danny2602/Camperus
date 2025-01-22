@@ -21,23 +21,22 @@ import CoverLayout from "layouts/authentication/components/CoverLayout";
 
 // Images
 import curved9 from "assets/images/curved-images/curved-6.webp";
+import DisableTools from "components/DisableTools";
 
 function SignIn() {
   const [rememberMe, setRememberMe] = useState(true);
-
-  const handleSetRememberMe = () => setRememberMe(!rememberMe);
-  //configuracion del llamdo de la Api
-  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const navigate = useNavigate();
+
+  const handleSetRememberMe = () => setRememberMe(!rememberMe);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const data = await signIn_service(email, password); // Llama a la función signIn
-      // Guardar los tokens en localStorage o en el estado global
+      const data = await signIn_service(email, password);
       localStorage.setItem('access_token', data.tokens.access);
       localStorage.setItem('refresh_token', data.tokens.refresh);
-      console.log("token recibido"+data.tokens.refresh);
       localStorage.setItem('user_type', data.user_type);
       if (data.padre_id === null) {
         localStorage.setItem('user_id', null);
@@ -45,14 +44,12 @@ function SignIn() {
         localStorage.setItem('user_id', data.padre_id.id);
       }
       toast.success('Inicio de sesión exitoso!');
-
-      // Redirigir según el tipo de usuario
       if (data.user_type === "administrador") {
-        navigate('/adminDashboard'); // Redirigir al dashboard del administrador
+        navigate('/adminDashboard');
       } else if (data.user_type === "padre") {
-        navigate('/parentDashboard'); // Redirigir al dashboard del padre
+        navigate('/parentDashboard');
       } else if (data.user_type === "trabajador") {
-        navigate('/trabajadorDashboard'); // Redirigir al dashboard del trabajador
+        navigate('/trabajadorDashboard');
       } else {
         toast.error('Tipo de usuario no reconocido.');
       }
@@ -66,14 +63,16 @@ function SignIn() {
     const handleContextMenu = (e) => {
       e.preventDefault();
     };
-    const form = document.getElementById("login-form");
-    if (form) {
-      form.addEventListener("contextmenu", handleContextMenu);
-    }
-    return () => {
-      if (form) {
-        form.removeEventListener("contextmenu", handleContextMenu);
+    const handleKeyDown = (e) => {
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I') || (e.ctrlKey && e.key === 'U')) {
+        e.preventDefault();
       }
+    };
+    document.addEventListener("contextmenu", handleContextMenu);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("contextmenu", handleContextMenu);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
@@ -83,6 +82,7 @@ function SignIn() {
       description="Ingrese su email y contraseña para ingresar"
       image={curved9}
     >
+      < DisableTools />
       <SoftBox
         component="form"
         role="form"

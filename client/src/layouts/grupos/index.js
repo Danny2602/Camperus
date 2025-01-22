@@ -15,6 +15,7 @@ import CampistaTable from "layouts/grupos/components/CampistaTable";
 import ActividadTable from "layouts/grupos/components/ActividadTable";
 import { useFetchCampistasGrupo } from "hooks/campistas/useCampista";
 import Header from "components/header/index";
+import DisableTools from "components/DisableTools";
 
 function Grupos() {
   const [enableCheckboxes, setEnableCheckboxes] = useState(false);
@@ -24,7 +25,7 @@ function Grupos() {
   const [selectedGrupoId, setSelectedGrupoId] = useState(null); // Estado para el ID del grupo seleccionado
   const [selectedGrupoNombre, setSelectedGrupoNombre] = useState(""); // Estado para el nombre del grupo seleccionado
   const { fetchCampistasByGrupoId } = useFetchCampistasGrupo(grupoId);
-
+  
   const handleEnableCheckboxes = () => {
     setEnableCheckboxes(true);
   };
@@ -32,6 +33,7 @@ function Grupos() {
   return (
     <DashboardLayout>
       <DashboardNavbar />
+      < DisableTools />
       <Header
         image={curved1}
         title="GRUPOS CAMPERPLUS" 

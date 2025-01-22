@@ -22,6 +22,7 @@ import { useFetchCampistas } from 'hooks/campistas/useCampista';
 import { useFetchPadres } from 'hooks/padres/usePadres';
 import Header from "components/header";
 import curved14 from "assets/images/curved-images/curved0.jpg";
+import DisableTools from "components/DisableTools";
 
 function TablesAdmin() {
   // Estados
@@ -38,7 +39,7 @@ function TablesAdmin() {
   const [selectedPadre, setSelectedPadre] = useState(null);
   const { padres, loading: loadingPadres, error: errorPadres, fetchPadres } = useFetchPadres();
   const { insertPadre } = useInsertPadre();
-
+  
   useEffect(() => {
     if (!loadingPadres && !errorPadres) {
       const tableData = padresTableData(padres, handleEditPadre, handleDeletePadre);
@@ -170,6 +171,7 @@ function TablesAdmin() {
 
   return (
     <DashboardLayout>
+    < DisableTools />
       <DashboardNavbar />
       <Header
         image={curved14}

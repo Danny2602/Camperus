@@ -1,8 +1,8 @@
 from Microservicios.tutor.domain.repositories.padre_port import PadrePort
-from auth.domain.repositories.user_port import UserPort
 from django.db import transaction
 from Microservicios.tutor.domain.entities.padre_model import Padres
 from auth.applications.services.user_service import UserService
+
 class PadreService:
     def __init__(self,padre_repository:PadrePort,user_service:UserService):
         self.padre_repository=padre_repository
