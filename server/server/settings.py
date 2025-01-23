@@ -44,12 +44,10 @@ INSTALLED_APPS = [
     'auth.infrastructure.apps.AuthInfraConfig',
     'Microservicios.campamento.infrastructure.apps.CampamentoInfraConfig',
     'Microservicios.actividades.infrastructure.apps.ActividadesInfraConfig',
-    'Microservicios.comportamiento.infrastructure.apps.ComportamientoInfraConfig',
     'Microservicios.campista.infrastructure.apps.CampistaInfraConfig',
     'Microservicios.trabajador.infrastructure.apps.TrabajadorInfraConfig',
     'Microservicios.reglas.infrastructure.apps.ReglasInfraConfig',
     'Microservicios.notificacion.infrastructure.apps.NotificacionInfraConfig',
-    'Microservicios.formularios.infrastructure.apps.FormulariosInfraConfig',
 
 ]
 

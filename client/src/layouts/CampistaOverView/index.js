@@ -9,6 +9,8 @@ import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
 import SoftInput from "components/SoftInput"; // Importar SoftInput
 import { CustomDataGrid } from "components/datagrid";
+import { ToastContainer, toast } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
 
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
@@ -19,6 +21,10 @@ import { useFetchGrupoId } from "hooks/grupos/useGrupos"; // Importar el hook pe
 import { useFetchActividadesGrupo } from "hooks/actividades/useActividad";
 import { useFetchTrabajadorId } from "hooks/trabajadores/useTrabajador"; // Importar el hook personalizado
 import ActividadesTableData from "./data/actividadesTableData"; // Importar el componente de datos de la tabla
+import MensajeModal from "layouts/modals/Mensaje";
+import { useInsertNotificaciones } from "hooks/Notificaciones/useInsertNotificaciones";
+import { usePadre } from "hooks/padres/usePadres"; // Importar el hook personalizado
+import DisableTools from "components/DisableTools";
 
 function CampistaOverView() {
   const { campistaId } = useParams();
@@ -26,11 +32,17 @@ function CampistaOverView() {
 
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [currentActivity, setCurrentActivity] = useState(null);
+  const [isMensajeModalOpen, setIsMensajeModalOpen] = useState(false);
+
+  // Obtener el padreId de localStorage
+  const padreId = localStorage.getItem('user_id');
 
   const { campista, loading: loadingCampista, error: errorCampista } = useCampistaById(campistaId);
   const { grupo, loading: loadingGrupo, error: errorGrupo } = useFetchGrupoId(campista?.grupo_id);
   const { actividades, loading: loadingActividades, error: errorActividades } = useFetchActividadesGrupo(campista?.grupo_id);
   const { data, loading: loadingTrabajador, error: errorTrabajador } = useFetchTrabajadorId(grupo?.trabajador_id);
+  const { insertNewNotificacion } = useInsertNotificaciones();
+  const { data: padre, loading: loadingPadre, error: errorPadre } = usePadre(padreId);
 
   const handleGoBack = () => {
     navigate(-1); // Navegar a la página anterior
@@ -43,6 +55,24 @@ function CampistaOverView() {
   const handleTodayClick = () => {
     const today = new Date().toISOString().split('T')[0];
     setSelectedDate(today);
+  };
+
+  const handleOpenMensajeModal = () => {
+    setIsMensajeModalOpen(true);
+  };
+
+  const handleCloseMensajeModal = () => {
+    setIsMensajeModalOpen(false);
+  };
+
+  const handleSaveMensaje = async (formData) => {
+    try {
+      await insertNewNotificacion(formData);
+      toast.success("Mensaje enviado al trabajador con éxito");
+      console.log("Mensaje guardado:", formData);
+    } catch (error) {
+      console.error("Error al guardar el mensaje:", error);
+    }
   };
 
   useEffect(() => {
@@ -76,7 +106,7 @@ function CampistaOverView() {
     return () => clearInterval(interval);
   }, [actividades, selectedDate]);
 
-  if (loadingCampista || loadingGrupo || loadingActividades || loadingTrabajador) {
+  if (loadingCampista || loadingGrupo || loadingActividades || loadingTrabajador || loadingPadre) {
     return (
       <DashboardLayout>
         <DashboardNavbar />
@@ -88,13 +118,13 @@ function CampistaOverView() {
     );
   }
 
-  if (errorCampista || errorGrupo || errorActividades || errorTrabajador) {
+  if (errorCampista || errorGrupo || errorActividades || errorTrabajador || errorPadre) {
     return (
       <DashboardLayout>
         <DashboardNavbar />
         <SoftBox display="flex" justifyContent="center" alignItems="center" height="100vh">
           <SoftTypography variant="h6" color="error">
-            {errorCampista || errorGrupo || errorActividades || errorTrabajador}
+            {errorCampista || errorGrupo || errorActividades || errorTrabajador || errorPadre}
           </SoftTypography>
         </SoftBox>
         <Footer />
@@ -111,6 +141,8 @@ function CampistaOverView() {
   return (
     <DashboardLayout>
       <DashboardNavbar />
+      <DisableTools/>
+      <ToastContainer />
       <SoftBox py={3}>
         {/* Botón de Regresar */}
         <SoftBox mb={3} display="flex" alignItems="center">
@@ -236,8 +268,11 @@ function CampistaOverView() {
         <Grid item xs={12} lg={5}>
         {/* Sección de Detalles del Trabajador */}
         <SoftBox mb={3}>
-          <SoftTypography variant="h4" gutterBottom>
+          <SoftTypography variant="h4" gutterBottom display="flex" alignItems="center" justifyContent="space-between">
             Detalles del Trabajador
+            <SoftButton variant="contained" color="green" onClick={handleOpenMensajeModal}>
+              Enviar Comentario
+            </SoftButton>
           </SoftTypography>
           <SoftBox
             component={Paper}
@@ -325,6 +360,13 @@ function CampistaOverView() {
         </SoftBox> */}
       </SoftBox>
       <Footer />
+      <MensajeModal
+        open={isMensajeModalOpen}
+        onClose={handleCloseMensajeModal}
+        onSave={handleSaveMensaje}
+        trabajadorEmail={data.email}
+        padreEmail={padre.email}
+      />
     </DashboardLayout>
   );
 }

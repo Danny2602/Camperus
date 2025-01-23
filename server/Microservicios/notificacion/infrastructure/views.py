@@ -4,6 +4,7 @@ from rest_framework.views import APIView
 from Microservicios.notificacion.applications.services.notificacion_service import NotificacionService
 from Microservicios.notificacion.infrastructure.serializers import NotificacionSerializer
 from Microservicios.notificacion.infrastructure.repositories.notificacion_adapter import NotificacionAdapter
+from auth.infrastructure.repositories.user_adapter import UserAdapter
 
 class NotificacionView(generics.ListAPIView):
     serializer_class = NotificacionSerializer
@@ -11,7 +12,7 @@ class NotificacionView(generics.ListAPIView):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.notificacion_service = NotificacionService(NotificacionAdapter())
+        self.notificacion_service = NotificacionService(NotificacionAdapter(),UserAdapter())
     
     def get_queryset(self):
         return self.notificacion_service.get_all_notificaciones()
@@ -21,31 +22,34 @@ class NotificacionView(generics.ListAPIView):
         destinatario = data.get('destinatario')
         asunto = data.get('asunto')
         descripcion = data.get('descripcion')
-        fecha = data.get('fecha')
+        enviado_por = data.get('enviado_por')
         try:
-            self.notificacion_service.create_notificacion(destinatario, asunto, descripcion, fecha)
+            self.notificacion_service.create_notificacion(destinatario, asunto, descripcion,enviado_por)
             return Response({"mensaje": "Notificacion creada con éxito"}, status=status.HTTP_201_CREATED)
         except ValueError as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
-    def get(self, request, id=None, **kwargs):
-        if id:
+    def get(self, request, email=None,id=None, **kwargs):
+        if email:
             try:
-                notificacion = self.notificacion_service.get_id_notificacion(id)
-                return Response({
-                    "id": notificacion.id,
-                    "destinatario": notificacion.destinatario,
-                    "asunto": notificacion.asunto,
-                    "descripcion": notificacion.descripcion,
-                    "fecha": notificacion.fecha
-                }, status=status.HTTP_200_OK)
+                notificaciones = self.notificacion_service.get_id_notificacion(email)
+                return Response(notificaciones, status=status.HTTP_200_OK)
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
-        else: 
+        elif id:
+            if id == "null":
+                id = None
+            try:
+                notificaciones = self.notificacion_service.get_by_enviado_por(id)
+                return Response(notificaciones, status=status.HTTP_200_OK)
+            except ValueError as e:
+                return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
+        else:
             notificaciones = self.get_queryset()
             serializer = self.serializer_class(notificaciones, many=True)
             return Response(serializer.data, status=status.HTTP_200_OK)
     
+
     def delete(self, request, id=None, **kwargs):
         if id:
             try:

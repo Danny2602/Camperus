@@ -18,6 +18,9 @@ class UserAdapter(UserPort):
     def get_user(self, email):
         return DjangoUser.objects.filter(email=email).first()
 
+    def get_id(self, id):
+        return DjangoUser.objects.filter(id=id)
+
     def user_auth(self, email, password):
         user = self.get_user(email)
         if user and check_password(password, user.password):

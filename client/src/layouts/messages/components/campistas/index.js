@@ -2,7 +2,6 @@ import React from "react";
 import PropTypes from "prop-types";
 import SoftBox from "components/SoftBox";
 import SoftSelect from "components/softSelect";
-import MenuItem from "@mui/material/MenuItem";
 
 function CampistaSelect({ campistas, value, onChange }) {
   return (
@@ -15,7 +14,7 @@ function CampistaSelect({ campistas, value, onChange }) {
         fullWidth
         required
         options={campistas.map((campista) => ({
-          value: campista.nombre,
+          value: campista.id,
           label: campista.nombre,
         }))}
       />

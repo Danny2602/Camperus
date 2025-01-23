@@ -4,4 +4,4 @@ from Microservicios.notificacion.infrastructure.models import notificaciondb
 class NotificacionSerializer(serializers.ModelSerializer):
     class Meta:
         model=notificaciondb
-        fields=['destinatario','asunto','descripcion','fecha']
+        fields=['id','destinatario','asunto','descripcion','fecha','enviado_por']

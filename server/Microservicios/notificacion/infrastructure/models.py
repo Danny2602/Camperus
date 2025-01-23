@@ -1,8 +1,9 @@
 from django.db import models
+from django.conf import settings
+
 class notificaciondb(models.Model):
-    destinatario=models.CharField(max_length=100)
+    destinatario = models.EmailField(null=True, blank=True)
     asunto=models.CharField(max_length=100)
     descripcion=models.TextField()
     fecha=models.DateField()
-    
-    
+    enviado_por = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,null=True,blank=True)

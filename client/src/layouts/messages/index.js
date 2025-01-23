@@ -1,26 +1,45 @@
-import React, { useState } from "react";
-import { Grid, Card } from "@mui/material";
+import React, { useState, useEffect, useCallback } from "react";
+import { Grid, Card, CircularProgress, CardContent, Typography } from "@mui/material";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
-import SoftInput from "components/SoftInput";
 import SoftButton from "components/SoftButton";
-import SoftSelect from "components/softSelect"; // Asegúrate de que la ruta sea correcta
+import SoftSelect from "components/softSelect";
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
 import Footer from "examples/Footer";
-import CampistaSelect from "layouts/messages/components/campistas"; // Importar el nuevo componente
 import { useFetchCampistas } from "hooks/campistas/useCampista"; // Importar el hook
-
+import { useFetchNotificaciones } from "hooks/Notificaciones/useNotificacion"; // Importar el hook personalizado
+import { useFetchTrabajadorId } from "hooks/trabajadores/useTrabajador"; // Importar el hook personalizado
+import { useInsertNotificaciones } from "hooks/Notificaciones/useInsertNotificaciones"; // Importar el hook para insertar notificaciones
+import { ToastContainer, toast } from "react-toastify"; // Importar el componente de toaster
+import "react-toastify/dist/ReactToastify.css"; // Importar los estilos del toaster
+import ReportarMalaConducta from "layouts/messages/components/conducta";
+import ReportarFaltaDeSuministros from "layouts/messages/components/suministros";
+import ReportarReparaciones from "layouts/messages/components/reparaciones";
+import NotificacionesRecibidas from "layouts/messages/components/notificacionesRecibidas"; // Importar el nuevo componente
+import DisableTools from "components/DisableTools";
 function Notificar() {
   const [formData, setFormData] = useState({
     destinatario: "",
     asunto: "",
     descripcion: "",
-    fecha: new Date().toISOString().split('T')[0],
     campista: "",
+    suministros: [""], // Array para manejar la lista de suministros
   });
 
-  const { campistas, loading, error } = useFetchCampistas(); // Usar el hook para obtener los campistas
+  const { campistas, loading: loadingCampistas, error: errorCampistas } = useFetchCampistas(); // Usar el hook para obtener los campistas
+
+  // Obtener el trabajadorId de localStorage
+  const trabajadorId = localStorage.getItem('user_id');
+
+  // Usar el hook para obtener los detalles del trabajador
+  const { data: trabajador, loading: loadingTrabajador, error: errorTrabajador } = useFetchTrabajadorId(trabajadorId);
+
+  // Usar el hook para insertar notificaciones
+  const { insertNewNotificacion, loading: loadingInsert, error: errorInsert } = useInsertNotificaciones();
+
+  // Usar el hook para obtener las notificaciones por email
+  const { notificaciones, loading: loadingNotificaciones, error: errorNotificaciones } = useFetchNotificaciones(trabajador?.email);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -37,13 +56,13 @@ function Notificar() {
 
     if (asunto === "reportar mala conducta") {
       destinatario = "";
-      descripcion = "Descripción y nombre del hijo:";
+      descripcion = "";
     } else if (asunto === "reportar falta de suministros") {
-      destinatario = "admin@gmail.com";
-      descripcion = "Lista de suministros:";
+      destinatario = null;
+      descripcion = "";
     } else if (asunto === "reportar reparaciones") {
-      destinatario = "admin@gmail.com";
-      descripcion = "Lista de reparaciones:";
+      destinatario = null;
+      descripcion = "";
     }
 
     setFormData({
@@ -51,18 +70,101 @@ function Notificar() {
       asunto,
       destinatario,
       descripcion,
+      campista: "", // Restablecer la selección del campista
+      suministros: [""], // Restablecer la lista de suministros
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSuministroChange = (index, value) => {
+    const newSuministros = [...formData.suministros];
+    newSuministros[index] = value;
+    setFormData({
+      ...formData,
+      suministros: newSuministros,
+    });
+  };
+
+  const addSuministroField = () => {
+    setFormData({
+      ...formData,
+      suministros: [...formData.suministros, ""],
+    });
+  };
+
+  const removeSuministroField = (index) => {
+    const newSuministros = formData.suministros.filter((_, i) => i !== index);
+    setFormData({
+      ...formData,
+      suministros: newSuministros,
+    });
+  };
+
+  const handleEmailChange = (email) => {
+    setFormData({
+      ...formData,
+      destinatario: email,
+    });
+  };
+
+  const handleDescripcionChange = (descripcion) => {
+    setFormData({
+      ...formData,
+      descripcion,
+    });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Aquí puedes agregar la lógica para enviar los datos a tu backend
-    console.log("Formulario enviado:", formData);
+
+    // Validar los datos antes de enviarlos
+    if (!formData.asunto) {
+      toast.error("Por favor, selecciona un asunto.");
+      return;
+    }
+
+    if (formData.asunto === "reportar mala conducta" && (!formData.campista || !formData.descripcion || !formData.destinatario)) {
+      toast.error("Por favor, completa todos los campos para reportar mala conducta.");
+      return;
+    }
+
+    if (formData.asunto === "reportar falta de suministros" && formData.suministros.some(s => !s)) {
+      toast.error("Por favor, completa todos los campos de suministros.");
+      return;
+    }
+
+    if (formData.asunto === "reportar reparaciones" && !formData.descripcion) {
+      toast.error("Por favor, completa la descripción para reportar reparaciones.");
+      return;
+    }
+
+    // Preparar los datos para el envío
+    const dataToSend = {
+      destinatario: formData.asunto === "reportar mala conducta" ? formData.destinatario : null,
+      asunto: formData.asunto,
+      descripcion: formData.asunto === "reportar falta de suministros" ? formData.suministros.join(", ") : formData.descripcion,
+      enviado_por: trabajador?.email, // Usar el email del trabajador
+    };
+
+    try {
+      await insertNewNotificacion(dataToSend);
+      toast.success("Notificación enviada con éxito");
+      // Restablecer el formulario después del envío
+      setFormData({
+        destinatario: "",
+        asunto: "",
+        descripcion: "",
+        campista: "",
+        suministros: [""],
+      });
+    } catch (error) {
+      toast.error("Error al enviar la notificación");
+    }
   };
 
   return (
     <DashboardLayout>
       <DashboardNavbar />
+      <DisableTools />
       <SoftBox py={3}>
         <Grid container spacing={3} justifyContent="center">
           <Grid item xs={12} md={8} lg={6}>
@@ -87,50 +189,55 @@ function Notificar() {
                     />
                   </SoftBox>
                   {formData.asunto === "reportar mala conducta" && (
-                    <CampistaSelect
-                      campistas={campistas || []} // Asegúrate de que campistas no sea undefined
+                    <ReportarMalaConducta
+                      campistas={campistas || []}
                       value={formData.campista}
                       onChange={handleChange}
+                      onEmailChange={handleEmailChange}
+                      onDescripcionChange={handleDescripcionChange}
                     />
                   )}
-                  <SoftBox mb={2}>
-                    <SoftInput
-                      fullWidth
-                      label="Descripción"
-                      name="descripcion"
-                      value={formData.descripcion}
-                      onChange={handleChange}
-                      multiline
-                      rows={4}
-                      required
+                  {formData.asunto === "reportar falta de suministros" && (
+                    <ReportarFaltaDeSuministros
+                      suministros={formData.suministros}
+                      onSuministroChange={handleSuministroChange}
+                      addSuministroField={addSuministroField}
+                      removeSuministroField={removeSuministroField}
                     />
-                  </SoftBox>
-                  <SoftBox mb={2}>
-                    <SoftInput
-                      fullWidth
-                      label="Fecha"
-                      type="date"
-                      name="fecha"
-                      value={formData.fecha}
-                      onChange={handleChange}
-                      InputLabelProps={{
-                        shrink: true,
-                      }}
-                      required
+                  )}
+                  {formData.asunto === "reportar reparaciones" && (
+                    <ReportarReparaciones
+                      descripcion={formData.descripcion}
+                      onChange={handleDescripcionChange}
                     />
-                  </SoftBox>
+                  )}
                   <SoftBox display="flex" justifyContent="center">
-                    <SoftButton variant="contained" color="primary" type="submit">
-                      Enviar
+                    <SoftButton variant="contained" color="green" type="submit" disabled={loadingInsert}>
+                      {loadingInsert ? "Enviando..." : "Enviar"}
                     </SoftButton>
                   </SoftBox>
                 </form>
               </SoftBox>
             </Card>
           </Grid>
+          <Grid item xs={12} md={8} lg={6}>
+            <Card>
+              <SoftBox p={3}>
+                <SoftTypography variant="h4" fontWeight="bold" gutterBottom>
+                  Notificaciones
+                </SoftTypography>
+                <NotificacionesRecibidas
+                  notificaciones={notificaciones}
+                  loading={loadingNotificaciones || loadingTrabajador}
+                  error={errorNotificaciones || errorTrabajador}
+                />
+              </SoftBox>
+            </Card>
+          </Grid>
         </Grid>
       </SoftBox>
       <Footer />
+      <ToastContainer />
     </DashboardLayout>
   );
 }

@@ -11,7 +11,10 @@ class UserPort(ABC):
     @abstractmethod
     def get_user(self,email):
         pass
-    
+    @abstractmethod
+    def get_id(self,id):
+        pass
+
     @abstractmethod
     def user_auth(self, email, password):
         pass

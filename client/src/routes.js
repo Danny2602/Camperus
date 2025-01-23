@@ -11,6 +11,7 @@ import TablesPadres from "layouts/tables/padres";
 import CampistaOverView from "layouts/CampistaOverView";
 import GrupoOverView from "layouts/GrupoOverView";
 import Notificar from "layouts/messages"
+import NotificacionesPadre from "layouts/messagesPadre";
 
 import Grupos from "layouts/grupos";
 import Reglas from "layouts/reglas";
@@ -49,6 +50,15 @@ const parentRoutes = [
     route: "/tablesPadres",
     icon: <Office size="12px" />,
     component: <TablesPadres />,
+    noCollapse: true,
+  },
+  {
+    type: "collapse",
+    name: "Notificaciones",
+    key: "Notificaciones",
+    route: "/Notificaciones",
+    icon: <Document size="12px" />,
+    component: <NotificacionesPadre/>,
     noCollapse: true,
   },
   // {
@@ -139,15 +149,15 @@ const trabajadorRoutes = [
     component: <TrabajadorDashboard />,
     noCollapse: true,
   },
-  // {
-  //   type: "collapse",
-  //   name: "Notificar",
-  //   key: "Notificar",
-  //   route: "/Notificar",
-  //   icon: <Document size="12px" />,
-  //   component: <Notificar/>,
-  //   noCollapse: true,
-  // },
+  {
+    type: "collapse",
+    name: "Notificar",
+    key: "Notificar",
+    route: "/Notificar",
+    icon: <Document size="12px" />,
+    component: <Notificar/>,
+    noCollapse: true,
+  },
   {
     route: "/grupo-overview/:grupoId",
     component: <GrupoOverView />,
