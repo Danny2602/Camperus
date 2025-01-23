@@ -46,13 +46,8 @@ class PadreView(APIView):
             # Caso cuando se pasa un ID para obtener un padre específico
             try:
                 padre = self.padre_service.get_id_padre(id)
-                return Response({
-                    "id": padre.id,
-                    "nombre": padre.nombre,
-                    "apellido": padre.apellido,
-                    "email": padre.email,
-                    "tlf": padre.tlf
-                }, status=status.HTTP_200_OK)
+                serializer = self.serializer_class(padre)
+                return Response(serializer.data, status=status.HTTP_200_OK)
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
         else:
@@ -60,6 +55,7 @@ class PadreView(APIView):
             padres = self.get_queryset()
             serializer = self.serializer_class(padres, many=True)
             return Response(serializer.data, status=status.HTTP_200_OK)
+
 
     def delete(self, request, id=None, **kwargs):
          if id:

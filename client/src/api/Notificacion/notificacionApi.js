@@ -23,7 +23,7 @@ const getNotificacionesByEmail = async (notificacionesEmail) => {
 };
 const getNotificacionesById = async (notificacionesId) => {
     try {
-        const response = await axiosInstance.get(API_URL + `${notificacionesId}/`); // Llama al endpoint con método GET
+        const response = await axiosInstance.get(API_URL + `enviado/${notificacionesId}/`); // Llama al endpoint con método GET
         return response.data; // Devuelve la lista de campistas
     } catch (error) {
         console.error('Error al obtener el Notificaciones:', error);

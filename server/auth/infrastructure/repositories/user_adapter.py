@@ -45,3 +45,4 @@ class UserAdapter(UserPort):
             user_id.role = user.role
         user_id.save()
         return user_id
+        

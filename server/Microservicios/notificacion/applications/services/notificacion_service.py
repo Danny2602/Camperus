@@ -40,6 +40,7 @@ class NotificacionService:
         if id is None:
             notificaciones = self.notificacion_repository.get_by_enviado_null()
         else:
+        
             notificaciones = self.notificacion_repository.get_by_enviado_por(id)
         result = []
         for notificacion in notificaciones:
