@@ -245,7 +245,7 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
                                 renderInput={(params) => (
                                     <TextField
                                         {...params}
-                                        label="Selecciona un padre"
+                                        placeholder="Selecciona un padre"
                                         variant="outlined"
                                         fullWidth
                                         required

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Autocomplete from '@mui/material/Autocomplete';
 import TextField from '@mui/material/TextField';
 
-const CustomAutocomplete = ({ options, value, onChange, getOptionLabel, label }) => {
+const CustomAutocomplete = ({ options, value, onChange, getOptionLabel, placeholder }) => {
   return (
     <Autocomplete
       options={options}
@@ -13,7 +13,7 @@ const CustomAutocomplete = ({ options, value, onChange, getOptionLabel, label })
       renderInput={(params) => (
         <TextField
           {...params}
-          label={label}
+          placeholder={placeholder}
           variant="outlined"
           fullWidth
           InputProps={{
@@ -26,7 +26,6 @@ const CustomAutocomplete = ({ options, value, onChange, getOptionLabel, label })
             },
           }}
           InputLabelProps={{
-           
             style: {
               fontSize: '14px',
               fontWeight: 'bold',
@@ -43,7 +42,7 @@ CustomAutocomplete.propTypes = {
   value: PropTypes.any,
   onChange: PropTypes.func.isRequired,
   getOptionLabel: PropTypes.func.isRequired,
-  label: PropTypes.string.isRequired,
+  placeholder: PropTypes.string.isRequired,
 };
 
 export default CustomAutocomplete;

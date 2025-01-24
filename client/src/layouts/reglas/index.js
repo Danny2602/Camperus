@@ -130,16 +130,17 @@ function Reglas() {
         title="REGLAS DE CAMPERPLUS" 
         subtitle="REGLAS CAMPISTAS & TRABAJADORES" 
       />
-      
-        <Grid container spacing={3}>
-          <Grid item xs={12} md={6} xl={4}>
-            <Card sx={{ padding: 2 }}>
-            <SoftBox component="form" onSubmit={handleSubmit}>
-              <SoftBox mb={2}>
-                <SoftTypography variant="h4" fontWeight="bold" gutterBottom >
-                Agregar Nuevo Regla
-                <IconButton color="green" onClick={() => fetchReglas()}><RefreshIcon /></IconButton>
+        <Grid container spacing={3} padding={3}>
+          <Grid item xs={12} md={6} xl={4} >
+            <Card sx={{ height: "100%" }}>
+            <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#255632' }}>
+                <SoftTypography variant="h4" color='white' fontWeight="bold" gutterBottom >
+                  Agregar Nuevo Regla
+                <IconButton color="white" onClick={() => fetchReglas()}><RefreshIcon /></IconButton>
                 </SoftTypography>
+            </SoftBox>
+            <SoftBox component="form" onSubmit={handleSubmit} p={3}>
+              <SoftBox mb={2}>
                 <SoftBox mb={2}>
                   <SoftTypography variant="body2" fontWeight="medium" gutterBottom>
                     Nombre
@@ -164,6 +165,8 @@ function Reglas() {
                     value={formData.descripcion}
                     onChange={handleChange}
                     required
+                    multiline
+                    rows={4}	
                   />
                 </SoftBox>
                 <SoftBox mb={2}>
@@ -194,12 +197,14 @@ function Reglas() {
               </SoftBox>
             </Card>
           </Grid>
-          <Grid item xs={12} md={6} xl={4}>
+          <Grid item xs={12} xl={4}>
             
-            <Card sx={{ padding: 2 }}>
-              <SoftTypography variant="h4" fontWeight="bold" gutterBottom>
-                Reglas Campista
-              </SoftTypography>
+            <Card sx={{ height: "100%" }}>
+              <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#C3ED09' }}>
+                <SoftTypography color='white' variant="h4" fontWeight="bold" gutterBottom>
+                  Reglas Campista
+                </SoftTypography>
+              </SoftBox>
               <CustomDataGrid 
               rows={filteredCampista} 
               columns={columns} 
@@ -213,11 +218,12 @@ function Reglas() {
 
           <Grid item xs={12} xl={4}>
           
-            <Card sx={{ padding: 2 }}>
-              <SoftTypography variant="h4" fontWeight="bold" gutterBottom>
+            <Card sx={{ height: "100%" }}>
+            <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#C3ED09' }}>
+              <SoftTypography color='white' variant="h4" fontWeight="bold" gutterBottom>
                 Reglas Trabajador
-                
               </SoftTypography>
+            </SoftBox>
 
               <CustomDataGrid 
                 rows={filteredTrabajador} 

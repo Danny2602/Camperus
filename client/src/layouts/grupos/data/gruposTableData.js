@@ -3,13 +3,15 @@ import PropTypes from "prop-types";
 import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
 import Icon from "@mui/material/Icon";
+import AddIcon from "@mui/icons-material/Add";
 import SoftBox from "components/SoftBox";
 import IconButton from "@mui/material/IconButton";
 import EditIcon from "@mui/icons-material/Edit";
+
 const GruposTableData = (grupos, handleAddButtonClick, handleDeleteButtonClick, handleEditButtonClick, handleNombreClick) => {
   const rows = grupos.map(grupo => {
     const { id, nombre, descripcion, trabajador_id } = grupo;
- 
+
     return {
       id: id,
       nombre: nombre,
@@ -36,12 +38,8 @@ const GruposTableData = (grupos, handleAddButtonClick, handleDeleteButtonClick, 
     )},
     { field: "acciones", headerName: "Acciones", width: 100, renderCell: (params) => (
       <SoftBox display="flex" justifyContent="center" alignItems="center" width="100%">
-        <SoftButton variant="text" color="green" onClick={() => handleAddButtonClick(params.id)} sx={{ minWidth: 'auto', padding: '0 4px' }}>
-          <Icon sx={{ color: 'green' }}>add</Icon>
-        </SoftButton>
-        <SoftButton variant="text" color="error" onClick={() => handleDeleteButtonClick(params.id)} sx={{ minWidth: 'auto', padding: '0 4px' }}>
-          <Icon>delete</Icon>
-        </SoftButton>
+        <AddIcon onClick={() => handleAddButtonClick(params.row.id)} sx={{ minWidth: '30px', padding: '0 4px' }}/>
+        <Icon onClick={() => handleDeleteButtonClick(params.row)} sx={{ minWidth: 'auto', padding: '0 4px' }}>delete</Icon>
       </SoftBox>
     )},
   ];

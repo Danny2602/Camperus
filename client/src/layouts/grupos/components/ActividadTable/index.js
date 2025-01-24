@@ -14,6 +14,7 @@ import ActividadModal from "layouts/modals/Actividad";
 import { useInsertActividad } from "hooks/actividades/useInsertActividad";
 import { useUpdateActividad } from "hooks/actividades/useUpdateActividad";
 import { useDeleteActividad } from "hooks/actividades/useDeleteActividad";
+import useDeleteConfirmation from "hooks/useDeleteConfirmation";
 
 function ActividadTable({ grupoId, grupoNombre }) {
   const { actividades, loading, error, fetchActividadesByGrupoId } = useFetchActividadesGrupo(grupoId);
@@ -23,6 +24,7 @@ function ActividadTable({ grupoId, grupoNombre }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedActividad, setSelectedActividad] = useState(null);
   const [isUpdate, setIsUpdate] = useState(false);
+  const { showDeleteToast } = useDeleteConfirmation();
 
   useEffect(() => {
     if (grupoId) {
@@ -37,17 +39,16 @@ function ActividadTable({ grupoId, grupoNombre }) {
   };
 
   const handleDeleteButtonClick = (actividad) => {
-    if (window.confirm(`¿Desea eliminar la actividad "${actividad.nombre}"?`)) {
-      deleteActividad(actividad.id)
-        .then(() => {
-          toast.success("Actividad eliminada con éxito");
-          fetchActividadesByGrupoId(grupoId); // Refresca la lista de actividades
-        })
-        .catch((error) => {
-          console.error("Error al eliminar la actividad:", error);
-          toast.error("Error al eliminar la actividad. Intenta de nuevo.");
-        });
-    }
+    showDeleteToast(actividad.id, async (id) => {
+      try {
+        await deleteActividad(id);
+        toast.success("Actividad eliminada con éxito");
+        fetchActividadesByGrupoId(grupoId); // Refresca la lista de actividades
+      } catch (error) {
+        console.error("Error al eliminar la actividad:", error);
+        toast.error("Error al eliminar la actividad. Intenta de nuevo.");
+      }
+    }, `¿Deseas eliminar la actividad "${actividad.nombre}"?`);
   };
 
   const { columns, rows } = ActividadTableData(actividades, handleEditButtonClick, handleDeleteButtonClick);
@@ -62,10 +63,13 @@ function ActividadTable({ grupoId, grupoNombre }) {
     try {
       if (isUpdate) {
         await updateActividad(selectedActividad.id, actividadData);
+        toast.success("Actividad actualizada con éxito");
       } else {
         await insertActividad(actividadData);
+        toast.success("Actividad creada con éxito");
       }
       fetchActividadesByGrupoId(grupoId); // Refresca la lista de actividades
+      setIsModalOpen(false);
     } catch (error) {
       console.error(`Error al ${isUpdate ? "actualizar" : "crear"} la actividad:`, error);
       toast.error(`Error al ${isUpdate ? "actualizar" : "crear"} la actividad. Intenta de nuevo.`);
@@ -74,15 +78,15 @@ function ActividadTable({ grupoId, grupoNombre }) {
 
   return (
     <Card sx={{ height: "100%" }}>
-      <ToastContainer />
-      <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#255632' }}>
+      <ToastContainer autoClose={3000} /> {/* Configura el auto-cierre a 3 segundos */}
+      <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={1.5} px={2} sx={{ backgroundColor: '#255632' }}>
         <SoftTypography variant="h4" fontWeight="bold" gutterBottom color="white">
           Actividades del grupo {grupoNombre}
         </SoftTypography>
         <SoftBox display="flex" alignItems="center">
           <IconButton color="white" onClick={handleRefreshActividades}><RefreshIcon /></IconButton>
           {grupoId && (
-            <SoftButton variant="gradient" color="green" onClick={() => { setIsUpdate(false); setIsModalOpen(true); }}>
+            <SoftButton color="green" onClick={() => { setIsUpdate(false); setIsModalOpen(true); }}>
               Añadir
             </SoftButton>
           )}

@@ -106,15 +106,16 @@ const { columns, rows } = TrabajadorTableData(trabajadores,handleDeleteButtonCli
       <SoftBox mt={5} mb={3}>
       <DashboardNavbar />
         <Header image={curved14} title="Trabajadores" subtitle=" TRABAJADORES" />
-        <Grid container spacing={3}>
+        <Grid container spacing={3} padding={3}>
           <Grid item xs={12} md={6} xl={4}>
-            <Card sx={{ padding: 2 }}>
-              <SoftBox component="form" onSubmit={handleSubmit}>
-                <SoftBox mb={2}>
-                  <SoftTypography variant="h4" fontWeight="bold" gutterBottom>
+            <Card sx={{ height: "100%" }}>
+              <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#255632' }}>
+                  <SoftTypography variant="h4" color='white' fontWeight="bold" gutterBottom>
                     Agregar Nuevo Trabajador
-                    
                   </SoftTypography>
+              </SoftBox>
+              <SoftBox component="form" onSubmit={handleSubmit} >
+                <SoftBox mb={2} pt={3} pb={2} px={2}>
                   <SoftBox mb={2}>
                     <SoftTypography variant="body2" fontWeight="medium" gutterBottom>
                       Nombre
@@ -197,13 +198,16 @@ const { columns, rows } = TrabajadorTableData(trabajadores,handleDeleteButtonCli
             </Card>
           </Grid>
           <Grid item xs={12} md={6} xl={8}>
-            <Card sx={{ padding: 2 }}>
-              <SoftTypography variant="h4" fontWeight="bold" gutterBottom>
+            <Card sx={{ height: "100%" }}>
+            <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#C3ED09' }}>
+              <SoftTypography variant="h4" color='white' fontWeight="bold" gutterBottom>
                 Trabajadores
-                <IconButton color="green" onClick={fetchTrabajador}>
+                <IconButton  onClick={fetchTrabajador}>
                       <RefreshIcon />
                 </IconButton>
               </SoftTypography>
+                  
+              </SoftBox>
               <CustomDataGrid 
               rows={rows} 
               columns={columns} 

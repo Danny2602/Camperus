@@ -19,7 +19,7 @@ class UserAdapter(UserPort):
         return DjangoUser.objects.filter(email=email).first()
 
     def get_id(self, id):
-        return DjangoUser.objects.filter(id=id)
+        return DjangoUser.objects.filter(id=id).first()
 
     def user_auth(self, email, password):
         user = self.get_user(email)
@@ -45,4 +45,3 @@ class UserAdapter(UserPort):
             user_id.role = user.role
         user_id.save()
         return user_id
-        

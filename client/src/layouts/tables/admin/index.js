@@ -178,7 +178,8 @@ function TablesAdmin() {
         title="ADMINISTRADOR"
         subtitle="PADRES & CAMPISTAS"
       />
-      <Card>
+      <SoftBox p={3}> </SoftBox>
+      <Card >
         <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={3} sx={{ backgroundColor: '#C3ED09' }}>
           <SoftTypography variant="h4" fontWeight="bold" gutterBottom color="white">Tabla de Padres</SoftTypography>
           <SoftBox display="flex" alignItems="center">

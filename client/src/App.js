@@ -1,5 +1,7 @@
-
 import { useState, useEffect, useMemo } from "react";
+import React from "react";
+import { ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
 
 // react-router components
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
@@ -33,6 +35,9 @@ import { useSoftUIController, setMiniSidenav, setOpenConfigurator } from "contex
 
 // Images
 import brand from "assets/images/logos/logo5.png";
+
+import Disable from "components/DisableTools/disable";
+
 
 export default function App() {
   const [controller, dispatch] = useSoftUIController();
@@ -131,6 +136,7 @@ export default function App() {
     <CacheProvider value={rtlCache}>
       <ThemeProvider theme={themeRTL}>
         <CssBaseline />
+        <Disable />
         {layout === "dashboard" && (
           <>
             <Sidenav
@@ -161,11 +167,14 @@ export default function App() {
           {/*cambio de ruta de inicio*/}
           <Route path="*" element={<Navigate to="/authentication/sign-in" />} />
         </Routes>
+        {/* Add ToastContainer here */}
+        
       </ThemeProvider>
     </CacheProvider>
   ) : (
     <ThemeProvider theme={theme}>
       <CssBaseline />
+      <Disable />
       {layout === "dashboard" && (
         <>
           <Sidenav
@@ -194,6 +203,18 @@ export default function App() {
         {getRoutes()}
         <Route path="*" element={<Navigate to="/authentication/sign-in" />} />
       </Routes>
+      {/* Add ToastContainer here */}
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
     </ThemeProvider>
   );
 }

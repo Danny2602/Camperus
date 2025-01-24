@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import Card from "@mui/material/Card";
 import SoftBox from "components/SoftBox";
@@ -12,9 +12,10 @@ import SoftButton from "components/SoftButton";
 import { useInsertGrupo } from "hooks/grupos/useInserGrupo";
 import { useDeleteGrupo } from "hooks/grupos/useDeleteGrupo";
 import { useUpdateGrupo } from "hooks/grupos/useUpdateGrupo";
-import { toast, ToastContainer } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify"; // Ensure only toast is imported
 import RefreshIcon from "@mui/icons-material/Refresh";
 import IconButton from "@mui/material/IconButton";
+import useDeleteConfirmation from "hooks/useDeleteConfirmation";
 
 function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull, setSelectedGrupoId, setSelectedGrupoNombre }) {
   const { grupos, loading, error, fetchGrupos } = useFetchGrupos();
@@ -24,6 +25,13 @@ function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull, setSelect
   const { insertNewGrupo, loading: insertLoading, error: insertError } = useInsertGrupo();
   const { deleteExistingGrupo, loading: deleteLoading, error: deleteError } = useDeleteGrupo();
   const { updateExistingGrupo, loading: updateLoading, error: updateError } = useUpdateGrupo();
+  const { showDeleteToast } = useDeleteConfirmation();
+
+  useEffect(() => {
+    if (!isModalOpen) {
+      fetchGrupos(); // Refresca la lista de grupos cuando el modal se cierra
+    }
+  }, [isModalOpen, fetchGrupos]);
 
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);
@@ -40,7 +48,6 @@ function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull, setSelect
       await insertNewGrupo(formData.nombre, formData.descripcion);
       toast.success("Grupo creado con éxito");
       setIsModalOpen(false);
-      fetchGrupos(); // Refresca la lista de grupos
     } catch (error) {
       toast.error("Error al crear el grupo");
     }
@@ -51,25 +58,31 @@ function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull, setSelect
       await updateExistingGrupo(id, formData);
       toast.success("Grupo actualizado con éxito");
       setIsModalOpen(false);
-      fetchGrupos(); // Refresca la lista de grupos
     } catch (error) {
       toast.error("Error al actualizar el grupo");
     }
   };
 
-  const handleDeleteButtonClick = async (id) => {
-    try {
-      await deleteExistingGrupo(id);
-      toast.success("Grupo eliminado con éxito");
-      fetchGrupos(); 
-    } catch (error) {
-      if (error.response && error.response.status === 400) {
-        toast.error("El grupo tiene campistas asignados, no se puede eliminar.");
-      } else {
-        toast.error("Error al eliminar el grupo");
-      }
-      fetchGrupos();
+  const handleDeleteButtonClick = (grupo) => {
+    if (!grupo || !grupo.id || !grupo.nombre) {
+      toast.error("Datos del grupo no válidos");
+      return;
     }
+
+    showDeleteToast(grupo.id, async (id) => {
+      try {
+        await deleteExistingGrupo(id);
+        toast.success("Grupo eliminado con éxito");
+        fetchGrupos(); 
+      } catch (error) {
+        if (error.response && error.response.status === 400) {
+          toast.error("El grupo tiene campistas asignados, no se puede eliminar.");
+        } else {
+          toast.error("Error al eliminar el grupo");
+        }
+        fetchGrupos();
+      }
+    }, `¿Deseas eliminar el grupo "${grupo.nombre}"?`);
   };
 
   const handleEditButtonClick = (grupo) => {
@@ -99,14 +112,14 @@ function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull, setSelect
 
   return (
     <Card sx={{ height: "100%" }}>
-      <ToastContainer />
-      <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#255632' }}>
-        <SoftTypography variant="h4" fontWeight="bold" gutterBottom color="white">
-          Grupos
-        </SoftTypography>
+      <ToastContainer autoClose={3000} /> {/* Configura el auto-cierre a 3 segundos */}
+      <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={1.5} sx={{ backgroundColor: '#255632' }}>
+        <SoftTypography variant="h4" fontWeight="bold" gutterBottom color="white">Grupos</SoftTypography>
         <SoftBox display="flex" alignItems="center">
-          <IconButton color="white" onClick={handleRefreshGrupo}><RefreshIcon /></IconButton>
-          <SoftButton variant="gradient" color="green" onClick={() => { setSelectedGrupo(null); setIsModalOpen(true); }}>
+          <IconButton color="white" onClick={handleRefreshGrupo}>
+            <RefreshIcon />
+          </IconButton>
+          <SoftButton color="green" onClick={() => { setSelectedGrupo(null); setIsModalOpen(true); }}>
             Añadir
           </SoftButton>
         </SoftBox>

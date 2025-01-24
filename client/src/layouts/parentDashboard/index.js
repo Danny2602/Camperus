@@ -73,6 +73,7 @@ function ParentDashboard() {
     return () => clearInterval(timer);
   }, []);
 
+
   // Manejar estado de carga
   if (loading) {
     return (

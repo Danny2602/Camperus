@@ -10,7 +10,7 @@ import SoftInput from "components/SoftInput";
 import SoftButton from "components/SoftButton";
 import { useUpdateGroupCampista } from "hooks/campistas/useUpdateCampista";
 import { toast } from "react-toastify";
-
+import CloseIcon from '@mui/icons-material/Close';
 import IconButton from "@mui/material/IconButton";
 import RefreshIcon from "@mui/icons-material/Refresh";
 
@@ -36,16 +36,15 @@ function CampistaTable({ enableCheckboxes, setEnableCheckboxes, grupoId, filterB
 
   const handleAddClick = async () => {
     try {
-      const response = await updateGroupCampista(selectedCampistas, grupoId);
+      await updateGroupCampista(selectedCampistas, grupoId);
       const updatedCampistas = campistas.filter(campista => selectedCampistas.includes(campista.id));
     
       updatedCampistas.forEach(campista => {
-        fetchCampistas();
         toast.success(`${campista.nombre} añadido al grupo ${grupoId}`);
       });
       setEnableCheckboxes(false);
       setSelectedCampistas([]);
-      
+      fetchCampistas(); // Mueve fetchCampistas aquí para evitar múltiples llamadas
     } catch (error) {
       toast.error('Error al actualizar los campistas');
     }
@@ -71,6 +70,10 @@ function CampistaTable({ enableCheckboxes, setEnableCheckboxes, grupoId, filterB
     return <SoftTypography variant="h6" color="error">Error: {error.message}</SoftTypography>;
   }
 
+  const handleCloseCheckboxes = () => {
+    setEnableCheckboxes(false);
+  };
+
   const handleRefreshCampista = () => {
     fetchCampistas(); // Llama a la función para volver a obtener los datos
     setEnableCheckboxes(false);
@@ -78,18 +81,20 @@ function CampistaTable({ enableCheckboxes, setEnableCheckboxes, grupoId, filterB
 
   return (
     <Card sx={{ height: "100%" }}>
-      <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#255632' }}>
+      <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={1.5} sx={{ backgroundColor: '#255632' }}>
         <SoftTypography variant="h4" fontWeight="bold" gutterBottom color="white">
           Campistas
         </SoftTypography>
-        {enableCheckboxes && (
-          <SoftButton onClick={handleAddClick}>
-            Añadir
-          </SoftButton>
-        )}
-        <IconButton color="white" onClick={handleRefreshCampista}>
-          <RefreshIcon />
-        </IconButton>
+        <SoftBox display="flex" alignItems="center">
+          {enableCheckboxes && (
+            <SoftButton onClick={handleAddClick} color="green">
+              Añadir
+            </SoftButton>
+          )}
+          <IconButton color="white" onClick={enableCheckboxes ? handleCloseCheckboxes : handleRefreshCampista}>
+            {enableCheckboxes ? <CloseIcon /> : <RefreshIcon />}
+          </IconButton>
+        </SoftBox>
       </SoftBox>
       <SoftBox pt={3} pb={2} px={2}>
         <SoftInput 

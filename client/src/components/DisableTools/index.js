@@ -5,13 +5,31 @@ const DisableTools = () => {
     const handleContextMenu = (e) => {
       e.preventDefault();
     };
+
     const handleKeyDown = (e) => {
-      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I') || (e.ctrlKey && e.key === 'U')) {
-        e.preventDefault();
+      const forbiddenKeys = [
+        { key: 'F12' },
+        { key: 'I', ctrlKey: true, shiftKey: true },
+        { key: 'U', ctrlKey: true },
+        { key: 'S', ctrlKey: true },
+      ];
+
+      for (const forbiddenKey of forbiddenKeys) {
+        const allConditionsMet = Object.keys(forbiddenKey).every(
+          (key) => e[key] === forbiddenKey[key]
+        );
+
+        if (allConditionsMet) {
+          e.preventDefault();
+          alert("Esta acción está deshabilitada.");
+          break;
+        }
       }
     };
+
     document.addEventListener("contextmenu", handleContextMenu);
     document.addEventListener("keydown", handleKeyDown);
+
     return () => {
       document.removeEventListener("contextmenu", handleContextMenu);
       document.removeEventListener("keydown", handleKeyDown);

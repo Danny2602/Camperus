@@ -33,32 +33,51 @@ class RegistroView(APIView):
       
 
 class LoginView(APIView):
-    permission_classes = [] 
+    permission_classes = []
+
     def post(self, request):
         user_adapter = UserAdapter()
         user_service = UserService(user_adapter, PadreAdapter(), TrabajadorAdapter())
 
         email = request.data.get('email')
         password = request.data.get('password')
+        step = request.data.get('step')
 
         # Validación básica de entrada
-        if not email or not password:
-            return Response({"error": "Email y contraseña son requeridos"}, status=status.HTTP_400_BAD_REQUEST)
+        if not email and step == "1":
+            return Response({"error": "Email es requerido"}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
-            # Autenticación del usuario
-            user, user_type,padre_id = user_service.authenticate_user(email=email, password=password)
-            if user is None:
-                return Response({"error": "Credenciales inválidas"}, status=status.HTTP_401_UNAUTHORIZED)
+            if step == "1":
+                # Verificar si el correo existe
+                user_id, user_type = user_service.verify_email(email)
+                return Response({
+                    "message": "Correo verificado, por favor ingrese la contraseña",
+                    "user_id": user_id,
+                }, status=status.HTTP_200_OK)
+            elif step == "2":
+                if not password:
+                    return Response({"error": "Contraseña es requerida"}, status=status.HTTP_400_BAD_REQUEST)
+                
+                user_id = request.data.get('user_id')
+                if not user_id:
+                    return Response({"error": "ID de usuario es requerido"}, status=status.HTTP_400_BAD_REQUEST)
 
-            # Obtener tokens
-            tokens = user_service.tokens_user(user)
-            return Response({
-                "message": f"Inicio de sesión exitoso como {user_type}",
-                "tokens": tokens,
-                "user_type": user_type,
-                "padre_id": padre_id
-            }, status=status.HTTP_200_OK)
+                # Verificar la contraseña
+                user, user_type, padre_id = user_service.verify_password(user_id, password)
+                if user is None:
+                    return Response({"error": "Credenciales inválidas"}, status=status.HTTP_401_UNAUTHORIZED)
+
+                # Obtener tokens
+                tokens = user_service.tokens_user(user)
+                return Response({
+                    "message": f"Inicio de sesión exitoso como {user_type}",
+                    "tokens": tokens,
+                    "user_type": user_type,
+                    "padre_id": padre_id
+                }, status=status.HTTP_200_OK)
+            else:
+                return Response({"error": "Paso de autenticación no válido"}, status=status.HTTP_400_BAD_REQUEST)
         
         except ValueError as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)

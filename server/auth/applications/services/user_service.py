@@ -4,7 +4,7 @@ from Microservicios.tutor.domain.repositories.padre_port import PadrePort
 from Microservicios.trabajador.domain.repositories.trabajador_port import TrabajadorPort
 from rest_framework_simplejwt.tokens import RefreshToken
 from Microservicios.tutor.domain.entities.padre_model import Padres
-from django.contrib.auth.hashers import make_password
+from django.contrib.auth.hashers import make_password, check_password
 
 class UserService:
     def __init__(self, user_repository: UserPort, padre_repository: PadrePort, trabajador_repository: TrabajadorPort):
@@ -36,18 +36,24 @@ class UserService:
             raise ValueError("User not found")
         return user
 
-    def authenticate_user(self, email, password):
-        user = self.user_repository.user_auth(email=email, password=password)
+    def verify_email(self, email):
+        user = self.user_repository.get_user(email)
         if user is None:
+            raise ValueError("El correo no está registrado")
+        return user.id, user.role
+
+    def verify_password(self, user_id, password):
+        user = self.user_repository.get_id(user_id)
+        if user is None or not check_password(password, user.password):
             raise ValueError("Credenciales invalidas")
         
         user_type = user.role  # Devuelve el rol del usuario directamente
         
         if user_type == 'padre':
-            padre_id = self.padre_repository.get_by_email(email)
+            padre_id = self.padre_repository.get_by_email(user.email)
             return user, user_type, padre_id
         elif user_type == 'trabajador':
-            trabajador_id = self.trabajador_repository.get_by_email(email)
+            trabajador_id = self.trabajador_repository.get_by_email(user.email)
             return user, user_type, trabajador_id
         else:
             return user, user_type, None

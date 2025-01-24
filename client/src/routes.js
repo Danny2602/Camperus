@@ -12,7 +12,7 @@ import CampistaOverView from "layouts/CampistaOverView";
 import GrupoOverView from "layouts/GrupoOverView";
 import Notificar from "layouts/messages"
 import NotificacionesPadre from "layouts/messagesPadre";
-
+import NotificacionesAdmin from "layouts/messagesAdmin";
 import Grupos from "layouts/grupos";
 import Reglas from "layouts/reglas";
 
@@ -123,6 +123,15 @@ const adminRoutes = [
     route: "/Trabajadores",
     icon: <CustomerSupport size="12px" />,
     component: <Trabajador />,
+    noCollapse: true,
+  },
+  {
+    type: "collapse",
+    name: "Notificaciones",
+    key: "Notificaciones",
+    route: "/Notificaciones",
+    icon: <Document size="12px" />,
+    component: <NotificacionesAdmin/>,
     noCollapse: true,
   },
   // Agrega más rutas específicas para administradores aquí
