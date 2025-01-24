@@ -79,7 +79,7 @@ class CampamentoView(APIView):
     
 
 class GrupoView(generics.ListCreateAPIView):
-    permission_classes = [] 
+    permission_classes = [IsAuthenticated] 
     serializer_class=GrupoSerializer
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
