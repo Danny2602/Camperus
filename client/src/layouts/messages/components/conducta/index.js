@@ -38,6 +38,7 @@ function ReportarMalaConducta({ campistas, value, onChange, onEmailChange, onDes
               value={padre.email}
               onChange={(e) => onEmailChange(e.target.value)}
               required
+              disabled
             />
           </SoftBox>
           <SoftBox mb={2}>

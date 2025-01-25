@@ -24,8 +24,11 @@ class NotificacionService:
         notificaciones = self.notificacion_repository.get_by_email(email)
         result = []
         for notificacion in notificaciones:
-            user = self.user_repository.get_user(notificacion.enviado_por)
-            if user:  
+            if notificacion.enviado_por is not None:
+                user = self.user_repository.get_user(notificacion.enviado_por)
+            else:
+                user = type('User', (object,), {'email': 'camperus@gmail.com'})()  # Crear un objeto temporal con el email de camperus@gmail.com
+            if user:
                 result.append({
                     "id": notificacion.id,
                     "destinatario": notificacion.destinatario,

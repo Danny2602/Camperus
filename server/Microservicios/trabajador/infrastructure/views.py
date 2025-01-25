@@ -46,6 +46,7 @@ class TrabajadorView(generics.ListAPIView):
                     "email": trabajador.email,
                     "telefono": trabajador.telefono,
                     "cargo": trabajador.cargo,
+                    "user_id": trabajador.user.id
                 }, status=status.HTTP_200_OK)
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)

@@ -3,12 +3,12 @@ import PropTypes from 'prop-types';
 import Autocomplete from '@mui/material/Autocomplete';
 import TextField from '@mui/material/TextField';
 
-const CustomAutocomplete = ({ options, value, onChange, getOptionLabel, placeholder }) => {
+const CustomAutocomplete = ({ options, value, onChange, getOptionLabel, placeholder, disabled }) => {
   return (
     <Autocomplete
       options={options}
       getOptionLabel={getOptionLabel}
-      value={options.find(option => option.id === value) || null}
+      value={value}
       onChange={(event, newValue) => onChange(event, newValue)}
       renderInput={(params) => (
         <TextField
@@ -33,16 +33,18 @@ const CustomAutocomplete = ({ options, value, onChange, getOptionLabel, placehol
           }}
         />
       )}
+      disabled={disabled}
     />
   );
 };
 
 CustomAutocomplete.propTypes = {
   options: PropTypes.array.isRequired,
-  value: PropTypes.any,
+  value: PropTypes.object, // Ahora es objeto completo
   onChange: PropTypes.func.isRequired,
   getOptionLabel: PropTypes.func.isRequired,
   placeholder: PropTypes.string.isRequired,
+  disabled: PropTypes.bool, // Añadido para manejar deshabilitado
 };
 
 export default CustomAutocomplete;

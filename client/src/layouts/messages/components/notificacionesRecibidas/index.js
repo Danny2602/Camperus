@@ -1,10 +1,10 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { Grid, Card, CardContent, Typography, CircularProgress } from "@mui/material";
+import { Grid, Card, CardContent, Typography, CircularProgress, Button } from "@mui/material";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 
-function NotificacionesRecibidas({ notificaciones, loading, error }) {
+function NotificacionesRecibidas({ notificaciones, loading, error, onRefresh }) {
   if (loading) {
     return <CircularProgress />;
   }
@@ -46,6 +46,7 @@ function NotificacionesRecibidas({ notificaciones, loading, error }) {
           </Grid>
         ))}
       </Grid>
+      
     </SoftBox>
   );
 }
@@ -62,6 +63,7 @@ NotificacionesRecibidas.propTypes = {
   ).isRequired,
   loading: PropTypes.bool.isRequired,
   error: PropTypes.string,
+  onRefresh: PropTypes.func.isRequired,
 };
 
 export default NotificacionesRecibidas;

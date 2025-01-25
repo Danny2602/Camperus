@@ -168,6 +168,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/authentication/sign-in" />} />
         </Routes>
         {/* Add ToastContainer here */}
+        <ToastContainer/>
         
       </ThemeProvider>
     </CacheProvider>
@@ -204,17 +205,7 @@ export default function App() {
         <Route path="*" element={<Navigate to="/authentication/sign-in" />} />
       </Routes>
       {/* Add ToastContainer here */}
-      <ToastContainer
-        position="top-right"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-      />
+      <ToastContainer/>
     </ThemeProvider>
   );
 }

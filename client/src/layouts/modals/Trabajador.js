@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import SoftBox from "components/SoftBox";
 import SoftInput from "components/SoftInput";
 import SoftTypography from "components/SoftTypography";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CustomModal from "components/modal/FormDialog";
 
@@ -113,7 +113,7 @@ const TrabajadorModal = ({ open, onClose, onUpdate, trabajador }) => {
                     required
                 />
             </SoftBox>
-            <ToastContainer />
+            
         </CustomModal>
     );
 };

@@ -10,6 +10,7 @@ import NotificacionesRecibidas from "layouts/messagesPadre/components/notificaci
 import NotificacionesEnviadas from "layouts/messagesPadre/components/notificacionesEnviadas"; // Importar el nuevo componente
 import { usePadre } from "hooks/padres/usePadres"; // Importar el hook personalizado
 import Header from "layouts/messagesPadre/components/Header"; // Importar el nuevo componente
+import { Refresh } from "@mui/icons-material";
 
 function NotificacionesPadre() {
   const [tabValue, setTabValue] = useState(0);
@@ -21,13 +22,19 @@ function NotificacionesPadre() {
   const { data: padre, loading: loadingPadre, error: errorPadre } = usePadre(padreId);
 
   // Usar el hook para obtener las notificaciones por email
-  const { notificaciones: notificacionesRecibidas, loading: loadingNotificacionesRecibidas, error: errorNotificacionesRecibidas } = useFetchNotificaciones(padre?.email);
+  const { notificaciones: notificacionesRecibidas, loading: loadingNotificacionesRecibidas, error: errorNotificacionesRecibidas,fetchNotificaciones } = useFetchNotificaciones(padre?.email);
 
   // Usar el hook para obtener las notificaciones enviadas por id
-  const { notificaciones: notificacionesEnviadas, loading: loadingNotificacionesEnviadas, error: errorNotificacionesEnviadas } = useFetchNotificacionesId(padre?.user_id);
+  const { notificaciones: notificacionesEnviadas, loading: loadingNotificacionesEnviadas, error: errorNotificacionesEnviadas,fetchNotificacionesId } = useFetchNotificacionesId(padre?.user_id);
 
   const handleSetTabValue = (event, newValue) => setTabValue(newValue);
+  const handleReloadReceived = () => {
+    fetchNotificaciones(padre?.email);
+  };
 
+  const handleReloadSent = () => {
+    fetchNotificacionesId(padre?.user_id);
+  };
   return (
     <DashboardLayout>
       <DashboardNavbar />
@@ -36,10 +43,14 @@ function NotificacionesPadre() {
         <Grid container spacing={3} justifyContent="center">
           <Grid item xs={12} md={8} lg={6}>
             <Card>
+            <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#C3ED09' }}>
+                    <SoftTypography variant="h4" fontWeight="bold" color='white' gutterBottom>
+                    {tabValue === 0 ? "Notificaciones Recibidas" : "Notificaciones Enviadas"}
+                    </SoftTypography>
+                        <Refresh  onClick={tabValue === 0 ? handleReloadReceived : handleReloadSent}/>
+                </SoftBox>
               <SoftBox p={3}>
-                <SoftTypography variant="h4" fontWeight="bold" gutterBottom>
-                  Notificaciones
-                </SoftTypography>
+                
                 {loadingPadre ? (
                   <CircularProgress />
                 ) : errorPadre ? (

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Grid, Card, CircularProgress, CardContent, Typography } from "@mui/material";
+import { Grid, Card, CircularProgress, CardContent, Typography, Button } from "@mui/material";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
@@ -8,7 +8,7 @@ import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
 import Footer from "examples/Footer";
 import { useFetchCampistas } from "hooks/campistas/useCampista"; // Importar el hook
-import { useFetchNotificaciones } from "hooks/Notificaciones/useNotificacion"; // Importar el hook personalizado
+import { useFetchNotificaciones, useFetchNotificacionesId } from "hooks/Notificaciones/useNotificacion"; // Importar el hook personalizado
 import { useFetchTrabajadorId } from "hooks/trabajadores/useTrabajador"; // Importar el hook personalizado
 import { useInsertNotificaciones } from "hooks/Notificaciones/useInsertNotificaciones"; // Importar el hook para insertar notificaciones
 import { ToastContainer, toast } from "react-toastify"; // Importar el componente de toaster
@@ -17,7 +17,11 @@ import ReportarMalaConducta from "layouts/messages/components/conducta";
 import ReportarFaltaDeSuministros from "layouts/messages/components/suministros";
 import ReportarReparaciones from "layouts/messages/components/reparaciones";
 import NotificacionesRecibidas from "layouts/messages/components/notificacionesRecibidas"; // Importar el nuevo componente
+import NotificacionesEnviadas from "layouts/messages/components/notificacionesEnviadas"; // Importar el nuevo componente
 import DisableTools from "components/DisableTools";
+import Header from "layouts/messages/components/Header"; // Importar el nuevo componente
+import { Refresh } from "@mui/icons-material";
+
 function Notificar() {
   const [formData, setFormData] = useState({
     destinatario: "",
@@ -26,6 +30,11 @@ function Notificar() {
     campista: "",
     suministros: [""], // Array para manejar la lista de suministros
   });
+
+  const [tabValue, setTabValue] = useState(0); // Estado para manejar las pestañas
+  
+
+  const handleSetTabValue = (event, newValue) => setTabValue(newValue);
 
   const { campistas, loading: loadingCampistas, error: errorCampistas } = useFetchCampistas(); // Usar el hook para obtener los campistas
 
@@ -39,7 +48,18 @@ function Notificar() {
   const { insertNewNotificacion, loading: loadingInsert, error: errorInsert } = useInsertNotificaciones();
 
   // Usar el hook para obtener las notificaciones por email
-  const { notificaciones, loading: loadingNotificaciones, error: errorNotificaciones } = useFetchNotificaciones(trabajador?.email);
+  const { notificaciones: notificacionesRecibidas, loading: loadingNotificacionesRecibidas, error: errorNotificacionesRecibidas, fetchNotificaciones } = useFetchNotificaciones(trabajador?.email);
+
+  // Usar el hook para obtener las notificaciones enviadas por id
+  const { notificaciones: notificacionesEnviadas, loading: loadingNotificacionesEnviadas, error: errorNotificacionesEnviadas,fetchNotificacionesId } = useFetchNotificacionesId(trabajador?.user_id);
+
+  const handleReloadReceived = () => {
+    fetchNotificaciones(trabajador?.email);
+  };
+
+  const handleReloadSent = () => {
+    fetchNotificacionesId(trabajador?.user_id);
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -164,7 +184,7 @@ function Notificar() {
   return (
     <DashboardLayout>
       <DashboardNavbar />
-      <DisableTools />
+      <Header tabValue={tabValue} handleSetTabValue={handleSetTabValue} />
       <SoftBox py={3}>
         <Grid container spacing={3} justifyContent="center">
           <Grid item xs={12} md={8} lg={6}>
@@ -222,15 +242,30 @@ function Notificar() {
           </Grid>
           <Grid item xs={12} md={8} lg={6}>
             <Card>
+            <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#C3ED09' }}>
+                                <SoftTypography variant="h4" fontWeight="bold" color='white' gutterBottom>
+                                {tabValue === 0 ? "Notificaciones Recibidas" : "Notificaciones Enviadas"}
+                                </SoftTypography>
+                                    <Refresh  onClick={tabValue === 0 ? handleReloadReceived : handleReloadSent}/>
+                            </SoftBox>
               <SoftBox p={3}>
-                <SoftTypography variant="h4" fontWeight="bold" gutterBottom>
-                  Notificaciones
-                </SoftTypography>
-                <NotificacionesRecibidas
-                  notificaciones={notificaciones}
-                  loading={loadingNotificaciones || loadingTrabajador}
-                  error={errorNotificaciones || errorTrabajador}
-                />
+                
+                {tabValue === 0 ? (
+                  <NotificacionesRecibidas
+                    notificaciones={notificacionesRecibidas}
+                    loading={loadingNotificacionesRecibidas || loadingTrabajador}
+                    error={errorNotificacionesRecibidas || errorTrabajador}
+                    onRefresh={handleReloadReceived}
+                  />
+                ) : (
+                  <NotificacionesEnviadas
+                    notificaciones={notificacionesEnviadas}
+                    loading={loadingNotificacionesEnviadas}
+                    error={errorNotificacionesEnviadas}
+                    onRefresh={handleReloadSent}
+                  />
+                )}
+
               </SoftBox>
             </Card>
           </Grid>
