@@ -50,6 +50,12 @@ const TrabajadorModal = ({ open, onClose, onUpdate, trabajador }) => {
                 return;
             }
 
+            const telefonoRegex = /^09\d{8}$/;
+            if (!telefonoRegex.test(formData.telefono)) {
+                toast.error("El número de teléfono debe tener al menos 10 dígitos y comenzar con 09.");
+                return;
+            }
+
             await onUpdate(trabajador.id, formData);
 
             onClose();

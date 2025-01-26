@@ -19,6 +19,8 @@ class TrabajadorService:
     @transaction.atomic
     def create_trabajador(self, nombre, telefono, cargo, email, password):
         try:
+            if not email.endswith("@gmail.com"):
+                raise ValueError("El correo electrónico debe terminar con '@gmail.com'")
             if self.user_service.user_repository.get_user(email):
                 raise ValueError("El correo ya está registrado")
             user = self.user_service.create_user(email, password, role=cargo)

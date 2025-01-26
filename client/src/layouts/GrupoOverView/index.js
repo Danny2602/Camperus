@@ -126,6 +126,9 @@ function GrupoOverView() {
 
         <SoftBox mb={3}>
           <Grid container spacing={3}>
+            <Grid item xs={12} lg={5}>
+              <Reglas />
+            </Grid>
             <Grid item xs={12} lg={7}>
               <SoftBox mb={3}>
                 <SoftTypography variant="h4" fontWeight="bold">
@@ -135,37 +138,38 @@ function GrupoOverView() {
                   {grupo.descripcion}
                 </SoftTypography>
               </SoftBox>
-              <SoftBox mb={3}>
-            <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={3} sx={{ backgroundColor: '#255632' }}>
-              <SoftTypography variant="h5" fontWeight="bold" color="white">
-                Campistas
-              </SoftTypography>
-            </SoftBox>
-            <CustomDataGrid
-              rows={campistaRows}
-              columns={campistaColumns}
-              checkboxSelection={false}
-              autoHeight
-              pageSize={5}
-            />
-              </SoftBox>
+              <Card>
+                  <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={1.5} sx={{ backgroundColor: '#255632' }}>
+                    <SoftTypography variant="h4" fontWeight="bold" color="white">
+                      Campistas
+                    </SoftTypography>
+                  </SoftBox>
+                  <SoftBox>
+                    <CustomDataGrid
+                      rows={campistaRows}
+                      columns={campistaColumns}
+                      checkboxSelection={false}
+                      autoHeight
+                      pageSize={5}
+                    />
+                  </SoftBox>
+              </Card>
             </Grid>
-            <Grid item xs={12} lg={5}>
-              <Reglas />
-            </Grid>
+            
           </Grid>
         </SoftBox>
 
         <SoftBox mb={3}>
           <Card>
-              <SoftBox display="flex"  alignItems="center" mb={2}>
-                  <SoftTypography variant="h5" fontWeight="bold">
+            <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={1.5} sx={{ backgroundColor: '#255632' }}>
+                <SoftBox display="flex"  alignItems="center" mb={2}>
+                  <SoftTypography variant="h5" fontWeight="bold" color="white">
                     Actividades
                   </SoftTypography>
                 </SoftBox>
                 <SoftBox display="flex" mb={2}>
                   <TextField
-                    label="Fecha"
+                    placeholder="Fecha"
                     type="date"
                     value={selectedDate}
                     onChange={handleDateChange}
@@ -173,12 +177,14 @@ function GrupoOverView() {
                       shrink: true,
                     }}
                     sx={{ mr: 2 }}
+
                   />
                   <SoftButton variant="gradient" color="green" onClick={handleTodayClick}>
                     Hoy
                   </SoftButton>
                 </SoftBox>
-                <Card>
+              </SoftBox>
+                <Card >
                   <CustomDataGrid
                     rows={actividadRows}
                     columns={actividadColumns}
