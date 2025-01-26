@@ -205,7 +205,7 @@ export default function App() {
         <Route path="*" element={<Navigate to="/authentication/sign-in" />} />
       </Routes>
       {/* Add ToastContainer here */}
-      <ToastContainer/>
+      
     </ThemeProvider>
   );
 }

@@ -48,7 +48,9 @@ class TrabajadorService:
         trabajador = self.trabajador_repository.get_id(id)
         if not trabajador:
             raise ValueError("Trabajador no encontrado")
-        
+        existing_user = self.user_service.user_repository.get_user(email)
+        if existing_user and existing_user.id != trabajador.user.id:
+            raise ValueError("El correo ya está registrado por otro usuario")
         trabajador.nombre = nombre
         trabajador.telefono = telefono
         trabajador.cargo = cargo

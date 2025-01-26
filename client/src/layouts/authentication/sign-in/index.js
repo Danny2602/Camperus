@@ -5,6 +5,9 @@ import { Link, useNavigate } from "react-router-dom";
 
 // @mui material components
 import Switch from "@mui/material/Switch";
+import IconButton from "@mui/material/IconButton";
+import InputAdornment from "@mui/material/InputAdornment";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
 
 // Soft UI Dashboard React components
 import SoftBox from "components/SoftBox";
@@ -23,12 +26,14 @@ import CoverLayout from "layouts/authentication/components/CoverLayout";
 import curved9 from "assets/images/curved-images/curved-6.webp";
 import DisableTools from "components/DisableTools";
 import Disable from "components/DisableTools/disable";
+
 function SignIn() {
   const [rememberMe, setRememberMe] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [userId, setUserId] = useState(null);
   const [step, setStep] = useState(1);
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   const handleSetRememberMe = () => setRememberMe(!rememberMe);
@@ -73,6 +78,10 @@ function SignIn() {
     }
   };
 
+  const handleClickShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
+
   return (
     <CoverLayout
       title="Bienvenido"
@@ -114,8 +123,9 @@ function SignIn() {
                 Contraseña
               </SoftTypography>
             </SoftBox>
+            <SoftBox mb={2} display="flex" alignItems="center">
             <SoftInput
-              type="password"
+              type={showPassword ? "text" : "password"}
               placeholder="Contraseña"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -123,7 +133,17 @@ function SignIn() {
               onCopy={(e) => e.preventDefault()}
               onPaste={(e) => e.preventDefault()}
               onCut={(e) => e.preventDefault()}
+
             />
+            <IconButton
+                    aria-label="toggle password visibility"
+                    onClick={handleClickShowPassword}
+                    edge="end"
+                  >
+                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                  </IconButton>
+            </SoftBox>
+            
           </SoftBox>
         )}
         <SoftBox mt={4} mb={1}>
@@ -142,7 +162,7 @@ function SignIn() {
               fontWeight="medium"
               textGradient
             >
-              registrate
+              Registrarse
             </SoftTypography>
           </SoftTypography>
         </SoftBox>

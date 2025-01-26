@@ -190,12 +190,18 @@ function Notificar() {
         <Grid container spacing={3} justifyContent="center">
           <Grid item xs={12} md={8} lg={6}>
             <Card>
-              <SoftBox p={3}>
-                <SoftTypography variant="h4" fontWeight="bold" gutterBottom>
-                  Enviar Comentario
-                </SoftTypography>
+              <SoftBox>
+                <SoftBox display="flex" justifyContent="center" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#255632' }}>
+                  <SoftTypography variant="h4" fontWeight="bold" gutterBottom color='white'>
+                    Enviar Comentario
+                  </SoftTypography>
+                </SoftBox>
+                <SoftBox p={3}>
                 <form onSubmit={handleSubmit}>
                   <SoftBox mb={2}>
+                    <SoftTypography variant="body2" fontWeight="medium" gutterBottom>
+                              Seleccione el asunto
+                    </SoftTypography>
                     <SoftSelect
                       name="asunto"
                       value={formData.asunto}
@@ -238,6 +244,7 @@ function Notificar() {
                     </SoftButton>
                   </SoftBox>
                 </form>
+                </SoftBox>
               </SoftBox>
             </Card>
           </Grid>

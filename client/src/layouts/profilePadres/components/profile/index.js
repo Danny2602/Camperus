@@ -46,10 +46,13 @@ function ProfileForm({ formData, handleChange, padreId }) {
   };
 
   return (
-    <SoftBox p={3}>
-      <SoftTypography variant="h4" fontWeight="bold" gutterBottom>
-        Perfil
-      </SoftTypography>
+    <SoftBox>
+      <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={1.5} px={2} sx={{ backgroundColor: '#255632' }}>
+              <SoftTypography variant="h4" fontWeight="bold" color='white' gutterBottom>
+                Actualizar perfil
+              </SoftTypography>
+      </SoftBox>
+      <SoftBox p={3}>
       <form onSubmit={validateAndSubmit}>
         <Grid container spacing={2}>
           <Grid item xs={12}>
@@ -111,6 +114,7 @@ function ProfileForm({ formData, handleChange, padreId }) {
           </Grid>
         </Grid>
       </form>
+      </SoftBox>
       <ToastContainer />
     </SoftBox>
   );

@@ -6,6 +6,7 @@ import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
 import SoftInput from "components/SoftInput";
 import { useInsertNotificaciones } from "hooks/Notificaciones/useInsertNotificaciones";
+import { toast } from "react-toastify";
 
 const MensajeModal = ({ open, onClose, onSave, trabajadorEmail, padreEmail }) => {
   const [formData, setFormData] = useState({
@@ -29,6 +30,13 @@ const MensajeModal = ({ open, onClose, onSave, trabajadorEmail, padreEmail }) =>
   };
 
   const handleSubmit = async () => {
+    const { destinatario, asunto, descripcion, enviado_por } = formData;
+
+    if (!destinatario || !asunto || !descripcion || !enviado_por) {
+      toast.error("Todos los campos son obligatorios.");
+      return;
+    }
+
     try {
       await onSave(formData);
       onClose();
@@ -39,11 +47,14 @@ const MensajeModal = ({ open, onClose, onSave, trabajadorEmail, padreEmail }) =>
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
-      <DialogTitle>
-        <SoftTypography variant="h6">Enviar Mensaje</SoftTypography>
+      <DialogTitle sx={{ textAlign: 'center', backgroundColor: '#255632' }}>
+        <SoftTypography variant="h6" color='white'>Enviar Mensaje</SoftTypography>
       </DialogTitle>
       <DialogContent>
         <SoftBox component="form" role="form" sx={{ width: '100%', maxWidth: '400vh', margin: '0 auto' }}>
+          <SoftTypography variant="body2" fontWeight="medium" gutterBottom>
+            Correo del trabajador destinatario
+          </SoftTypography>
           <SoftBox mb={2}>
             <SoftInput
               fullWidth
@@ -55,6 +66,9 @@ const MensajeModal = ({ open, onClose, onSave, trabajadorEmail, padreEmail }) =>
               disabled
             />
           </SoftBox>
+          <SoftTypography variant="body2" fontWeight="medium" gutterBottom>
+            Asunto:
+          </SoftTypography>
           <SoftBox mb={2}>
             <SoftInput
               fullWidth
@@ -65,6 +79,9 @@ const MensajeModal = ({ open, onClose, onSave, trabajadorEmail, padreEmail }) =>
               required
             />
           </SoftBox>
+          <SoftTypography variant="body2" fontWeight="medium" gutterBottom>
+            Descripcion:
+          </SoftTypography>
           <SoftBox mb={2}>
             <SoftInput
               fullWidth

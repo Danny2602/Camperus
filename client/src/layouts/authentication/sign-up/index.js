@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 // react-router-dom components
 import { Link } from "react-router-dom";
@@ -6,6 +7,9 @@ import { Link } from "react-router-dom";
 // @mui material components
 import Card from "@mui/material/Card";
 import Checkbox from "@mui/material/Checkbox";
+import IconButton from "@mui/material/IconButton";
+import InputAdornment from "@mui/material/InputAdornment";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
 
 // Soft UI Dashboard React components
 import SoftBox from "components/SoftBox";
@@ -29,6 +33,8 @@ function SignUp() {
     length: false,
     number: false,
   });
+  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
   const handleSetAgremment = () => setAgremment(!agreement);
   {/*Comunicacion con mi Api*/ }
@@ -78,8 +84,6 @@ function SignUp() {
 
     try {
       const response = await signUp_service(formData);
-      console.log('Usuario registrado:', response);
-
       // Mostrar notificación de éxito
       toast.success('Registro exitoso!');
 
@@ -95,11 +99,20 @@ function SignUp() {
         length: false,
         number: false,
       });
+
+      // Redirigir después de un breve retraso
+      setTimeout(() => {
+        navigate('/authentication/sign-in');
+      }, 1000); // 2 segundos de retraso cambiado a 1
     } catch (error) {
       console.error('Error al registrarse:', error);
       // Mostrar notificación de error
       toast.error(error.error || 'Error al registrarse. Intenta de nuevo.');
     }
+  };
+
+  const handleClickShowPassword = () => {
+    setShowPassword(!showPassword);
   };
 
   return (
@@ -110,15 +123,6 @@ function SignUp() {
     >
     < DisableTools />
       <Card style={{ backgroundColor: '#255632' }} >
-        {/* <SoftBox p={3} mb={1} textAlign="center">
-          <SoftTypography variant="h5" fontWeight="medium">
-            Register with
-          </SoftTypography>
-        </SoftBox>
-        <SoftBox mb={2}>
-          <Socials />
-        </SoftBox>
-        <Separator /> */}
         <SoftBox mb={2}>
 
         </SoftBox>
@@ -139,41 +143,30 @@ function SignUp() {
             <SoftBox mb={2}>
               <SoftInput name="tlf" placeholder="Número de teléfono" value={formData.tlf} onChange={handleChange} />
             </SoftBox>
-            <SoftBox mb={2}>
-              <SoftInput name="password" type="password" placeholder="Contraseña" value={formData.password} onChange={handleChange} />
-              <SoftTypography variant="caption" color={passwordValidations.length ? 'success' : 'error'}>
+            <SoftBox mb={2} display="flex" alignItems="center">
+              <SoftInput
+                name="password"
+                type={showPassword ? "text" : "password"}
+                placeholder="Contraseña"
+                value={formData.password}
+                onChange={handleChange}
+              />
+              <IconButton
+                      aria-label="toggle password visibility"
+                      onClick={handleClickShowPassword}
+                      edge="right"
+                    >
+                      {showPassword ? <VisibilityOff /> : <Visibility />}
+                    </IconButton>
+              
+            </SoftBox>
+            <SoftTypography variant="caption" color={passwordValidations.length ? 'success' : 'error'}>
                 {passwordValidations.length ? '✔' : '✘'} Al menos 8 caracteres
               </SoftTypography>
               <br />
               <SoftTypography variant="caption" color={passwordValidations.number ? 'success' : 'error'}>
                 {passwordValidations.number ? '✔' : '✘'} Al menos un número
               </SoftTypography>
-            </SoftBox>
-
-            {/* <SoftBox display="flex" alignItems="center">
-              <Checkbox checked={agreement} onChange={handleSetAgremment} />
-              <SoftTypography
-                variant="button"
-                fontWeight="regular"
-                onClick={handleSetAgremment}
-                sx={{ cursor: "pointer", userSelect: "none" }}
-                color='light'
-              >
-                &nbsp;&nbsp;Aceptas nuestras&nbsp;
-              </SoftTypography>
-              <SoftTypography
-                component="a"
-                href="#"
-                variant="button"
-                fontWeight="bold"
-                textGradient
-                color='light'
-
-
-              >
-                politicas y condiciones
-              </SoftTypography>
-            </SoftBox> */}
             <SoftBox mt={4} mb={1}>
               <SoftButton variant="gradient" color="green" fullWidth type="submit">
                 Registrarse

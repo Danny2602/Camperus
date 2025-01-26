@@ -50,7 +50,9 @@ class PadreService:
             raise ValueError("Padre no encontrado")
         if not email.endswith("@gmail.com"):
             raise ValueError("El correo electrónico debe terminar con '@gmail.com'")
-    
+        existing_user = self.user_service.user_repository.get_user(email)
+        if existing_user and existing_user.id != padre_id.user.id:
+            raise ValueError("El correo ya está registrado por otro usuario")
         padre_id.nombre = nombre
         padre_id.apellido = apellido
         padre_id.email = email

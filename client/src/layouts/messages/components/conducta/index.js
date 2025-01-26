@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import SoftBox from "components/SoftBox";
 import SoftInput from "components/SoftInput";
+import SoftTypography from "components/SoftTypography";
 import CampistaSelect from "layouts/messages/components/campistas";
 import { useCampistaById } from "hooks/campistas/useCampista";
 import { usePadre } from "hooks/padres/usePadres";
@@ -27,9 +28,15 @@ function ReportarMalaConducta({ campistas, value, onChange, onEmailChange, onDes
 
   return (
     <SoftBox mb={2}>
+      <SoftTypography variant="body2" fontWeight="medium" gutterBottom>
+        Selecciones el campista
+      </SoftTypography>
       <CampistaSelect campistas={campistas} value={value} onChange={onChange} />
       {campista && padre && (
         <>
+        <SoftTypography variant="body2" fontWeight="medium" gutterBottom>
+            Email del padre del campista
+        </SoftTypography>
           <SoftBox mb={2}>
             <SoftInput
               fullWidth
@@ -41,6 +48,9 @@ function ReportarMalaConducta({ campistas, value, onChange, onEmailChange, onDes
               disabled
             />
           </SoftBox>
+          <SoftTypography variant="body2" fontWeight="medium" gutterBottom>
+            Descripción
+        </SoftTypography>
           <SoftBox mb={2}>
             <SoftInput
               fullWidth

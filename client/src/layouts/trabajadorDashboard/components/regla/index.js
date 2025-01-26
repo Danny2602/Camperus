@@ -78,33 +78,7 @@ function Reglas() {
               </SoftBox>
             ))
           )}
-          <SoftTypography
-            component="a"
-            href="#"
-            variant="button"
-            color="white"
-            fontWeight="medium"
-            sx={{
-              mt: "auto",
-              mr: "auto",
-              display: "inline-flex",
-              alignItems: "center",
-              cursor: "pointer",
-
-              "& .material-icons-round": {
-                fontSize: "1.125rem",
-                transform: `translate(2px, -0.5px)`,
-                transition: "transform 0.2s cubic-bezier(0.34,1.61,0.7,1.3)",
-              },
-
-              "&:hover .material-icons-round, &:focus  .material-icons-round": {
-                transform: `translate(6px, -0.5px)`,
-              },
-            }}
-          >
-            Leer Más
-            <Icon sx={{ fontWeight: "bold" }}>arrow_forward</Icon>
-          </SoftTypography>
+          
         </SoftBox>
       </SoftBox>
     </Card>

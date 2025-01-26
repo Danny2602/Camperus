@@ -20,7 +20,7 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
   const [formData, setFormData] = useState({
     nombre: "",
     descripcion: "",
-    trabajador_id: ""
+    trabajador_id: null
   });
   const { trabajadores, loading: trabajadorLoad, error: trabajadorError, fetchTrabajador } = useFetchTrabajador();
   const [tempCampistas, setTempCampistas] = useState([]);
@@ -30,10 +30,11 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
 
   useEffect(() => {
     if (grupo) {
+      const trabajador = trabajadores.find(t => t.id === grupo.trabajador_id) || null;
       setFormData({
         nombre: grupo.nombre,
         descripcion: grupo.descripcion,
-        trabajador_id: grupo.trabajador_id || null
+        trabajador_id: trabajador
       });
       fetchCampistasByGrupoId(grupo.id); // Obtener los campistas del grupo seleccionado
     } else {
@@ -43,7 +44,7 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
         trabajador_id: null
       });
     }
-  }, [grupo, fetchCampistasByGrupoId]);
+  }, [grupo, trabajadores, fetchCampistasByGrupoId]);
 
   useEffect(() => {
     if (open && grupo) {
@@ -67,7 +68,7 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
   const handleTrabajadorChange = (event, newValue) => {
     setFormData({
       ...formData,
-      trabajador_id: newValue ? newValue.id : null
+      trabajador_id: newValue
     });
   };
 
@@ -80,12 +81,13 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
       }
 
       if (grupo) {
-        await onUpdate(grupo.id, formData);
-        fetchCampistasByGrupoId(grupo.id);      } else {
-        await onSave(formData);
+        await onUpdate(grupo.id, { ...formData, trabajador_id: formData.trabajador_id ? formData.trabajador_id.id : null });
+        fetchCampistasByGrupoId(grupo.id);
+      } else {
+        await onSave({ ...formData, trabajador_id: formData.trabajador_id ? formData.trabajador_id.id : null });
       }
 
-      setFormData({ nombre: "", descripcion: "" });
+      setFormData({ nombre: "", descripcion: "", trabajador_id: null });
       onClose();
     } catch (error) {
       toast.error("Error al guardar el grupo. Intenta de nuevo.");
@@ -143,26 +145,24 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
         />
       </SoftBox>
       {grupo && (
-        
-
-      <SoftBox mt={3}>
-        <SoftBox mb={2}>
-          <SoftTypography component="label" variant="caption" fontWeight="bold">
-            Trabajador
-          </SoftTypography>
-          <CustomAutocomplete
-            options={trabajadores}
-            value={formData.trabajador_id}
-            onChange={handleTrabajadorChange}
-            getOptionLabel={(option) => `${option.nombre} ${option.email}`}
-            placeholder="Selecciona un trabajador"
-          />
-          {!formData.trabajador_id && (
-            <SoftTypography variant="caption" color="error">
-              No tiene ningún trabajador asignado
+        <SoftBox mt={3}>
+          <SoftBox mb={2}>
+            <SoftTypography component="label" variant="caption" fontWeight="bold">
+              Trabajador
             </SoftTypography>
-          )}
-      </SoftBox>
+            <CustomAutocomplete
+              options={trabajadores}
+              value={formData.trabajador_id}
+              onChange={handleTrabajadorChange}
+              getOptionLabel={(option) => `${option.email}`}
+              placeholder="Selecciona un trabajador"
+            />
+            {!formData.trabajador_id && (
+              <SoftTypography variant="caption" color="error">
+                No tiene ningún trabajador asignado
+              </SoftTypography>
+            )}
+          </SoftBox>
           <SoftTypography variant="h6" fontWeight="medium">
             Campistas del Grupo
           </SoftTypography>
@@ -171,7 +171,6 @@ const GrupoModal = ({ open, onClose, onSave, grupo, onUpdate }) => {
               Quitar
             </SoftButton>
             <IconButton color="black" onClick={handleResetCampistas}><RefreshIcon /></IconButton>
-
           </SoftBox>
           {loading ? (
             <SoftTypography variant="caption" color="secondary">

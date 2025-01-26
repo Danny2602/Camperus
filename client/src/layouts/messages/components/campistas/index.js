@@ -1,22 +1,18 @@
 import React from "react";
 import PropTypes from "prop-types";
 import SoftBox from "components/SoftBox";
-import SoftSelect from "components/softSelect";
+import CustomAutocomplete from "components/Autocomplete";
 
 function CampistaSelect({ campistas, value, onChange }) {
   return (
     <SoftBox mb={2}>
-      <SoftSelect
-        name="campista"
-        value={value}
-        onChange={onChange}
+      <CustomAutocomplete
+        options={campistas}
+        value={campistas.find(campista => campista.id === value) || null}
+        onChange={(event, newValue) => onChange({ target: { name: "campista", value: newValue ? newValue.id : '' } })}
+        getOptionLabel={(option) => option.nombre}
         placeholder="Selecciona un campista"
-        fullWidth
-        required
-        options={campistas.map((campista) => ({
-          value: campista.id,
-          label: campista.nombre,
-        }))}
+        disabled={false}
       />
     </SoftBox>
   );

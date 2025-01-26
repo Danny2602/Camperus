@@ -48,7 +48,7 @@ function Footer({ company }) {
           Distribuido
         </SoftTypography>{" "}
         por{" "}
-        <Link href={href} target="_blank">
+        <Link  target="_blank">
           {name}
         </Link>
       </SoftTypography>

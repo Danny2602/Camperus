@@ -13,18 +13,16 @@ import imgesc from "assets/images/logos/imgesc.jpg"; // Ajusta la ruta según tu
 // Función para determinar el color del estado
 const getStatusColor = (status) => {
   switch (status) {
-    case 'Activo':
-      return { color: 'success', badgeContent: 'Activo' };
-    case 'De baja':
-      return { color: 'secondary', badgeContent: 'De baja' };
-    case 'Desactivo':
-      return { color: 'warning', badgeContent: 'Desactivo' };
+    case 'Aprobado':
+      return { color: 'success', badgeContent: 'Aprobado' };
+    case 'Suspendido':
+      return { color: 'secondary', badgeContent: 'Suspendido' };
     case 'En espera':
-      return { color: 'green', badgeContent: 'En espera' };
+      return { color: 'warning', badgeContent: 'En espera' };
     default:
       return { color: 'default', badgeContent: 'Desconocido' };
   }
-}
+};
 
 // Componente para mostrar información adicional (si se usa)
 function Function({ job, org }) {

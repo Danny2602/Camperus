@@ -40,7 +40,7 @@ function CampistaOverView() {
   const { campista, loading: loadingCampista, error: errorCampista } = useCampistaById(campistaId);
   const { grupo, loading: loadingGrupo, error: errorGrupo } = useFetchGrupoId(campista?.grupo_id);
   const { actividades, loading: loadingActividades, error: errorActividades } = useFetchActividadesGrupo(campista?.grupo_id);
-  const { data, loading: loadingTrabajador, error: errorTrabajador } = useFetchTrabajadorId(grupo?.trabajador_id);
+  const { data: trabajador, loading: loadingTrabajador, error: errorTrabajador } = useFetchTrabajadorId(grupo?.trabajador_id);
   const { insertNewNotificacion } = useInsertNotificaciones();
   const { data: padre, loading: loadingPadre, error: errorPadre } = usePadre(padreId);
 
@@ -106,7 +106,7 @@ function CampistaOverView() {
     return () => clearInterval(interval);
   }, [actividades, selectedDate]);
 
-  if (loadingCampista || loadingGrupo || loadingActividades || loadingTrabajador || loadingPadre) {
+  if (loadingCampista) {
     return (
       <DashboardLayout>
         <DashboardNavbar />
@@ -118,13 +118,13 @@ function CampistaOverView() {
     );
   }
 
-  if (errorCampista || errorGrupo || errorActividades || errorTrabajador || errorPadre) {
+  if (errorCampista) {
     return (
       <DashboardLayout>
         <DashboardNavbar />
         <SoftBox display="flex" justifyContent="center" alignItems="center" height="100vh">
           <SoftTypography variant="h6" color="error">
-            {errorCampista || errorGrupo || errorActividades || errorTrabajador || errorPadre}
+            {errorCampista}
           </SoftTypography>
         </SoftBox>
         <Footer />
@@ -243,26 +243,41 @@ function CampistaOverView() {
           <SoftTypography variant="h4" gutterBottom>
             Detalles del Grupo
           </SoftTypography>
-          <SoftBox
-            component={Paper}
-            p={4}
-            boxShadow="sm"
-            borderRadius="lg"
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 2,
-              backgroundColor: "blue.main",
-            }}
-          >
-            <SoftTypography variant="subtitle1">
-              <strong>Nombre del Grupo:</strong> {grupo.nombre}
+          {loadingGrupo ? (
+            <SoftBox display="flex" justifyContent="center" alignItems="center" height="100%">
+              <CircularProgress color='green'/>
+              <SoftTypography variant='h6' color='green'>En espera de que se te asigne un grupo</SoftTypography> 
+            </SoftBox>
+          ) : errorGrupo ? (
+            <SoftTypography variant="h6" color="error">
+              {errorGrupo}
             </SoftTypography>
-            <SoftTypography variant="subtitle1">
-              <strong>Descripción:</strong> {grupo.descripcion}
+          ) : grupo ? (
+            <SoftBox
+              component={Paper}
+              p={4}
+              boxShadow="sm"
+              borderRadius="lg"
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 2,
+                backgroundColor: "blue.main",
+              }}
+            >
+              <SoftTypography variant="subtitle1">
+                <strong>Nombre del Grupo:</strong> {grupo.nombre}
+              </SoftTypography>
+              <SoftTypography variant="subtitle1">
+                <strong>Descripción:</strong> {grupo.descripcion}
+              </SoftTypography>
+              {/* Puedes añadir más detalles del grupo aquí si es necesario */}
+            </SoftBox>
+          ) : (
+            <SoftTypography variant="h6" color="text">
+              No asignado a ningún grupo.
             </SoftTypography>
-            {/* Puedes añadir más detalles del grupo aquí si es necesario */}
-          </SoftBox>
+          )}
         </SoftBox>
         </Grid>
         <Grid item xs={12} lg={5}>
@@ -270,33 +285,50 @@ function CampistaOverView() {
         <SoftBox mb={3}>
           <SoftTypography variant="h4" gutterBottom display="flex" alignItems="center" justifyContent="space-between">
             Detalles del Trabajador
-            <SoftButton variant="contained" color="green" onClick={handleOpenMensajeModal}>
-              Enviar Comentario
-            </SoftButton>
+            {trabajador && (
+              <SoftButton variant="contained" color="green" onClick={handleOpenMensajeModal}>
+                Enviar Comentario
+              </SoftButton>
+            )}
           </SoftTypography>
-          <SoftBox
-            component={Paper}
-            p={4}
-            boxShadow="sm"
-            borderRadius="lg"
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 2,
-              backgroundColor: "blue.main",
-            }}
-          >
-            <SoftTypography variant="subtitle1">
-              <strong>Trabajador a cargo:</strong> {data.nombre}
+          {loadingTrabajador ? (
+            <SoftBox display="flex" justifyContent="center" alignItems="center" height="100%">
+            <CircularProgress color='green'/>
+            <SoftTypography variant='h6' color='green'>En espera de que se te asigne <br></br>un trabajador a cargo</SoftTypography> 
+            </SoftBox>
+          ) : errorTrabajador ? (
+            <SoftTypography variant="h6" color="error">
+              {errorTrabajador}
             </SoftTypography>
-            <SoftTypography variant="subtitle1">
-              <strong>Email:</strong> {data.email}
+          ) : trabajador ? (
+            <SoftBox
+              component={Paper}
+              p={4}
+              boxShadow="sm"
+              borderRadius="lg"
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 2,
+                backgroundColor: "blue.main",
+              }}
+            >
+              <SoftTypography variant="subtitle1">
+                <strong>Trabajador a cargo:</strong> {trabajador.nombre}
+              </SoftTypography>
+              <SoftTypography variant="subtitle1">
+                <strong>Email:</strong> {trabajador.email}
+              </SoftTypography>
+              <SoftTypography variant="subtitle1">
+                <strong>Teléfono:</strong> {trabajador.telefono}
+              </SoftTypography>
+              {/* Puedes añadir más detalles del trabajador aquí si es necesario */}
+            </SoftBox>
+          ) : (
+            <SoftTypography variant="h6" color="text">
+              No asignado a ningún trabajador.
             </SoftTypography>
-            <SoftTypography variant="subtitle1">
-              <strong>Teléfono:</strong> {data.telefono}
-            </SoftTypography>
-            {/* Puedes añadir más detalles del trabajador aquí si es necesario */}
-          </SoftBox>
+          )}
         </SoftBox>
           </Grid>
           </Grid>
@@ -316,56 +348,50 @@ function CampistaOverView() {
               Hoy
             </SoftButton>
           </SoftBox>
-          <SoftBox
-            component={Paper}
-            p={4}
-            boxShadow="sm"
-            borderRadius="lg"
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 2,
-              backgroundColor: "blue.main",
-            }}
-          >
-            <CustomDataGrid
-              rows={rows}
-              columns={columns}
-              checkboxSelection={false}
-              autoHeight
-              pageSize={5}
-            />
-          </SoftBox>
-        </SoftBox>
-        {/* <SoftBox mb={3}>
-          <SoftTypography variant="h4" gutterBottom>
-            Actividad Actual
-          </SoftTypography>
-          <SoftBox
-            component={Paper}
-            p={4}
-            boxShadow="sm"
-            borderRadius="lg"
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 2,
-              backgroundColor: "blue.main",
-            }}
-          >
-            <SoftTypography variant="subtitle1">
-              {currentActivity ? currentActivity.nombre : "No hay actividad actual"}
+          {loadingActividades ? (
+            <SoftBox display="flex" justifyContent="center" alignItems="center" height="100%">
+            <CircularProgress color='green'/>
+            <SoftTypography variant='h6' color='green'>En espera de que se te asigne actividades</SoftTypography> 
+            </SoftBox>
+          ) : errorActividades ? (
+            <SoftTypography variant="h6" color="error">
+              {errorActividades}
             </SoftTypography>
-          </SoftBox>
-        </SoftBox> */}
+          ) : actividades.length > 0 ? (
+            <SoftBox
+              component={Paper}
+              p={4}
+              boxShadow="sm"
+              borderRadius="lg"
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 2,
+                backgroundColor: "blue.main",
+              }}
+            >
+              <CustomDataGrid
+                rows={rows}
+                columns={columns}
+                checkboxSelection={false}
+                autoHeight
+                pageSize={5}
+              />
+            </SoftBox>
+          ) : (
+            <SoftTypography variant="h6" color="text">
+              No hay actividades asignadas.
+            </SoftTypography>
+          )}
+        </SoftBox>
       </SoftBox>
       <Footer />
       <MensajeModal
         open={isMensajeModalOpen}
         onClose={handleCloseMensajeModal}
         onSave={handleSaveMensaje}
-        trabajadorEmail={data.email}
-        padreEmail={padre.email}
+        trabajadorEmail={trabajador?.email || ""}
+        padreEmail={padre?.email || ""}
       />
     </DashboardLayout>
   );
