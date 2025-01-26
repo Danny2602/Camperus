@@ -184,6 +184,7 @@ function Notificar() {
   return (
     <DashboardLayout>
       <DashboardNavbar />
+      < DisableTools />
       <Header tabValue={tabValue} handleSetTabValue={handleSetTabValue} />
       <SoftBox py={3}>
         <Grid container spacing={3} justifyContent="center">

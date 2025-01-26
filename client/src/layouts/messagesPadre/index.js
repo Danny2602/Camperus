@@ -11,6 +11,7 @@ import NotificacionesEnviadas from "layouts/messagesPadre/components/notificacio
 import { usePadre } from "hooks/padres/usePadres"; // Importar el hook personalizado
 import Header from "layouts/messagesPadre/components/Header"; // Importar el nuevo componente
 import { Refresh } from "@mui/icons-material";
+import DisableTools from "components/DisableTools";
 
 function NotificacionesPadre() {
   const [tabValue, setTabValue] = useState(0);
@@ -38,6 +39,7 @@ function NotificacionesPadre() {
   return (
     <DashboardLayout>
       <DashboardNavbar />
+      <DisableTools />
       <Header tabValue={tabValue} handleSetTabValue={handleSetTabValue} />
       <SoftBox py={3}>
         <Grid container spacing={3} justifyContent="center">

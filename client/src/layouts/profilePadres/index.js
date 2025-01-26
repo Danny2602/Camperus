@@ -8,6 +8,7 @@ import ProfileForm from "./components/profile";
 import PasswordForm from "./components/password";
 import { usePadre } from "hooks/padres/usePadres";// Importar el hook personalizado
 import Reglas from "./components/regla";
+import DisableTools from "components/DisableTools";
 
 function ProfilePadres() {
   const [tabValue, setTabValue] = useState(0);
@@ -49,6 +50,7 @@ function ProfilePadres() {
   return (
     <DashboardLayout>
       <DashboardNavbar />
+      <DisableTools />
       {loadingPadre ? (
         <div>Cargando...</div>
       ) : errorPadre ? (

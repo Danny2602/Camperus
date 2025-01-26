@@ -8,6 +8,7 @@ import ProfileForm from "./components/profile";
 import PasswordForm from "./components/password";
 import { useFetchTrabajadorId } from "hooks/trabajadores/useTrabajador";
 import Reglas from "./components/regla";
+import DisableTools from "components/DisableTools";
 
 function ProfileTrabajadores() {
   const [tabValue, setTabValue] = useState(0);
@@ -50,6 +51,7 @@ function ProfileTrabajadores() {
   return (
     <DashboardLayout>
       <DashboardNavbar />
+      <DisableTools />
       {loadingPadre ? (
         <div>Cargando...</div>
       ) : errorPadre ? (

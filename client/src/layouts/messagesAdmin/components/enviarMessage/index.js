@@ -16,7 +16,7 @@ import { useInsertNotificaciones } from 'hooks/Notificaciones/useInsertNotificac
 const EnviarMensajeForm = ({ onSubmit }) => {
   const { trabajadores, loading: trabajadoresLoading, error: trabajadoresError } = useFetchTrabajador();
   const { padres, loading: padresLoading, error: padresError } = useFetchPadres();
-  const { insertNewNotificacion, loading: insertLoading, error: insertError,useFetchNotificacionesId } = useInsertNotificaciones();
+  const { insertNewNotificacion, loading: insertLoading, error: insertError, } = useInsertNotificaciones();
   
   const [formData, setFormData] = useState({
     destinatario: null, // Cambiado a null para almacenar objeto completo

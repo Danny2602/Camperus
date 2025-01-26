@@ -83,7 +83,6 @@ function GrupoOverView() {
     return (
       <DashboardLayout>
         <DashboardNavbar />
-        
         <SoftBox display="flex" justifyContent="center" alignItems="center" height="100vh">
           <SoftBox mb={3} display="flex" alignItems="center">
             <SoftButton
@@ -111,7 +110,7 @@ function GrupoOverView() {
   return (
     <DashboardLayout>
       <DashboardNavbar />
-      < DisableTools />
+      <DisableTools />
       <SoftBox py={3}>
         {/* Botón de Regresar */}
         <SoftBox mb={3} display="flex" alignItems="center">

@@ -14,6 +14,7 @@ import EnviarMensajeForm from "./components/enviarMessage";
 import { ToastContainer } from 'react-toastify';
 import "react-toastify/dist/ReactToastify.css";
 import { Refresh } from "@mui/icons-material";
+import DisableTools from "components/DisableTools";
 
 function NotificacionesAdmin() {
   const [tabValue, setTabValue] = useState(0);
@@ -38,6 +39,7 @@ function NotificacionesAdmin() {
   return (
     <DashboardLayout>
       <DashboardNavbar />
+      <DisableTools />
       <Header tabValue={tabValue} handleSetTabValue={handleSetTabValue} />
       <SoftBox py={3}>
         <Grid container spacing={3} justifyContent="center">
