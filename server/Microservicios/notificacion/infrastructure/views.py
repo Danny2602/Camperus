@@ -1,6 +1,7 @@
 from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
 from Microservicios.notificacion.applications.services.notificacion_service import NotificacionService
 from Microservicios.notificacion.infrastructure.serializers import NotificacionSerializer
 from Microservicios.notificacion.infrastructure.repositories.notificacion_adapter import NotificacionAdapter
@@ -8,7 +9,7 @@ from auth.infrastructure.repositories.user_adapter import UserAdapter
 
 class NotificacionView(generics.ListAPIView):
     serializer_class = NotificacionSerializer
-    permission_classes = [] 
+    permission_classes = [IsAuthenticated] 
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
