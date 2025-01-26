@@ -69,28 +69,44 @@ const padresTableData = (padres, onEdit, onDelete) => {
   const rows = padres.map(padre => {
     const { id, nombre, apellido, tlf, email } = padre;
     const pard = nombre + ' ' + apellido;
-    console.log(padre.id)
     return {
       id: id || padre.id, // Asegúrate de que id sea único
-      nombre: <Author image={null} name={pard} email={email} />,
-      telefono: (
-        <SoftTypography variant="caption" color="text" fontWeight="medium">
-          {tlf}
-        </SoftTypography>
-      ),
-      email: (
-        <SoftTypography variant="caption" color="secondary" fontWeight="medium">
-          {email}
-        </SoftTypography>
-      ),
+      nombre: pard,
+      telefono: tlf,
+      email: email,
       action: <ActionMenu onEdit={onEdit} padre={padre} onDelete={onDelete} />,
     };
   });
 
   const columns = [
-    { field: "nombre", headerName: "Nombre", flex: 2, renderCell: (params) => params.value },
-    { field: "telefono", headerName: "Teléfono", flex: 2, renderCell: (params) => params.value },
-    { field: "email", headerName: "Email", flex: 2, renderCell: (params) => params.value },
+    {
+      field: "nombre",
+      headerName: "Nombre",
+      flex: 2,
+      renderCell: (params) => (
+        <Author image={null} name={params.value} email={params.row.email} />
+      ),
+    },
+    {
+      field: "telefono",
+      headerName: "Teléfono",
+      flex: 2,
+      renderCell: (params) => (
+        <SoftTypography variant="caption" color="text" fontWeight="medium">
+          {params.value}
+        </SoftTypography>
+      ),
+    },
+    {
+      field: "email",
+      headerName: "Email",
+      flex: 2,
+      renderCell: (params) => (
+        <SoftTypography variant="caption" color="secondary" fontWeight="medium">
+          {params.value}
+        </SoftTypography>
+      ),
+    },
     {
       field: "action",
       headerName: "Acciones",

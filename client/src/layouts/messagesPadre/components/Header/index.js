@@ -60,8 +60,8 @@ function Header({ tabValue, handleSetTabValue }) {
         sx={{
           backgroundImage: ({ functions: { rgba, linearGradient }, palette: { gradients } }) =>
             `${linearGradient(
-              rgba(gradients.info.main, 0.6),
-              rgba(gradients.info.state, 0.6)
+              rgba(gradients.info.main, 0.1),
+              rgba(gradients.info.state, 0.1)
             )}, url(${curved0})`,
           backgroundSize: "cover",
           backgroundPosition: "50%",

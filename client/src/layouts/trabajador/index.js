@@ -86,7 +86,7 @@ function Trabajador() {
       setFormData({ nombre: "", telefono: "", cargo: "", email: "", password: "" });
       fetchTrabajador();
     } catch (err) {
-      toast.error("Error al insertar el trabajador. Intenta de nuevo.");
+      toast.error(error.error || "Error al insertar el trabajador. Intenta de nuevo.");
     }
   };
 

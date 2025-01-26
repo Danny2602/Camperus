@@ -2,6 +2,7 @@ from Microservicios.tutor.domain.repositories.padre_port import PadrePort
 from django.db import transaction
 from Microservicios.tutor.domain.entities.padre_model import Padres
 from auth.applications.services.user_service import UserService
+from django.contrib.auth.hashers import make_password, check_password
 
 class PadreService:
     def __init__(self,padre_repository:PadrePort,user_service:UserService):
@@ -47,7 +48,9 @@ class PadreService:
         padre_id = self.padre_repository.get_id(id)
         if not padre_id:
             raise ValueError("Padre no encontrado")
-        
+        if not email.endswith("@gmail.com"):
+            raise ValueError("El correo electrónico debe terminar con '@gmail.com'")
+    
         padre_id.nombre = nombre
         padre_id.apellido = apellido
         padre_id.email = email
@@ -58,6 +61,17 @@ class PadreService:
         user = padre_id.user
         user.email = email
         self.user_service.user_repository.update_user(user)
+
+    def verify_password(self, user_id, password):
+        user = self.user_service.user_repository.get_id(user_id)
+        if user is None or not check_password(password, user.password):
+            raise ValueError("Credenciales invalidas")
+        return "Credenciales validas" 
+    
+    @transaction.atomic
+    def update_password(self, user_id, new_password):
+        self.user_service.user_repository.update_password(user_id, new_password)
+
 
     def _validar_telefono(self, tlf):
         # Simple validación de formato para demostración

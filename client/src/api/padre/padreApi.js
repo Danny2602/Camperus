@@ -3,6 +3,23 @@ import API_BASE_URL from 'api/conf';
 
 const API_URL = API_BASE_URL + 'padre/';
 
+const verifyPassword = async (user_id, password) => {
+    try {
+        const response = await axiosInstance.post(`${API_URL}verify-password/`, { user_id, password });
+        return response.data; // Devuelve los datos de la respuesta
+    } catch (error) {
+        throw error.response?.data || 'Error al verificar la contraseña'; // Manejo de errores
+    }
+};
+const updatePassword = async (user_id, new_password) => {
+    try {
+        const response = await axiosInstance.put(`${API_URL}verify-password/${user_id}/`, { new_password });
+        return response.data;
+    } catch (error) {
+        throw error.response?.data || 'Error al actualizar la contraseña';
+    }
+};
+
 // Función para realizar una solicitud GET
 const getPadres = async () => {
     try {
@@ -40,8 +57,7 @@ const updatePadre = async (id, PadreData) => {
         const response = await axiosInstance.put(`${API_URL}${id}/`, PadreData); // Llama al endpoint con método PUT
         return response.data; // Devuelve la respuesta del servidor
     } catch (error) {
-        console.error('Error al actualizar el padre:', error);
-        throw error.response?.data || 'Error al actualizar el padre'; // Manejo de errores
+        throw error.response.data; // Manejo de errores
     }
 };
 
@@ -56,4 +72,4 @@ const deletePadre = async (id) => {
     }
 };
 
-export { getPadres, postPadres, updatePadre, deletePadre, getPadreId };
+export { getPadres, postPadres, updatePadre, deletePadre, getPadreId, verifyPassword,updatePassword};

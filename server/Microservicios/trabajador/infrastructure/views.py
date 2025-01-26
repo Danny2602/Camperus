@@ -90,3 +90,28 @@ class TrabajadorView(generics.ListAPIView):
         except ValueError as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
+
+class VerifyPasswordView(APIView):
+    permission_classes = [IsAuthenticated]
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.trabajador_service = TrabajadorService(TrabajadorAdapter(), UserService(UserAdapter(),PadreAdapter(),TrabajadorAdapter()),GrupoAdapter())
+
+    def post(self, request):
+        data = request.data
+        user_id = data.get('user_id')
+        password = data.get('password')
+        try:
+            self.trabajador_service.verify_password(user_id, password)
+            return Response({"message": "Credenciales válidas"}, status=status.HTTP_200_OK)
+        except ValueError as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        
+    def put(self, request, user_id=None, **kwargs):
+        data = request.data
+        password = data.get('new_password')
+        try:
+            self.trabajador_service.update_password(user_id,password)
+            return Response({"mensaje": "trabajador actualizado"}, status=status.HTTP_200_OK)
+        except ValueError as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)

@@ -30,7 +30,8 @@ import CustomerSupport from "examples/Icons/CustomerSupport";
 import CreditCard from "examples/Icons/CreditCard";
 import Cube from "examples/Icons/Cube";
 import { colors } from "@mui/material";
-
+import ProfilePadres from "layouts/profilePadres";
+import ProfileTrabajadores from "layouts/profileTrabajadores";
 // Rutas para el panel de control de Padres
 const parentRoutes = [
   {
@@ -61,15 +62,15 @@ const parentRoutes = [
     component: <NotificacionesPadre/>,
     noCollapse: true,
   },
-  // {
-  //   type: "collapse",
-  //   name: "Profile",
-  //   key: "profile",
-  //   route: "/profile",
-  //   icon: <CustomerSupport size="12px" />,
-  //   component: <Profile />,
-  //   noCollapse: true,
-  // },
+  {
+    type: "collapse",
+    name: "Perfil",
+    key: "perfil",
+    route: "/perfil",
+    icon: <Settings size="12px" />,
+    component: <ProfilePadres />,
+    noCollapse: true,
+  },
   {
     route: "/campista-overview/:campistaId",
     component: <CampistaOverView />,
@@ -165,6 +166,15 @@ const trabajadorRoutes = [
     route: "/Notificar",
     icon: <Document size="12px" />,
     component: <Notificar/>,
+    noCollapse: true,
+  },
+  {
+    type: "collapse",
+    name: "Perfil",
+    key: "perfil",
+    route: "/perfil",
+    icon: <Settings size="12px" />,
+    component: <ProfileTrabajadores />,
     noCollapse: true,
   },
   {

@@ -18,7 +18,6 @@ class UserPort(ABC):
     @abstractmethod
     def user_auth(self, email, password):
         pass
-    #get_tokens responsable de generar y devolver los tokens de autenticación para un usuario que ha sido autenticado correctamente.
     @abstractmethod
     def tokens_auth(self,user):
         pass
@@ -27,4 +26,7 @@ class UserPort(ABC):
         pass
     @abstractmethod    
     def update_user(self,user):
+        pass
+    
+    def update_password(self, user_id, new_password):
         pass

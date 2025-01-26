@@ -2,14 +2,16 @@ from auth.infrastructure.models import User as DjangoUser
 from auth.domain.entities.user_model import User
 from rest_framework_simplejwt.tokens import RefreshToken
 from auth.domain.repositories.user_port import UserPort
-from django.contrib.auth.hashers import check_password
+from django.contrib.auth.hashers import check_password, make_password
+from auth.infrastructure.signals import email_updated  # Asegúrate de importar la señal
+from django.dispatch import receiver
 
 class UserAdapter(UserPort):
     def save_user(self, user: User):
         django_user = DjangoUser(
             username=user.email, 
             email=user.email,
-            password=user.password,
+            password=make_password(user.password),
             role=user.role  # Asegúrate de pasar el campo role aquí
         )
         django_user.save()
@@ -39,9 +41,21 @@ class UserAdapter(UserPort):
         user.delete()  
     
     def update_user(self, user):
-        user_id = DjangoUser.objects.get(id=user.id)
-        user_id.email = user.email
+        django_user = DjangoUser.objects.get(id=user.id)
+        old_email = django_user.email
+        django_user.email = user.email
         if user.role is not None:
-            user_id.role = user.role
-        user_id.save()
-        return user_id
+            django_user.role = user.role
+        django_user.save()
+        
+        new_email = django_user.email
+        if old_email != new_email:
+            email_updated.send(sender=self.__class__, old_email=old_email, new_email=new_email)
+        
+        return django_user
+
+    def update_password(self, user_id, new_password):
+        django_user = DjangoUser.objects.get(id=user_id)
+        django_user.set_password(new_password)
+        django_user.save()
+        return django_user

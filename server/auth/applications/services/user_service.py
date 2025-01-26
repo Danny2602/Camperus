@@ -5,7 +5,8 @@ from Microservicios.trabajador.domain.repositories.trabajador_port import Trabaj
 from rest_framework_simplejwt.tokens import RefreshToken
 from Microservicios.tutor.domain.entities.padre_model import Padres
 from django.contrib.auth.hashers import make_password, check_password
-
+from django.db import transaction
+from auth.infrastructure.signals import email_updated
 class UserService:
     def __init__(self, user_repository: UserPort, padre_repository: PadrePort, trabajador_repository: TrabajadorPort):
         self.user_repository = user_repository
@@ -13,8 +14,8 @@ class UserService:
         self.trabajador_repository = trabajador_repository
     
     def create_user(self, email, password, role):
-        hashed_password = make_password(password)
-        user = User(email=email, password=hashed_password, role=role)
+      
+        user = User(email=email, password=password, role=role)
         django_user = self.user_repository.save_user(user)
         return django_user
     
@@ -22,7 +23,8 @@ class UserService:
         # Verificar si el correo ya está registrado
         if self.user_repository.get_user(email):
             raise ValueError("El correo ya está registrado")
-
+        if not email.endswith("@gmail.com"):
+            raise ValueError("El correo electrónico debe terminar con '@gmail.com'")
         # Crear el usuario
         user = self.create_user(email, password, role='padre')
         # Crear el padre asociado
@@ -64,3 +66,15 @@ class UserService:
             'refresh': str(refresh),
             'access': str(refresh.access_token)
         }
+    @transaction.atomic
+    def update_user_email(self, user_id, new_email):
+        user = self.user_repository.get_id(user_id)
+        if not user:
+            raise ValueError("User not found")
+
+        old_email = user.email
+        user.email = new_email
+        self.user_repository.update_user(user)
+
+        # Emitir la señal de actualización de correo electrónico
+        email_updated.send(sender=self.__class__, old_email=old_email, new_email=new_email)

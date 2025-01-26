@@ -137,17 +137,27 @@ function DashboardNavbar({ absolute, light, isMini }) {
     >
       <Toolbar sx={(theme) => navbarContainer(theme)}>
         <SoftBox color="inherit" mb={{ xs: 1, md: 0 }} sx={(theme) => navbarRow(theme, { isMini })}>
-          <Breadcrumbs icon="home" title={route[route.length - 1]} route={route} light={light} />
+          <Breadcrumbs  title={route[route.length - 1]} route={route} light={light} />
         </SoftBox>
         {isMini ? null : (
-          <SoftBox sx={(theme) => navbarRow(theme, { isMini })}>
+          <SoftBox sx={(theme) => navbarRow(theme, { isMini })} display="flex" justifyContent="space-between">
             {/* <SoftBox pr={1}>
               <SoftInput
                 placeholder="Type here..."
                 icon={{ component: "search", direction: "left" }}
               />
             </SoftBox> */}
-            <SoftBox color={light ? "white" : "inherit"}>
+            <SoftBox color={light ? "white" : "inherit"} display="flex" alignItems="center">
+            <IconButton
+                size="small"
+                color="inherit"
+                sx={navbarMobileMenu}
+                onClick={handleMiniSidenav}
+              >
+                <Icon className={light ? "text-white" : "text-dark"}>
+                  {miniSidenav ? "menu_open" : "menu"}
+                </Icon>
+              </IconButton>
               <IconButton  size="small" onClick={handleLogout}>
                 <Icon
                   sx={({ palette: { dark, white } }) => ({
@@ -166,16 +176,7 @@ function DashboardNavbar({ absolute, light, isMini }) {
                   Cerrar sesión
                 </SoftTypography>
               </IconButton>
-              <IconButton
-                size="small"
-                color="inherit"
-                sx={navbarMobileMenu}
-                onClick={handleMiniSidenav}
-              >
-                <Icon className={light ? "text-white" : "text-dark"}>
-                  {miniSidenav ? "menu_open" : "menu"}
-                </Icon>
-              </IconButton>
+              
               {/* <IconButton
                 size="small"
                 color="inherit"

@@ -4,6 +4,8 @@ from Microservicios.trabajador.domain.entities.trabajador_model import Trabajado
 from auth.applications.services.user_service import UserService
 from Microservicios.campamento.domain.repositories.grupo_port import GrupoPort
 from django.db import transaction
+from django.contrib.auth.hashers import make_password, check_password
+
 class TrabajadorService:
     def __init__(self, trabajador_repository: TrabajadorPort, user_service: UserService,grupos_repository:GrupoPort):
         self.trabajador_repository = trabajador_repository
@@ -17,7 +19,8 @@ class TrabajadorService:
     @transaction.atomic
     def create_trabajador(self, nombre, telefono, cargo, email, password):
         try:
-
+            if self.user_service.user_repository.get_user(email):
+                raise ValueError("El correo ya está registrado")
             user = self.user_service.create_user(email, password, role=cargo)
             trabajador = Trabajador(nombre, telefono, cargo, email,user=user)
             self.trabajador_repository.save_trabajador(trabajador)
@@ -60,3 +63,12 @@ class TrabajadorService:
     
     def get_by_grupos(self, trabajador_id):
         return self.grupos_repository.get_by_trabajador_id(trabajador_id)
+
+    def verify_password(self, user_id, password):
+        user = self.user_service.user_repository.get_id(user_id)
+        if user is None or not check_password(password, user.password):
+            raise ValueError("Credenciales invalidas")
+        return "Credenciales validas" 
+    @transaction.atomic
+    def update_password(self, user_id, new_password):
+        self.user_service.user_repository.update_password(user_id, new_password)

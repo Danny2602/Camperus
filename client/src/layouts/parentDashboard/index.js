@@ -20,7 +20,6 @@ import typography from "assets/theme/base/typography";
 // Componentes de diseño del dashboard
 import Reglas from "layouts/parentDashboard/components/regla";
 
-import reportsBarChartData from "layouts/parentDashboard/data/reportsBarChartData";
 import Header from "./components/Header";
 import ProfilesList from "components/Lists/ProfilesList"; // Importación actualizada
 
@@ -34,7 +33,7 @@ import DisableTools from "components/DisableTools";
 
 function ParentDashboard() {
   const { size } = typography;
-  const { chart, items } = reportsBarChartData;
+  
   const [currentDate, setCurrentDate] = useState("");
   const [currentTime, setCurrentTime] = useState("");
   const [dayOfWeek, setDayOfWeek] = useState("");

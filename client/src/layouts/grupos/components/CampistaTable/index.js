@@ -105,6 +105,7 @@ function CampistaTable({ enableCheckboxes, setEnableCheckboxes, grupoId, filterB
           value={searchTerm}
           onChange={handleSearchChange}
         />
+        <br></br>
         <CustomDataGrid 
           rows={rows} 
           columns={columns} 

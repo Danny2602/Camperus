@@ -14,19 +14,16 @@ from auth.infrastructure.repositories.user_adapter import UserAdapter
 from Microservicios.trabajador.infrastructure.repositories.trabajador_adapter import TrabajadorAdapter
 
 class PadreView(APIView):
-    serializer_class=PadreSerializer
-    permission_classes = [IsAuthenticated] 
-
+    serializer_class = PadreSerializer
+    permission_classes = [IsAuthenticated]
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.padre_service = PadreService(PadreAdapter(), UserService(UserAdapter(),PadreAdapter(),TrabajadorAdapter))
-  
+        self.padre_service = PadreService(PadreAdapter(), UserService(UserAdapter(), PadreAdapter(), TrabajadorAdapter))
 
     def get_queryset(self):
         return self.padre_service.get_all_padres()
-    
-   
+
     def post(self, request):
         data = request.data
         nombre = data.get('nombre')
@@ -41,9 +38,9 @@ class PadreView(APIView):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         except ValueError as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
     def get(self, request, id=None, **kwargs):
         if id:
-            # Caso cuando se pasa un ID para obtener un padre específico
             try:
                 padre = self.padre_service.get_id_padre(id)
                 serializer = self.serializer_class(padre)
@@ -51,30 +48,53 @@ class PadreView(APIView):
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
         else:
-            # Caso cuando no se pasa un ID, devolver todos los padres
             padres = self.get_queryset()
             serializer = self.serializer_class(padres, many=True)
             return Response(serializer.data, status=status.HTTP_200_OK)
 
-
     def delete(self, request, id=None, **kwargs):
-         if id:
+        if id:
             try:
-                self.padre_service.delete_id_padre(id)  # Aquí llamamos al servicio para eliminar
+                self.padre_service.delete_id_padre(id)
                 return Response({"mensaje": "Padre eliminado con éxito"}, status=status.HTTP_204_NO_CONTENT)
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
-    def put(self,request,id):
+
+    def put(self, request, id):
         data = request.data
         nombre = data.get('nombre')
         apellido = data.get('apellido')
         email = data.get('email')
         tlf = data.get('tlf')
-        
+
         try:
-            
-            self.padre_service.update_id_padre(id,nombre, apellido, email, tlf)
+            self.padre_service.update_id_padre(id, nombre, apellido, email, tlf)
             return Response({"mensaje": "Padre actualizado"}, status=status.HTTP_200_OK)
         except ValueError as e:
-            # Captura el ValueError y devuelve un mensaje de error como respuesta
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+class VerifyPasswordView(APIView):
+    permission_classes = [IsAuthenticated]
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.padre_service = PadreService(PadreAdapter(), UserService(UserAdapter(), PadreAdapter(), TrabajadorAdapter()))
+
+    def post(self, request):
+        data = request.data
+        user_id = data.get('user_id')
+        password = data.get('password')
+        try:
+            self.padre_service.verify_password(user_id, password)
+            return Response({"message": "Credenciales válidas"}, status=status.HTTP_200_OK)
+        except ValueError as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        
+    def put(self, request, user_id=None, **kwargs):
+        data = request.data
+        password = data.get('new_password')
+        try:
+            self.padre_service.update_password(user_id,password)
+            return Response({"mensaje": "Padre actualizado"}, status=status.HTTP_200_OK)
+        except ValueError as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)

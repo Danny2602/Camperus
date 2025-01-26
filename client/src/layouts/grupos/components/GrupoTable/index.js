@@ -133,6 +133,7 @@ function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull, setSelect
           value={searchTerm}
           onChange={handleSearchChange}
         />
+        <br></br>
         <SoftBox sx={{ overflowX: 'auto' }}>
           <CustomDataGrid 
             rows={rows} 

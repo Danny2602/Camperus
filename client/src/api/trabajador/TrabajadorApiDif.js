@@ -11,5 +11,21 @@ const getGrupoByTrabajadorId = async (trabajadorId) => {
         throw error.response?.data || 'Error al obtener los grupos'; // Manejo de errores
     }
 };
+const verifyPassword = async (user_id, password) => {
+    try {
+        const response = await axiosInstance.post(`${API_URL}verify-password/`, { user_id, password });
+        return response.data; // Devuelve los datos de la respuesta
+    } catch (error) {
+        throw error.response?.data || 'Error al verificar la contraseña'; // Manejo de errores
+    }
+};
+const updatePassword = async (user_id, new_password) => {
+    try {
+        const response = await axiosInstance.put(`${API_URL}verify-password/${user_id}/`, { new_password });
+        return response.data;
+    } catch (error) {
+        throw error.response?.data || 'Error al actualizar la contraseña';
+    }
+};
 
-export { getGrupoByTrabajadorId };
+export { getGrupoByTrabajadorId,verifyPassword,updatePassword };
