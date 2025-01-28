@@ -13,7 +13,7 @@ from Microservicios.campamento.infrastructure.repositories.grupo_adapter import 
 from Microservicios.campista.applications.service.campista_service_drive import CampistaServiceDrive
 from Microservicios.campista.infrastructure.repositories.campista_drive_adapter import DriveAdapter
 class CampistaView(generics.ListCreateAPIView):
-    permission_classes = [IsAuthenticated] 
+    permission_classes = [] 
 
     serializer_class=CampistaSerializer
     def __init__(self, **kwargs):
@@ -110,6 +110,8 @@ class CampistaView(generics.ListCreateAPIView):
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 class UpdateCampistaGroupView(APIView):
+    permission_classes = [] 
+
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.campista_service = CampistaService(CampistaAdapter(), PadreAdapter(), GrupoAdapter(), CampistaServiceDrive(DriveAdapter()))

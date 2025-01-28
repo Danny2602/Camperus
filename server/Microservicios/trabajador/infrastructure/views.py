@@ -12,7 +12,7 @@ from auth.infrastructure.repositories.user_adapter import UserAdapter
 from Microservicios.campamento.infrastructure.repositories.grupo_adapter import GrupoAdapter
 
 class TrabajadorView(generics.ListAPIView):
-    permission_classes = [IsAuthenticated] 
+    permission_classes = [] 
 
     serializer_class=TrabajadorSerializer
     def __init__(self, **kwargs):
@@ -92,7 +92,7 @@ class TrabajadorView(generics.ListAPIView):
 
 
 class VerifyPasswordView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = []
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.trabajador_service = TrabajadorService(TrabajadorAdapter(), UserService(UserAdapter(),PadreAdapter(),TrabajadorAdapter()),GrupoAdapter())

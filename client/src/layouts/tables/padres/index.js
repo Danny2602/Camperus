@@ -44,7 +44,7 @@ function TablesPadres() {
 
   const handleEditCampista = (campista) => {
     setSelectedCampista(campista); // Establece el campista seleccionado
-    setOpenDialog(true); // Abre el modal
+    setOpenDialog(true); // Abre el modal probar si se abre en dispositivos moviles
   };
 
   const handleViewCampista = (campista) => {
@@ -65,7 +65,6 @@ function TablesPadres() {
   };
 
   const handleSaveCampista = async (newCampista) => {
-    console.log(newCampista);
     if (selectedCampista) {
       // Lógica para actualizar el campista existente
       try {

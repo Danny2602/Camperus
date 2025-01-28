@@ -15,7 +15,7 @@ from Microservicios.trabajador.infrastructure.repositories.trabajador_adapter im
 
 class PadreView(APIView):
     serializer_class = PadreSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
@@ -75,7 +75,7 @@ class PadreView(APIView):
 
 
 class VerifyPasswordView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.padre_service = PadreService(PadreAdapter(), UserService(UserAdapter(), PadreAdapter(), TrabajadorAdapter()))

@@ -1,7 +1,6 @@
 import logging
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
-
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from Microservicios.actividades.applications.services.actividad_service import ActividadService
@@ -12,7 +11,7 @@ from Microservicios.campamento.infrastructure.repositories.grupo_adapter import 
 
 class ActividadView(generics.ListAPIView):
     serializer_class=ActividadSerializer
-    permission_classes = [IsAuthenticated] 
+    permission_classes = [] 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.actividad_service=ActividadService(ActividadAdapter(),GrupoAdapter())
@@ -45,9 +44,7 @@ class ActividadView(generics.ListAPIView):
                     "fecha": actividad.fecha,
                     "hora": actividad.hora,
                     "lugar": actividad.lugar,
-                    "descripcion": actividad.descripcion,
-                    "estado": actividad.estado, 
-                    "asignado": actividad.asignado
+                    "descripcion": actividad.descripcion
                 }, status=status.HTTP_200_OK)
             except ValueError as e:
                 # Captura el ValueError y devuelve un mensaje de error como respuesta

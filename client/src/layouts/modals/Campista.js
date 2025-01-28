@@ -115,8 +115,8 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
         setLoading(true); // Iniciar el estado de carga
         try {
             // Validar la edad
-            if (formData.edad < 8 || formData.edad > 15) {
-                toast.error("La edad debe estar entre 8 y 15 años.");
+            if (formData.edad < 7 || formData.edad > 18) {
+                toast.error("La edad debe estar entre 7 y 18 años.");
                 setLoading(false); // Finalizar el estado de carga
                 return;
             }

@@ -7,7 +7,7 @@ from Microservicios.reglas.infrastructure.serializers import ReglaSerializer
 from Microservicios.reglas.infrastructure.repositories.regla_adapter import ReglaAdapter
 
 class ReglaView(generics.ListAPIView):
-    permission_classes = [IsAuthenticated] 
+    permission_classes = [] 
 
     serializer_class=ReglaSerializer
     def __init__(self, **kwargs):

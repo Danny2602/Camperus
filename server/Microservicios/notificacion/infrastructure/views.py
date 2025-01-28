@@ -9,7 +9,7 @@ from auth.infrastructure.repositories.user_adapter import UserAdapter
 
 class NotificacionView(generics.ListAPIView):
     serializer_class = NotificacionSerializer
-    permission_classes = [IsAuthenticated] 
+    permission_classes = [] 
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
