@@ -36,9 +36,10 @@ const useFetchPadres = (initialPage = 1, initialPageSize = 7) => {
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [cache, setCache] = useState({});
+  const [filterModel, setFilterModel] = useState({ items: [] });
 
-  const fetchPadres = useCallback(async (page, pageSize) => {
-    const cacheKey = `${page}-${pageSize}`;
+  const fetchPadres = useCallback(async (page, pageSize, filters) => {
+    const cacheKey = `${page}-${pageSize}-${JSON.stringify(filters)}`;
     if (cache[cacheKey]) {
       setPadres(cache[cacheKey].results);
       setTotal(cache[cacheKey].total);
@@ -47,7 +48,7 @@ const useFetchPadres = (initialPage = 1, initialPageSize = 7) => {
     } else {
       setLoading(true);
       try {
-        const data = await getPadres(page, pageSize);
+        const data = await getPadres(page, pageSize, filters);
         setPadres(data.results);
         setTotal(data.total);
         setTotalPages(data.total_pages);
@@ -64,14 +65,14 @@ const useFetchPadres = (initialPage = 1, initialPageSize = 7) => {
   }, [cache]);
 
   useEffect(() => {
-    fetchPadres(page, pageSize);
-  }, [fetchPadres, page, pageSize]);
+    fetchPadres(page, pageSize, filterModel.items);
+  }, [fetchPadres, page, pageSize, filterModel]);
 
   const clearCache = () => {
     setCache({});
   };
 
-  return { padres, loading, error, fetchPadres, page, setPage, pageSize, setPageSize, total, totalPages, clearCache };
+  return { padres, loading, error, fetchPadres, page, setPage, pageSize, setPageSize, total, totalPages, clearCache, filterModel, setFilterModel };
 };
 
 export { usePadre, useFetchPadres };

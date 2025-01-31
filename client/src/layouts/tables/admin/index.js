@@ -11,6 +11,8 @@ import Footer from "examples/Footer";
 import IconButton from "@mui/material/IconButton";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import SoftButton from "components/SoftButton";
+import SoftInput from "components/SoftInput";
+import SoftSelect from "components/softSelect"; 
 import FormDialog from "layouts/modals/Campista";
 import PadreModal from "layouts/modals/Padre";
 import { updateCampista, postCampista, deleteCampista } from "api/campista/campistaApi";
@@ -39,8 +41,10 @@ function TablesAdmin() {
   const [rowsDataPadre, setRowsDataPadre] = useState([]);
   const [columnsDataPadre, setColumnsDataPadre] = useState([]);
   const [selectedPadre, setSelectedPadre] = useState(null);
-  const { padres, loading: loadingPadres, error: errorPadres, fetchPadres, page, setPage, pageSize, setPageSize, total, totalPages, clearCache } = useFetchPadres();
+  const { padres, loading: loadingPadres, error: errorPadres, fetchPadres, page, setPage, pageSize, setPageSize, total, totalPages, clearCache, filterModel, setFilterModel } = useFetchPadres();
   const { insertPadre } = useInsertPadre();
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchField, setSearchField] = useState("email"); // Estado para el campo de búsqueda
 
   useEffect(() => {
     if (!loadingPadres && !errorPadres) {
@@ -178,6 +182,26 @@ function TablesAdmin() {
     fetchPadres(1, newPageSize); // Llama a la función para obtener los datos con el nuevo tamaño de página
   };
 
+  const handleSearchChange = (event) => {
+    setSearchTerm(event.target.value);
+  };
+
+  const handleSearchFieldChange = (event) => {
+    setSearchField(event.target.value);
+  };
+
+  const handleSearch = () => {
+    if (searchField === "todas") {
+      setFilterModel({ items: [] });
+    } else {
+      setFilterModel({
+        items: [
+          { field: searchField, operator: "contains", value: searchTerm },
+        ],
+      });
+    }
+  };
+
   if (loadingCampistas || loadingPadres) {
     return <SoftTypography variant="h6">Cargando...</SoftTypography>;
   }
@@ -207,6 +231,30 @@ function TablesAdmin() {
               Añadir
             </SoftButton>
           </SoftBox>
+        </SoftBox>
+        <SoftBox p={3} display="flex" alignItems="center">
+          <SoftSelect
+            options={[
+              { value: "todas", label: "Todas" },
+              { value: "email", label: "Email" },
+              { value: "nombre", label: "Nombre" },
+              { value: "apellido", label: "Apellido" },
+              { value: "telefono", label: "Teléfono" },
+            ]}
+            value={searchField}
+            onChange={handleSearchFieldChange}
+            fullWidth
+          />
+          <SoftInput
+            placeholder="Buscar"
+            value={searchTerm}
+            onChange={handleSearchChange}
+            fullWidth
+            style={{ marginLeft: '10px' }}
+          />
+          <SoftButton color="primary" onClick={handleSearch} style={{ marginLeft: '10px' }}>
+            Buscar
+          </SoftButton>
         </SoftBox>
         <SoftBox
           sx={{

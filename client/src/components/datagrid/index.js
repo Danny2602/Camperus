@@ -115,7 +115,7 @@ const PaginatedDataGrid = ({ rows, columns, checkboxSelection, onSelectionModelC
                 onPageChange={handlePageChange}
                 onPageSizeChange={handlePageSizeChange}
                 pageSizeOptions={[5, 10, 20, 50]}
-                components={{ Toolbar: GridToolbar }}
+                components={{ Toolbar: GridToolbar,Pagination: () => null, }}
                 disableSelectionOnClick
                 localeText={localeText}
                 autoHeight={autoHeight}

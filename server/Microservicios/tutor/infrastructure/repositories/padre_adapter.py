@@ -3,6 +3,7 @@ from Microservicios.tutor.domain.repositories.padre_port import PadrePort
 from Microservicios.tutor.infrastructure.models import padresdb
 from django.core.paginator import Paginator, EmptyPage
 from Microservicios.tutor.infrastructure.serializers import PadreSerializer
+from django.db.models import Q
 
 class PadreAdapter(PadrePort):
     def save_padre(self, padre):
@@ -16,9 +17,23 @@ class PadreAdapter(PadrePort):
         padres_db.save()
         return padres_db
 
-    def get_all(self, page, page_size):
+    def get_all(self, page, page_size, filters=None):
         # Obtener todos los registros de la base de datos
         queryset = padresdb.objects.all()
+
+        # Aplicar filtros si existen
+        if filters:
+            query = Q()
+            for filter in filters:
+                field = filter.get('field')
+                value = filter.get('value')
+                operator = filter.get('operator')
+                if operator == 'contains':
+                    query &= Q(**{f"{field}__icontains": value})
+                elif operator == 'equals':
+                    query &= Q(**{f"{field}": value})
+                # Agrega más operadores según sea necesario
+            queryset = queryset.filter(query)
 
         # Paginar el queryset
         paginator = Paginator(queryset, page_size)

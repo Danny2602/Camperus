@@ -31,9 +31,14 @@ class PadreView(generics.ListCreateAPIView):
         # Obtener los parámetros de paginación de la solicitud
         page = self.request.query_params.get('page', 1)
         page_size = self.request.query_params.get('page_size', 7)
+        filters = self.request.query_params.get('filters', '[]')
 
-        # Llamar al servicio con los parámetros de paginación
-        data, total, total_pages = self.padre_service.get_all_padres(page=int(page), page_size=int(page_size))
+        # Convertir los filtros de JSON a una lista de diccionarios
+        import json
+        filters = json.loads(filters)
+
+        # Llamar al servicio con los parámetros de paginación y filtros
+        data, total, total_pages = self.padre_service.get_all_padres(page=int(page), page_size=int(page_size), filters=filters)
         self.total = total
         self.total_pages = total_pages
         return data
@@ -51,9 +56,14 @@ class PadreView(generics.ListCreateAPIView):
             # Obtener los parámetros de paginación de la solicitud
             page = request.query_params.get('page', 1)
             page_size = request.query_params.get('page_size', 7)
+            filters = request.query_params.get('filters', '[]')
 
-            # Llamar al servicio con los parámetros de paginación
-            data, total, total_pages = self.padre_service.get_all_padres(page=int(page), page_size=int(page_size))
+            # Convertir los filtros de JSON a una lista de diccionarios
+            import json
+            filters = json.loads(filters)
+
+            # Llamar al servicio con los parámetros de paginación y filtros
+            data, total, total_pages = self.padre_service.get_all_padres(page=int(page), page_size=int(page_size), filters=filters)
             response_data = {
                 'total': total,
                 'total_pages': total_pages,

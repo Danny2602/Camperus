@@ -20,14 +20,15 @@ const updatePassword = async (user_id, new_password) => {
     }
 };
 
-const getPadres = async (page = 1, pageSize = 7) => {
+const getPadres = async (page = 1, pageSize = 7, filters = []) => {
     try {
         const response = await axiosInstance.get(API_URL, {
             params: {
                 page: page,
-                page_size: pageSize
+                page_size: pageSize,
+                filters: JSON.stringify(filters) // Enviar filtros como cadena JSON
             }
-        }); // Llama al endpoint con método GET y parámetros de paginación
+        }); // Llama al endpoint con método GET y parámetros de paginación y filtros
 
         return response.data; // Devuelve la lista de padres
     } catch (error) {
