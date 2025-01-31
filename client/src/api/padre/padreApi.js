@@ -20,13 +20,17 @@ const updatePassword = async (user_id, new_password) => {
     }
 };
 
-// Función para realizar una solicitud GET
-const getPadres = async () => {
+const getPadres = async (page = 1, pageSize = 7) => {
     try {
-        const response = await axiosInstance.get(API_URL); // Llama al endpoint con método GET
+        const response = await axiosInstance.get(API_URL, {
+            params: {
+                page: page,
+                page_size: pageSize
+            }
+        }); // Llama al endpoint con método GET y parámetros de paginación
+
         return response.data; // Devuelve la lista de padres
     } catch (error) {
-        console.error('Error al obtener los padres:', error);
         throw error.response?.data || 'Error al obtener los padres'; // Manejo de errores
     }
 };

@@ -1,8 +1,9 @@
 from abc import ABC, abstractmethod
 
 class PadrePort(ABC):
+
     @abstractmethod
-    def get_all(self):
+    def get_all(self, page, page_size):
         raise NotImplementedError
     @abstractmethod
     def save_padre(self,padre):

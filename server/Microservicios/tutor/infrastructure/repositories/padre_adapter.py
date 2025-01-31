@@ -1,6 +1,8 @@
 
 from Microservicios.tutor.domain.repositories.padre_port import PadrePort
 from Microservicios.tutor.infrastructure.models import padresdb
+from django.core.paginator import Paginator, EmptyPage
+from Microservicios.tutor.infrastructure.serializers import PadreSerializer
 
 class PadreAdapter(PadrePort):
     def save_padre(self, padre):
@@ -14,8 +16,28 @@ class PadreAdapter(PadrePort):
         padres_db.save()
         return padres_db
 
-    def get_all(self):
-        return padresdb.objects.all()
+    def get_all(self, page, page_size):
+        # Obtener todos los registros de la base de datos
+        queryset = padresdb.objects.all()
+
+        # Paginar el queryset
+        paginator = Paginator(queryset, page_size)
+
+        try:
+            # Obtener la página solicitada
+            paginated_data = paginator.page(page)
+        except EmptyPage:
+            # Si la página no existe, devolver una lista vacía
+            paginated_data = []
+
+        # Serializar los datos paginados
+        serializer = PadreSerializer(paginated_data, many=True)
+
+        return {
+            "total": paginator.count,  # Total de registros
+            "total_pages": paginator.num_pages,  # Total de páginas
+            "data": serializer.data  # Datos de la página actual
+        }
     
     def delete_id(self, id):
         padre_db=padresdb.objects.get(id=id)
@@ -33,8 +55,6 @@ class PadreAdapter(PadrePort):
 
     def update(self, padre):
         padre_id=padresdb.objects.get(id=padre.id)
-        
-
         padre_id.nombre=padre.nombre
         padre_id.apellido=padre.apellido
         padre_id.tlf=padre.tlf

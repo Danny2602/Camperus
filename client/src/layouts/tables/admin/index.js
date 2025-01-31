@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import Card from "@mui/material/Card";
-import { CustomDataGrid } from "components/datagrid";
+import { DataGrid } from '@mui/x-data-grid'; // Importa DataGrid desde @mui/x-data-grid
+
+import { CustomDataGrid, PaginatedDataGrid } from "components/datagrid/index";
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
@@ -33,13 +35,13 @@ function TablesAdmin() {
   const [selectedCampista, setSelectedCampista] = useState(null);
   const { campistas, loading: loadingCampistas, error: errorCampistas, fetchCampistas } = useFetchCampistas();
 
-  //estados Padres
+  // Estados Padres
   const [rowsDataPadre, setRowsDataPadre] = useState([]);
   const [columnsDataPadre, setColumnsDataPadre] = useState([]);
   const [selectedPadre, setSelectedPadre] = useState(null);
-  const { padres, loading: loadingPadres, error: errorPadres, fetchPadres } = useFetchPadres();
+  const { padres, loading: loadingPadres, error: errorPadres, fetchPadres, page, setPage, pageSize, setPageSize, total, totalPages, clearCache } = useFetchPadres();
   const { insertPadre } = useInsertPadre();
-  
+
   useEffect(() => {
     if (!loadingPadres && !errorPadres) {
       const tableData = padresTableData(padres, handleEditPadre, handleDeletePadre);
@@ -62,6 +64,7 @@ function TablesAdmin() {
         await deletePadre(id);
         setRowsDataPadre((prevRows) => prevRows.filter(row => row.id !== id));
         toast.success("Padre eliminado exitosamente!");
+        clearCache(); // Clear cache after delete
       } catch (error) {
         toast.error("Error al eliminar el Padre. Intenta de nuevo.");
       }
@@ -113,6 +116,7 @@ function TablesAdmin() {
         toast.success("Padre actualizado exitosamente!");
         setOpenDialogPadre(false);
         setSelectedPadre(null);
+        clearCache(); // Clear cache after update
       } catch (error) {
         toast.error(error.error || "Error al actualizar el padre. Intenta de nuevo.");
       }
@@ -123,6 +127,7 @@ function TablesAdmin() {
         toast.success("Padre agregado exitosamente!");
         setOpenDialogPadre(false);
         setSelectedPadre(null);
+        clearCache(); // Clear cache after insert
       } catch (error) {
         toast.error(error.error || "Error al agregar el padre. Intenta de nuevo.");
       }
@@ -155,10 +160,22 @@ function TablesAdmin() {
   };
 
   const handleRefresh = () => {
+    clearCache(); // Clear cache on refresh
     fetchPadres();
   };
   const handleRefreshCampista = () => {
     fetchCampistas();
+  };
+
+  const handlePageChange = (event, newPage) => {
+    setPage(newPage); // DataGrid uses 0-based index, API uses 1-based index
+    fetchPadres(newPage, pageSize); // Llama a la función para obtener los datos de la nueva página
+  };
+
+  const handlePageSizeChange = (newPageSize) => {
+    setPageSize(newPageSize);
+    setPage(1); // Reset to first page
+    fetchPadres(1, newPageSize); // Llama a la función para obtener los datos con el nuevo tamaño de página
   };
 
   if (loadingCampistas || loadingPadres) {
@@ -171,7 +188,7 @@ function TablesAdmin() {
 
   return (
     <DashboardLayout>
-    < DisableTools />
+      <DisableTools />
       <DashboardNavbar />
       <Header
         image={curved14}
@@ -201,10 +218,19 @@ function TablesAdmin() {
             },
           }}
         >
-          <CustomDataGrid
+          <PaginatedDataGrid
             rows={rowsDataPadre}
             columns={columnsDataPadre}
+            pageSize={pageSize}
+            page={page}
+            setPage={setPage}
+            setPageSize={setPageSize}
+            total={total}
+            totalPages={totalPages}
+            fetchPadres={fetchPadres} // Ensure fetchPadres is passed as a prop
             getRowId={(row) => row.id} // Ensure each row has a unique id
+            onPageChange={handlePageChange}
+            onPageSizeChange={handlePageSizeChange}
           />
         </SoftBox>
       </Card>

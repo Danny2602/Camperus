@@ -9,8 +9,10 @@ class PadreService:
         self.padre_repository=padre_repository
         self.user_service=user_service
     
-    def get_all_padres(self):
-        return self.padre_repository.get_all()
+    def get_all_padres(self, page, page_size):
+        # Llamar al método del repositorio con los parámetros de paginación
+        result = self.padre_repository.get_all(page, page_size)
+        return result["data"], result["total"], result["total_pages"]
 
     @transaction.atomic
     def create_padre(self, nombre, apellido, email, tlf, password):

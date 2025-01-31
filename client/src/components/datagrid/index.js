@@ -2,6 +2,8 @@ import React from "react";
 import PropTypes from "prop-types";
 import { DataGrid, GridToolbar, GRID_DEFAULT_LOCALE_TEXT } from "@mui/x-data-grid";
 import { styled } from "@mui/material/styles";
+import Pagination from '@mui/material/Pagination';
+import PaginationItem from '@mui/material/PaginationItem';
 
 const localeText = {
     ...GRID_DEFAULT_LOCALE_TEXT,
@@ -68,7 +70,6 @@ const CustomDataGrid = ({ rows, columns, checkboxSelection, onSelectionModelChan
             checkboxSelection={checkboxSelection}
             onRowSelectionModelChange={(newRowSelectionModel) => {
                 setRowSelectionModel(newRowSelectionModel);
-               
                 if (onSelectionModelChange) {
                     onSelectionModelChange(newRowSelectionModel);
                 }
@@ -87,4 +88,74 @@ CustomDataGrid.propTypes = {
     pageSize: PropTypes.number,
 };
 
-export { CustomDataGrid };
+const PaginatedDataGrid = ({ rows, columns, checkboxSelection, onSelectionModelChange, autoHeight = true, pageSize, page, setPage, setPageSize, total, totalPages, fetchPadres }) => {
+    const [rowSelectionModel, setRowSelectionModel] = React.useState([]);
+
+    const handlePageChange = (event, newPage) => {
+        setPage(newPage); // DataGrid uses 0-based index, API uses 1-based index
+        fetchPadres(newPage, pageSize); // Llama a la función para obtener los datos de la nueva página
+    };
+
+    const handlePageSizeChange = (newPageSize) => {
+        setPageSize(newPageSize);
+        setPage(1); // Reset to first page
+        fetchPadres(1, newPageSize); // Llama a la función para obtener los datos con el nuevo tamaño de página
+    };
+
+    return (
+        <div>
+            <StyledDataGrid
+                rows={rows}
+                columns={columns}
+                pagination
+                paginationMode="server"
+                rowCount={total}
+                pageSize={pageSize}
+                page={page - 1} // DataGrid uses 0-based index
+                onPageChange={handlePageChange}
+                onPageSizeChange={handlePageSizeChange}
+                pageSizeOptions={[5, 10, 20, 50]}
+                components={{ Toolbar: GridToolbar }}
+                disableSelectionOnClick
+                localeText={localeText}
+                autoHeight={autoHeight}
+                checkboxSelection={checkboxSelection}
+                onRowSelectionModelChange={(newRowSelectionModel) => {
+                    setRowSelectionModel(newRowSelectionModel);
+                    if (onSelectionModelChange) {
+                        onSelectionModelChange(newRowSelectionModel);
+                    }
+                }}
+                rowSelectionModel={rowSelectionModel}
+            />
+            <Pagination
+                count={totalPages}
+                page={page}
+                onChange={handlePageChange}
+                renderItem={(item) => (
+                    <PaginationItem
+                        {...item}
+                        page={item.page}
+                    />
+                )}
+            />
+        </div>
+    );
+};
+
+PaginatedDataGrid.propTypes = {
+    rows: PropTypes.array.isRequired,
+    columns: PropTypes.array.isRequired,
+    checkboxSelection: PropTypes.bool,
+    onSelectionModelChange: PropTypes.func,
+    autoHeight: PropTypes.bool,
+    pageSize: PropTypes.number.isRequired,
+    page: PropTypes.number.isRequired,
+    setPage: PropTypes.func.isRequired,
+    setPageSize: PropTypes.func.isRequired,
+    total: PropTypes.number.isRequired,
+    totalPages: PropTypes.number.isRequired,
+    fetchPadres: PropTypes.func.isRequired,
+};
+
+export { CustomDataGrid, PaginatedDataGrid };
