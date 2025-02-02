@@ -27,7 +27,7 @@ const GruposTableData = (grupos, handleAddButtonClick, handleDeleteButtonClick, 
       </IconButton>
     )},
     { field: "nombre", headerName: "Nombre", flex: 1, renderCell: (params) => (
-      <SoftTypography variant="button" fontWeight="medium" onClick={() => handleNombreClick(params.row.id, params.row.nombre)}>
+      <SoftTypography variant="button" fontWeight="medium" onClick={() => handleNombreClick(params.row.id, params.row.nombre)} style={{cursor: 'pointer'}}>
         {params.value}
       </SoftTypography>
     )},

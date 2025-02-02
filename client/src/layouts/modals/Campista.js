@@ -6,20 +6,19 @@ import SoftTypography from "components/SoftTypography";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CustomModal from "components/modal/FormDialog";
-import Autocomplete from '@mui/material/Autocomplete';
-import TextField from '@mui/material/TextField';
 import SoftSelect from "components/softSelect";
 import { useDropzone } from "react-dropzone";
 import CircularProgress from '@mui/material/CircularProgress'; // Importar CircularProgress
 
-const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) => {
+const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres, selectedPadre }) => {
     const estadoOptions = [
         { value: "Aprobado", label: "Aprobado" },
         { value: "Suspendido", label: "Suspendido" },
         { value: "En espera", label: "En espera" },
     ];
 
-    const padreId = localStorage.getItem('user_id');
+    const padreId = selectedPadre ? selectedPadre.id : localStorage.getItem('user_id');
+    const padreNombre = selectedPadre ? `${selectedPadre.nombre} ${selectedPadre.apellido}` : "";
 
     const [formData, setFormData] = useState({
         nombre: "",
@@ -127,6 +126,9 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
                 data.append(key, formData[key]);
             }
 
+            // Añadir el ID del padre seleccionado
+            data.append("padre_id", padreId);
+
             // Llamar a onSave con el objeto FormData para manejar la subida de la imagen
             await onSave(data);
 
@@ -148,13 +150,6 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
         } finally {
             setLoading(false); // Finalizar el estado de carga
         }
-    };
-
-    const handlePadreChange = (event, value) => {
-        setFormData({
-            ...formData,
-            padre_id: value ? value.id : null
-        });
     };
 
     return (
@@ -237,41 +232,12 @@ const FormDialog = ({ open, onClose, onSave, campistaData, isAdmin, padres }) =>
                             <SoftTypography component="label" variant="caption" fontWeight="bold">
                                 Padre
                             </SoftTypography>
-                            <Autocomplete
-                                options={padres}
-                                getOptionLabel={(option) => `${option.nombre} ${option.apellido}`}
-                                value={padres.find(padre => padre.id === formData.padre_id) || null}
-                                onChange={handlePadreChange}
-                                renderInput={(params) => (
-                                    <TextField
-                                        {...params}
-                                        placeholder="Selecciona un padre"
-                                        variant="outlined"
-                                        fullWidth
-                                        required
-                                        InputProps={{
-                                            ...params.InputProps,
-                                            style: {
-                                                borderRadius: '8px',
-                                                padding: '10px',
-                                                border: '1px solid #ccc',
-                                                fontSize: '14px',
-                                            },
-                                        }}
-                                        InputLabelProps={{
-                                            style: {
-                                                fontSize: '14px',
-                                                fontWeight: 'bold',
-                                            },
-                                        }}
-                                    />
-                                )}
+                            <SoftInput
+                                type="text"
+                                name="padre_nombre"
+                                value={padreNombre}
+                                readOnly
                             />
-                            {!formData.padre_id && (
-                                <SoftTypography variant="caption" color="error">
-                                    No tiene ningún padre asignado
-                                </SoftTypography>
-                            )}
                         </SoftBox>
                     )}
                     {isAdmin && (
@@ -304,11 +270,13 @@ FormDialog.propTypes = {
     campistaData: PropTypes.object, // Propiedad opcional para los datos del campista
     isAdmin: PropTypes.bool, //  validación para isAdmin
     padres: PropTypes.array.isRequired, // Lista de padres
+    selectedPadre: PropTypes.object, // Padre seleccionado
 };
 
 FormDialog.defaultProps = {
     campistaData: null, // Valor por defecto para campistaData
     isAdmin: false, // Valor por defecto para isAdmin
+    selectedPadre: null, // Valor por defecto para selectedPadre
 };
 
 export default FormDialog;

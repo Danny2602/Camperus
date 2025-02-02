@@ -22,7 +22,7 @@ import campistaTableData from "layouts/tables/admin/data/campistasTableData";
 import padresTableData from "layouts/tables/admin/data/padresTableData";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { useFetchCampistas } from 'hooks/campistas/useCampista';
+import { useFetchCampistas, useCampistasByPadre } from 'hooks/campistas/useCampista';
 import { useFetchPadres } from 'hooks/padres/usePadres';
 import Header from "components/header";
 import curved14 from "assets/images/curved-images/curved0.jpg";
@@ -46,9 +46,13 @@ function TablesAdmin() {
   const [searchTerm, setSearchTerm] = useState("");
   const [searchField, setSearchField] = useState("email"); // Estado para el campo de búsqueda
 
+  // Estado para los campistas del padre seleccionado
+  const [campistasPadre, setCampistasPadre] = useState([]);
+  const { campistas: campistasByPadre, loading: loadingCampistasByPadre, error: errorCampistasByPadre, fetchCampistas: fetchCampistasByPadre } = useCampistasByPadre(selectedPadre?.id);
+
   useEffect(() => {
     if (!loadingPadres && !errorPadres) {
-      const tableData = padresTableData(padres, handleEditPadre, handleDeletePadre);
+      const tableData = padresTableData(padres, handleEditPadre, handleDeletePadre, handleNombreClick);
       setColumnsDataPadre(tableData.columns);
       setRowsDataPadre(tableData.rows);
     }
@@ -61,6 +65,20 @@ function TablesAdmin() {
       setRowsData(tableData.rows);
     }
   }, [campistas, loadingCampistas, errorCampistas]);
+
+  useEffect(() => {
+    if (selectedPadre) {
+      fetchCampistasByPadre();
+    }
+  }, [selectedPadre, fetchCampistasByPadre]);
+
+  useEffect(() => {
+    if (!loadingCampistasByPadre && !errorCampistasByPadre) {
+      const tableData = campistaTableData(campistasByPadre, handleEditCampista, handleDeleteCampista);
+      setCampistasPadre(tableData.rows);
+      setColumnsData(tableData.columns);
+    }
+  }, [campistasByPadre, loadingCampistasByPadre, errorCampistasByPadre]);
 
   const handleDeletePadre = async (id) => {
     if (window.confirm("¿Estás seguro de que deseas eliminar este Padre?")) {
@@ -79,7 +97,7 @@ function TablesAdmin() {
     if (window.confirm("¿Estás seguro de que deseas eliminar este campista?")) {
       try {
         await deleteCampista(id);
-        setRowsData((prevRows) => prevRows.filter(row => row.id !== id));
+        setCampistasPadre((prevRows) => prevRows.filter(row => row.id !== id));
         toast.success("Campista eliminado exitosamente!");
       } catch (error) {
         toast.error("Error al eliminar el campista. Intenta de nuevo.");
@@ -142,25 +160,24 @@ function TablesAdmin() {
     if (selectedCampista) {
       try {
         const updatedCampista = await updateCampista(selectedCampista.id, newCampista);
-        const updatedRows = rowsData.map(row =>
-          row.id === selectedCampista.id ? { ...row, ...updatedCampista } : row
+        setCampistasPadre((prevRows) =>
+          prevRows.map(row => row.id === selectedCampista.id ? { ...row, ...updatedCampista } : row)
         );
-        setRowsData(updatedRows);
         toast.success("Campista actualizado exitosamente!");
+        fetchCampistasByPadre(); // Actualizar la tabla de campistas después de editar
       } catch (error) {
         toast.error("Error al actualizar el campista. Intenta de nuevo.");
       }
     } else {
       try {
         const newCampistaResponse = await postCampista(newCampista);
-        setRowsData([...rowsData, newCampistaResponse]);
+        setCampistasPadre((prevRows) => [...prevRows, newCampistaResponse]);
         toast.success("Campista agregado exitosamente!");
       } catch (error) {
         toast.error("Error al agregar el campista. Intenta de nuevo.");
       }
     }
     setOpenDialog(false);
-    fetchCampistas();
   };
 
   const handleRefresh = () => {
@@ -168,7 +185,7 @@ function TablesAdmin() {
     fetchPadres();
   };
   const handleRefreshCampista = () => {
-    fetchCampistas();
+    fetchCampistasByPadre(); // Actualizar la tabla de campistas del padre seleccionado
   };
 
   const handlePageChange = (event, newPage) => {
@@ -200,6 +217,14 @@ function TablesAdmin() {
         ],
       });
     }
+  };
+
+  const handleRowClick = (params) => {
+    setSelectedPadre(params.row);
+  };
+
+  const handleNombreClick = (id) => {
+    setSelectedPadre(padres.find(padre => padre.id === id));
   };
 
   if (loadingCampistas || loadingPadres) {
@@ -279,6 +304,7 @@ function TablesAdmin() {
             getRowId={(row) => row.id} // Ensure each row has a unique id
             onPageChange={handlePageChange}
             onPageSizeChange={handlePageSizeChange}
+            onRowClick={handleRowClick} // Add onRowClick event
           />
         </SoftBox>
       </Card>
@@ -287,15 +313,17 @@ function TablesAdmin() {
           <Card>
             <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={3} sx={{ backgroundColor: '#255632' }}>
               <SoftTypography variant="h4" fontWeight="bold" gutterBottom color="white">
-                Hijos Inscritos  ({rowsData ? rowsData.length : 0})
+                Hijos Inscritos  ({campistasPadre ? campistasPadre.length : 0})
               </SoftTypography>
               <SoftBox display="flex" alignItems="center">
                 <IconButton color="inherit" onClick={handleRefreshCampista}>
                   <RefreshIcon color="white" />
                 </IconButton>
-                <SoftButton color="green" onClick={handleOpenDialog}>
-                  Añadir
-                </SoftButton>
+                {selectedPadre && (
+                  <SoftButton color="green" onClick={handleOpenDialog}>
+                    Añadir
+                  </SoftButton>
+                )}
               </SoftBox>
             </SoftBox>
             <SoftBox
@@ -309,7 +337,7 @@ function TablesAdmin() {
               }}
             >
               <CustomDataGrid
-                rows={rowsData}
+                rows={campistasPadre}
                 columns={columnsData}
                 getRowId={(row) => row.id} // Ensure each row has a unique id
               />
@@ -324,6 +352,7 @@ function TablesAdmin() {
         campistaData={selectedCampista}
         isAdmin={true}
         padres={padres}
+        selectedPadre={selectedPadre} // Pasar el padre seleccionado al modal
       />
       <PadreModal
         open={openDialogPadre}

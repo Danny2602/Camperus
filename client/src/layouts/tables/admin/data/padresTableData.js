@@ -50,9 +50,9 @@ const ActionMenu = ({ onEdit, padre, onDelete }) => {
   );
 };
 
-function Author({ image, name, email }) {
+function Author({ image, name, email, onClick }) {
   return (
-    <SoftBox display="flex" alignItems="center" px={1} py={0.5}>
+    <SoftBox display="flex" alignItems="center" px={1} py={0.5} onClick={onClick} sx={{ cursor: 'pointer' }}>
       <SoftBox display="flex" flexDirection="column">
         <SoftTypography variant="button" fontWeight="medium">
           {name}
@@ -65,7 +65,7 @@ function Author({ image, name, email }) {
   );
 }
 
-const padresTableData = (padres, onEdit, onDelete) => {
+const padresTableData = (padres, onEdit, onDelete, onNombreClick) => {
   const rows = padres.map(padre => {
     const { id, nombre, apellido, tlf, email } = padre;
     const pard = nombre + ' ' + apellido;
@@ -84,7 +84,12 @@ const padresTableData = (padres, onEdit, onDelete) => {
       headerName: "Nombre",
       flex: 2,
       renderCell: (params) => (
-        <Author image={null} name={params.value} email={params.row.email} />
+        <Author
+          image={null}
+          name={params.value}
+          email={params.row.email}
+          onClick={() => onNombreClick(params.row.id)}
+        />
       ),
     },
     {

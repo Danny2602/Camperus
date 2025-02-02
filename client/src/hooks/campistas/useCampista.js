@@ -75,7 +75,7 @@ const useCampistasByPadre = (padreId) => {
 
   return { campistas, loading, error, fetchCampistas };
 };
-// Nuevo Hook: useCampistaById
+
 const useCampistaById = (campistaId) => {
   const [campista, setCampista] = useState(null);
   const [loading, setLoading] = useState(true);
