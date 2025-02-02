@@ -2,31 +2,52 @@ import { useState, useEffect, useCallback } from "react";
 import { getTrabajador, getTrabajadorId } from "api/trabajador/trabajadorApi"; // Importa la función getTrabajador
 import { getGrupoByTrabajadorId } from "api/trabajador/TrabajadorApiDif";
 
-const useFetchTrabajador = () => {
-  const [trabajadores, setTrabajadores] = useState([]); // Estado para almacenar los trabajadores
-  const [loading, setLoading] = useState(true); // Estado para manejar el estado de carga
-  const [error, setError] = useState(null); // Estado para manejar errores
+const useFetchTrabajador = (initialPage = 1, initialPageSize = 7) => {
+  const [trabajadores, setTrabajadores] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [page, setPage] = useState(initialPage);
+  const [pageSize, setPageSize] = useState(initialPageSize);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [cache, setCache] = useState({});
+  const [filterModel, setFilterModel] = useState({ items: [] });
 
-  // Función para obtener los trabajadores
-  const fetchTrabajador = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await getTrabajador(); // Llama a la API para obtener los trabajadores
-      setTrabajadores(data); // Actualiza el estado con los trabajadores obtenidos
-    } catch (error) {
-      setError(error); // Maneja el error
-    } finally {
-      setLoading(false); // Finaliza la carga
+  const fetchTrabajador = useCallback(async (page, pageSize, filters) => {
+    const cacheKey = `${page}-${pageSize}-${JSON.stringify(filters)}`;
+    if (cache[cacheKey]) {
+      setTrabajadores(cache[cacheKey].results);
+      setTotal(cache[cacheKey].total);
+      setTotalPages(cache[cacheKey].total_pages);
+      setLoading(false);
+    } else {
+      setLoading(true);
+      try {
+        const data = await getTrabajador(page, pageSize, filters);
+        setTrabajadores(data.results);
+        setTotal(data.total);
+        setTotalPages(data.total_pages);
+        setCache((prevCache) => ({
+          ...prevCache,
+          [cacheKey]: data,
+        }));
+      } catch (error) {
+        setError(error);
+      } finally {
+        setLoading(false);
+      }
     }
-  }, []);
+  }, [cache]);
 
-  // Efecto para cargar los trabajadores al montar el componente
   useEffect(() => {
-    fetchTrabajador();
-  }, [fetchTrabajador]);
+    fetchTrabajador(page, pageSize, filterModel.items);
+  }, [fetchTrabajador, page, pageSize, filterModel]);
 
-  // Retorna los trabajadores, el estado de carga, el error y la función para recargar los trabajadores
-  return { trabajadores, loading, error, fetchTrabajador };
+  const clearCache = () => {
+    setCache({});
+  };
+
+  return { trabajadores, loading, error, fetchTrabajador, page, setPage, pageSize, setPageSize, total, totalPages, clearCache, filterModel, setFilterModel };
 };
 
 const useFetchTrabajadorId = (trabajadorId) => {

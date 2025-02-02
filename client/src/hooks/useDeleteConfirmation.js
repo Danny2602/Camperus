@@ -1,12 +1,12 @@
 import { toast } from "react-toastify";
-
+import SoftButton from "components/SoftButton";
 const useDeleteConfirmation = () => {
   const showDeleteToast = (id, onConfirm, message) => {
     toast.info(
       <div>
         <div>{message}</div>
         <div style={{ marginTop: '10px' }}>
-          <button 
+          <SoftButton color="error"
             onClick={() => {
               onConfirm(id);
               toast.dismiss();
@@ -14,8 +14,11 @@ const useDeleteConfirmation = () => {
             style={{ marginRight: '10px' }}
           >
             Sí
-          </button>
-          <button onClick={() => toast.dismiss()}>No</button>
+          </SoftButton>
+          <SoftButton color='success'
+            onClick={() => toast.dismiss()}>
+              No
+            </SoftButton>
         </div>
       </div>,
       {

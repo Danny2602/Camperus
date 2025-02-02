@@ -19,7 +19,7 @@ import { useDeleteTrabajador } from "hooks/trabajadores/useDeleteTrabajador";
 import { useUpdateTrabajador } from "hooks/trabajadores/useUpdateTrabajador";
 import SoftSelect from "components/softSelect";
 import TrabajadorTableData from "./data/trabajadorTableData";
-import { CustomDataGrid } from "components/datagrid";
+import { PaginatedDataGrid } from "components/datagrid";
 import TrabajadorModal from "layouts/modals/Trabajador";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
 import DisableTools from "components/DisableTools";
@@ -38,7 +38,7 @@ function Trabajador() {
     password: "",
   });
 
-  const { trabajadores, loading: getLoading, error: getError, fetchTrabajador } = useFetchTrabajador();
+  const { trabajadores, loading: getLoading, error: getError, fetchTrabajador, page, setPage, pageSize, setPageSize, total, totalPages, clearCache, filterModel, setFilterModel } = useFetchTrabajador();
   const { insertTrabajador, loading, error } = useInsertTrabajador();
   const { removeTrabajador, loading: deleteLoading, error: deleteError } = useDeleteTrabajador();
   const { updateTrabajador } = useUpdateTrabajador();
@@ -46,6 +46,8 @@ function Trabajador() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { showDeleteToast } = useDeleteConfirmation();
   const [trabajadoresData, setTrabajadoresData] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchField, setSearchField] = useState("nombre");
 
   useEffect(() => {
     if (trabajadores) {
@@ -72,19 +74,12 @@ function Trabajador() {
       toast.error("Todos los campos son obligatorios.");
       return;
     }
-
-    // Validar número de teléfono
-    const phoneRegex = /^09\d{8}$/;
-    if (!phoneRegex.test(formData.telefono)) {
-      toast.error('El número de teléfono debe comenzar con "09" y contener exactamente 10 dígitos.');
-      return;
-    }
-
     try {
       const response = await insertTrabajador(formData);
       toast.success("Trabajador insertado correctamente.");
       setFormData({ nombre: "", telefono: "", cargo: "", email: "", password: "" });
       fetchTrabajador();
+      clearCache(); 
     } catch (err) {
       toast.error(error.error || "Error al insertar el trabajador. Intenta de nuevo.");
     }
@@ -94,10 +89,11 @@ function Trabajador() {
     showDeleteToast(id, async (id) => {
       try {
         await removeTrabajador(id);
-        fetchTrabajador();
         toast.success("Trabajador eliminado con éxito");
+        clearCache(); 
+        fetchTrabajador();
       } catch (error) {
-        toast.error("Error al eliminar el trabajador");
+        toast.error(error.error || "Error al eliminar el trabajador"); // Asegúrate de mostrar el error del backend
       }
     }, "¿Estás seguro de que deseas eliminar este trabajador?");
   };
@@ -113,8 +109,9 @@ function Trabajador() {
       fetchTrabajador(); // Refresca la lista de actividades
       toast.success(`Actualización correcta`);
       setIsModalOpen(false);
+      clearCache(); 
     } catch (error) {
-      toast.error(`Error al actualizar el trabajador. Intenta de nuevo.`);
+      toast.error(error.error || "Error al actualizar el trabajador. Intenta de nuevo.");
     }
   };
 
@@ -123,7 +120,39 @@ function Trabajador() {
   };
 
   const handleRefresh = () => {
+    clearCache(); 
     fetchTrabajador();
+  };
+
+  const handleSearchChange = (event) => {
+    setSearchTerm(event.target.value);
+  };
+
+  const handleSearchFieldChange = (event) => {
+    setSearchField(event.target.value);
+  };
+
+  const handleSearch = () => {
+    if (searchField === "todas") {
+      setFilterModel({ items: [] });
+    } else {
+      setFilterModel({
+        items: [
+          { field: searchField, operator: "contains", value: searchTerm },
+        ],
+      });
+    }
+  };
+
+  const handlePageChange = (event, newPage) => {
+    setPage(newPage); // DataGrid uses 0-based index, API uses 1-based index
+    fetchTrabajador(newPage, pageSize); // Llama a la función para obtener los datos de la nueva página
+  };
+
+  const handlePageSizeChange = (newPageSize) => {
+    setPageSize(newPageSize);
+    setPage(1); // Reset to first page
+    fetchTrabajador(1, newPageSize); // Llama a la función para obtener los datos con el nuevo tamaño de página
   };
 
   const { columns, rows } = TrabajadorTableData(trabajadores, handleDeleteButtonClick, handleEditButtonClick);
@@ -234,12 +263,44 @@ function Trabajador() {
                   </IconButton>
                 </SoftTypography>
               </SoftBox>
-              <CustomDataGrid
+              <SoftBox p={3} display="flex" alignItems="center">
+                <SoftSelect
+                  options={[
+                    { value: "todas", label: "Todas" },
+                    { value: "nombre", label: "Nombre" },
+                    { value: "telefono", label: "Teléfono" },
+                    { value: "cargo", label: "Cargo" },
+                    { value: "email", label: "Email" },
+                  ]}
+                  value={searchField}
+                  onChange={handleSearchFieldChange}
+                  fullWidth
+                />
+                <SoftInput
+                  placeholder="Buscar"
+                  value={searchTerm}
+                  onChange={handleSearchChange}
+                  fullWidth
+                  style={{ marginLeft: '10px' }}
+                />
+                <SoftButton color="primary" onClick={handleSearch} style={{ marginLeft: '10px' }}>
+                  Buscar
+                </SoftButton>
+              </SoftBox>
+              <PaginatedDataGrid
                 rows={rows}
                 columns={columns}
-                disableSelectionOnClick
-                autoHeight
-                onRowClick={handleRowClick} // Manejar el clic en la fila
+                checkboxSelection={false}
+                pageSize={pageSize}
+                page={page}
+                setPage={setPage}
+                setPageSize={setPageSize}
+                total={total}
+                totalPages={totalPages}
+                fetchData={fetchTrabajador}
+                onPageChange={handlePageChange}
+                onPageSizeChange={handlePageSizeChange}
+                onRowClick={handleRowClick}
               />
             </Card>
           </Grid>

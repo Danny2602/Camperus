@@ -13,7 +13,8 @@ const useDeleteTrabajador = () => {
       const response = await deleteTrabajador(id);
       setData(response);
     } catch (err) {
-      setError(err);
+      setError(err.response?.data || 'Error al eliminar el trabajador'); // Asegúrate de propagar el error correctamente
+      throw err; // Lanza el error para que pueda ser manejado por el llamador
     } finally {
       setLoading(false);
     }
@@ -22,4 +23,4 @@ const useDeleteTrabajador = () => {
   return { removeTrabajador, loading, error, data };
 };
 
-export {useDeleteTrabajador};
+export { useDeleteTrabajador };

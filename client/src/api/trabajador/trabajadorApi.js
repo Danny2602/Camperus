@@ -4,13 +4,20 @@ import API_BASE_URL from 'api/conf';
 
 const API_URL = API_BASE_URL + 'trabajador/';
 
-const getTrabajador = async () => {
+const getTrabajador = async (page = 1, pageSize = 7, filters = []) => {
     try {
-        const response = await axiosInstance.get(API_URL); // Llama al endpoint con método GET
-        return response.data; // Devuelve la lista de trabajador
+        const response = await axiosInstance.get(API_URL, {
+            params: {
+                page: page,
+                page_size: pageSize,
+                filters: JSON.stringify(filters) // Enviar filtros como cadena JSON
+            }
+        }); // Llama al endpoint con método GET y parámetros de paginación y filtros
+
+        return response.data; // Devuelve la lista de trabajadores
     } catch (error) {
-        console.error('Error al obtener los trabajador:', error);
-        throw error.response?.data || 'Error al obtener los trabajador'; // Manejo de errores
+        console.error('Error al obtener los trabajadores:', error);
+        throw error.response?.data || 'Error al obtener los trabajadores'; // Manejo de errores
     }
 };
 

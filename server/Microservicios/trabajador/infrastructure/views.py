@@ -65,9 +65,19 @@ class TrabajadorView(generics.ListAPIView):
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
         else:
-            trabajadores = self.get_queryset()
-            serializer = self.serializer_class(trabajadores, many=True)
-            return Response(serializer.data, status=status.HTTP_200_OK)
+            # Obtener los parámetros de paginación de la solicitud
+            page = request.query_params.get('page', 1)
+            page_size = request.query_params.get('page_size', 7)
+            filters = request.query_params.get('filters', '[]')
+            import json
+            filters = json.loads(filters)
+            data, total, total_pages = self.trabajador_service.get_all_trabajadores(page=int(page), page_size=int(page_size), filters=filters)
+            response_data = {
+                'total': total,
+                'total_pages': total_pages,
+                'results': data
+            }
+            return Response(response_data, status=status.HTTP_200_OK)
 
     def delete(self, request, id=None, **kwargs):
         if id:
@@ -75,7 +85,7 @@ class TrabajadorView(generics.ListAPIView):
                 self.trabajador_service.delete_id_trabajador(id)
                 return Response({"mensaje": "Trabajador eliminado con exito"}, status=status.HTTP_204_NO_CONTENT)
             except ValueError as e:
-                return Response({"error": str(e)}, status=status.HTTP_400_NO_FOUND)
+                return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
 
 
     def put(self, request, id):

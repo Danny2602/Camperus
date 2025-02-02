@@ -13,8 +13,9 @@ class TrabajadorService:
 
         self.user_service = user_service
 
-    def get_all_trabajadores(self):
-        return self.trabajador_repository.get_all()
+    def get_all_trabajadores(self,page,page_size,filters=None):
+        result = self.trabajador_repository.get_all(page, page_size, filters)
+        return result["data"], result["total"], result["total_pages"]
 
     @transaction.atomic
     def create_trabajador(self, nombre, telefono, cargo, email, password):
@@ -42,7 +43,7 @@ class TrabajadorService:
             raise ValueError("Trabajador no encontrado")
 
         self.trabajador_repository.delete_id(id)
-        self.user_service.user_repository.delete_user(trabajador.user.id)
+        # self.user_service.user_repository.delete_user(trabajador.user.id)
 
 
     @transaction.atomic

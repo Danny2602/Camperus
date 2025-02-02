@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 
 class TrabajadorPort(ABC):
     @abstractmethod
-    def get_all(self):
+    def get_all(self,page,page_size,filters=None):
         raise NotImplementedError
     @abstractmethod
     def save_trabajador(self, trabajador):
