@@ -19,7 +19,7 @@ class PadreAdapter(PadrePort):
 
     def get_all(self, page, page_size, filters=None):
         # Obtener todos los registros de la base de datos
-        queryset = padresdb.objects.all()
+        queryset = padresdb.objects.filter(estado='activo')
 
         # Aplicar filtros si existen
         if filters:
@@ -55,8 +55,21 @@ class PadreAdapter(PadrePort):
         }
     
     def delete_id(self, id):
-        padre_db=padresdb.objects.get(id=id)
-        padre_db.delete()
+        try:
+            padre_db = padresdb.objects.get(id=id)
+        
+            # Verificar si el padre tiene campistas asignados
+            if padre_db.campistadb_set.exists():
+                raise ValueError("No se puede cambiar el estado del padre porque tiene campistas asignados.")
+        
+            # Cambiar el estado a 'inactivo'
+            padre_db.estado = 'inactivo'
+            padre_db.save()
+        except padresdb.DoesNotExist:
+            # Manejar el caso en que el padre no exista
+            raise ValueError("El padre con el ID proporcionado no existe.")
+            # padre_db=padresdb.objects.get(id=id)
+            # padre_db.delete()
 
 
     def get_id(self, id):

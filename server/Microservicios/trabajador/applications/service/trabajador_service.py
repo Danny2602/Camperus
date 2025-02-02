@@ -53,10 +53,15 @@ class TrabajadorService:
         existing_user = self.user_service.user_repository.get_user(email)
         if existing_user and existing_user.id != trabajador.user.id:
             raise ValueError("El correo ya está registrado por otro usuario")
-        trabajador.nombre = nombre
-        trabajador.telefono = telefono
-        trabajador.cargo = cargo
-        trabajador.email = email
+
+        # Crear una instancia temporal de Trabajador para validar los datos
+        temp_trabajador = Trabajador(nombre, telefono, cargo, email, trabajador.user)
+        temp_trabajador.validate()  # Validar los datos actualizados
+
+        trabajador.nombre = temp_trabajador.nombre
+        trabajador.telefono = temp_trabajador.telefono
+        trabajador.cargo = temp_trabajador.cargo
+        trabajador.email = temp_trabajador.email
         self.trabajador_repository.update(trabajador)
 
         # Actualizar el usuario asociado

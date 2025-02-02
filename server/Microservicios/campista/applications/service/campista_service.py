@@ -5,6 +5,8 @@ from Microservicios.campamento.domain.repositories.grupo_port import GrupoPort
 from Microservicios.campista.applications.service.campista_service_drive import CampistaServiceDrive
 import tempfile
 import os
+from django.db import transaction
+
 
 class CampistaService:
     def __init__(self, campista_repository: CampistaPort, padre_repository: PadrePort, grupo_repository: GrupoPort, campista_service_drive: CampistaServiceDrive):
@@ -62,6 +64,7 @@ class CampistaService:
 
         self.campista_repository.delete_id(id)
 
+    @transaction.atomic
     def update_id_campista(self, id, nombre, fecha_nacimiento, edad, direccion, estado, padre_id, imagen=None):
         campista_id = self.campista_repository.get_id(id)
         if not campista_id:
@@ -84,14 +87,18 @@ class CampistaService:
         else:
             new_imagen_url = campista_id.imagen_url
 
-        campista_id.nombre = nombre
-        campista_id.fecha_nacimiento = fecha_nacimiento
-        campista_id.edad = edad
-        campista_id.direccion = direccion
-        campista_id.estado = estado
-        campista_id.imagen_url = new_imagen_url
+        # Crear una instancia temporal de Campista para validar los datos
+        temp_campista = Campista(nombre, fecha_nacimiento, edad, direccion, estado, new_imagen_url, campista_id.padre, campista_id.grupo)
+        temp_campista.validate()  # Validar los datos actualizados
+
+        campista_id.nombre = temp_campista.nombre
+        campista_id.fecha_nacimiento = temp_campista.fecha_nacimiento
+        campista_id.edad = temp_campista.edad
+        campista_id.direccion = temp_campista.direccion
+        campista_id.estado = temp_campista.estado
+        campista_id.imagen_url = temp_campista.imagen_url
         campista_id.padre = self.padre_repository.get_id(padre_id) if padre_id else None
-        
+
         self.campista_repository.update(campista_id)
 
     def update_campista_grupos(self, campista_ids, grupo_id):

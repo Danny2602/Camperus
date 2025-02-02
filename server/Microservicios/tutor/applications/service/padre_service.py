@@ -43,22 +43,25 @@ class PadreService:
         if not padre:
             raise ValueError("Padre no encontrado")
         self.padre_repository.delete_id(id)
-        self.user_service.user_repository.delete_user(padre.user.id)
+        # self.user_service.user_repository.delete_user(padre.user.id)
 
     @transaction.atomic
     def update_id_padre(self, id, nombre, apellido, email, tlf):
         padre_id = self.padre_repository.get_id(id)
         if not padre_id:
             raise ValueError("Padre no encontrado")
-        if not email.endswith("@gmail.com"):
-            raise ValueError("El correo electrónico debe terminar con '@gmail.com'")
         existing_user = self.user_service.user_repository.get_user(email)
         if existing_user and existing_user.id != padre_id.user.id:
             raise ValueError("El correo ya está registrado por otro usuario")
-        padre_id.nombre = nombre
-        padre_id.apellido = apellido
-        padre_id.email = email
-        padre_id.tlf = tlf
+
+        # Crear una instancia temporal de Padres para validar los datos
+        temp_padre = Padres(nombre, apellido, tlf, email, padre_id.user)
+        temp_padre.validate()  # Validar los datos actualizados
+
+        padre_id.nombre = temp_padre.nombre
+        padre_id.apellido = temp_padre.apellido
+        padre_id.email = temp_padre.email
+        padre_id.tlf = temp_padre.tlf
         self.padre_repository.update(padre_id)
 
         # Actualizar el usuario asociado
