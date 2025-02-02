@@ -3,9 +3,16 @@ import API_BASE_URL from 'api/conf';
 
 const API_URL = API_BASE_URL + 'campista/';
 
-const getCampistas = async () => {
+const getCampistas = async (page = 1, pageSize = 7, filters = []) => {
     try {
-        const response = await axiosInstance.get(API_URL); // Llama al endpoint con método GET
+        const response = await axiosInstance.get(API_URL, {
+            params: {
+                page: page,
+                page_size: pageSize,
+                filters: JSON.stringify(filters) // Enviar filtros como cadena JSON
+            }
+        }); // Llama al endpoint con método GET y parámetros de paginación y filtros
+
         return response.data; // Devuelve la lista de campistas
     } catch (error) {
         console.error('Error al obtener los campistas:', error);

@@ -88,18 +88,18 @@ CustomDataGrid.propTypes = {
     pageSize: PropTypes.number,
 };
 
-const PaginatedDataGrid = ({ rows, columns, checkboxSelection, onSelectionModelChange, autoHeight = true, pageSize, page, setPage, setPageSize, total, totalPages, fetchPadres }) => {
+const PaginatedDataGrid = ({ rows, columns, checkboxSelection, onSelectionModelChange, autoHeight = true, pageSize, page, setPage, setPageSize, total, totalPages, fetchData }) => {
     const [rowSelectionModel, setRowSelectionModel] = React.useState([]);
 
     const handlePageChange = (event, newPage) => {
         setPage(newPage); // DataGrid uses 0-based index, API uses 1-based index
-        fetchPadres(newPage, pageSize); // Llama a la función para obtener los datos de la nueva página
+        fetchData(newPage, pageSize); // Llama a la función para obtener los datos de la nueva página
     };
 
     const handlePageSizeChange = (newPageSize) => {
         setPageSize(newPageSize);
         setPage(1); // Reset to first page
-        fetchPadres(1, newPageSize); // Llama a la función para obtener los datos con el nuevo tamaño de página
+        fetchData(1, newPageSize); // Llama a la función para obtener los datos con el nuevo tamaño de página
     };
 
     return (
@@ -115,7 +115,7 @@ const PaginatedDataGrid = ({ rows, columns, checkboxSelection, onSelectionModelC
                 onPageChange={handlePageChange}
                 onPageSizeChange={handlePageSizeChange}
                 pageSizeOptions={[5, 10, 20, 50]}
-                components={{ Toolbar: GridToolbar,Pagination: () => null, }}
+                components={{ Toolbar: GridToolbar, Pagination: () => null }}
                 disableSelectionOnClick
                 localeText={localeText}
                 autoHeight={autoHeight}
@@ -155,7 +155,7 @@ PaginatedDataGrid.propTypes = {
     setPageSize: PropTypes.func.isRequired,
     total: PropTypes.number.isRequired,
     totalPages: PropTypes.number.isRequired,
-    fetchPadres: PropTypes.func.isRequired,
+    fetchData: PropTypes.func.isRequired,
 };
 
 export { CustomDataGrid, PaginatedDataGrid };

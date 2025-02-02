@@ -1,27 +1,52 @@
 import { useState, useEffect, useCallback } from 'react'; // Importar useCallback
 import { getCampistas, getCampistasGrupoId,getCampistasId,getByCampistaId } from 'api/campista/campistaApi';
 
-const useFetchCampistas = () => {
+const useFetchCampistas = (initialPage = 1, initialPageSize = 7) => {
   const [campistas, setCampistas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [page, setPage] = useState(initialPage);
+  const [pageSize, setPageSize] = useState(initialPageSize);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [cache, setCache] = useState({});
+  const [filterModel, setFilterModel] = useState({ items: [] });
 
-  const fetchCampistas = async () => {
-    try {
-      const data = await getCampistas();
-      setCampistas(data);
-    } catch (error) {
-      setError(error);
-    } finally {
+  const fetchCampistas = useCallback(async (page, pageSize, filters) => {
+    const cacheKey = `${page}-${pageSize}-${JSON.stringify(filters)}`;
+    if (cache[cacheKey]) {
+      setCampistas(cache[cacheKey].results);
+      setTotal(cache[cacheKey].total);
+      setTotalPages(cache[cacheKey].total_pages);
       setLoading(false);
+    } else {
+      setLoading(true);
+      try {
+        const data = await getCampistas(page, pageSize, filters);
+        setCampistas(data.results);
+        setTotal(data.total);
+        setTotalPages(data.total_pages);
+        setCache((prevCache) => ({
+          ...prevCache,
+          [cacheKey]: data,
+        }));
+      } catch (error) {
+        setError(error);
+      } finally {
+        setLoading(false);
+      }
     }
-  };
+  }, [cache]);
 
   useEffect(() => {
-    fetchCampistas();
-  }, []);
+    fetchCampistas(page, pageSize, filterModel.items);
+  }, [fetchCampistas, page, pageSize, filterModel]);
 
-  return { campistas, loading, error, fetchCampistas };
+  const clearCache = () => {
+    setCache({});
+  };
+
+  return { campistas, loading, error, fetchCampistas, page, setPage, pageSize, setPageSize, total, totalPages, clearCache, filterModel, setFilterModel };
 };
 
 const useFetchCampistasGrupo = (grupoId) => {

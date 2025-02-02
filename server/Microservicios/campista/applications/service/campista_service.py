@@ -15,8 +15,9 @@ class CampistaService:
         self.grupo_repository = grupo_repository
         self.campista_service_drive = campista_service_drive
 
-    def get_all_campistas(self):
-        return self.campista_repository.get_all()
+    def get_all_campistas(self,page, page_size, filters=None):
+        result = self.campista_repository.get_all(page, page_size, filters)
+        return result["data"], result["total"], result["total_pages"]
 
     def create_campista(self, nombre, fecha_nacimiento, edad, direccion, estado, padre_id, imagen=None):
         try:

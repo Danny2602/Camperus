@@ -22,7 +22,7 @@ import campistaTableData from "layouts/tables/admin/data/campistasTableData";
 import padresTableData from "layouts/tables/admin/data/padresTableData";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { useFetchCampistas, useCampistasByPadre } from 'hooks/campistas/useCampista';
+import { useCampistasByPadre } from 'hooks/campistas/useCampista';
 import { useFetchPadres } from 'hooks/padres/usePadres';
 import Header from "components/header";
 import curved14 from "assets/images/curved-images/curved0.jpg";
@@ -35,7 +35,6 @@ function TablesAdmin() {
   const [columnsData, setColumnsData] = useState([]);
   const [rowsData, setRowsData] = useState([]);
   const [selectedCampista, setSelectedCampista] = useState(null);
-  const { campistas, loading: loadingCampistas, error: errorCampistas, fetchCampistas } = useFetchCampistas();
 
   // Estados Padres
   const [rowsDataPadre, setRowsDataPadre] = useState([]);
@@ -57,14 +56,6 @@ function TablesAdmin() {
       setRowsDataPadre(tableData.rows);
     }
   }, [padres, loadingPadres, errorPadres]);
-
-  useEffect(() => {
-    if (!loadingCampistas && !errorCampistas) {
-      const tableData = campistaTableData(campistas, handleEditCampista, handleDeleteCampista);
-      setColumnsData(tableData.columns);
-      setRowsData(tableData.rows);
-    }
-  }, [campistas, loadingCampistas, errorCampistas]);
 
   useEffect(() => {
     if (selectedPadre) {
@@ -227,12 +218,12 @@ function TablesAdmin() {
     setSelectedPadre(padres.find(padre => padre.id === id));
   };
 
-  if (loadingCampistas || loadingPadres) {
+  if (loadingPadres) {
     return <SoftTypography variant="h6">Cargando...</SoftTypography>;
   }
 
-  if (errorCampistas || errorPadres) {
-    return <SoftTypography variant="h6" color="error">Error: {errorCampistas?.message || errorPadres?.message}</SoftTypography>;
+  if (errorPadres) {
+    return <SoftTypography variant="h6" color="error">Error: {errorPadres.message}</SoftTypography>;
   }
 
   return (
@@ -300,11 +291,11 @@ function TablesAdmin() {
             setPageSize={setPageSize}
             total={total}
             totalPages={totalPages}
-            fetchPadres={fetchPadres} // Ensure fetchPadres is passed as a prop
-            getRowId={(row) => row.id} // Ensure each row has a unique id
+            fetchData={fetchPadres} 
+            getRowId={(row) => row.id} 
             onPageChange={handlePageChange}
             onPageSizeChange={handlePageSizeChange}
-            onRowClick={handleRowClick} // Add onRowClick event
+            onRowClick={handleRowClick} 
           />
         </SoftBox>
       </Card>

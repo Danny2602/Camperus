@@ -12,6 +12,12 @@ from Microservicios.tutor.infrastructure.repositories.padre_adapter import Padre
 from Microservicios.campamento.infrastructure.repositories.grupo_adapter import GrupoAdapter
 from Microservicios.campista.applications.service.campista_service_drive import CampistaServiceDrive
 from Microservicios.campista.infrastructure.repositories.campista_drive_adapter import DriveAdapter
+from rest_framework.pagination import PageNumberPagination
+
+class CampistaPagination(PageNumberPagination):
+    page_size = 7  
+    page_size_query_param = 'page_size'
+    max_page_size = 100
 class CampistaView(generics.ListCreateAPIView):
     permission_classes = [] 
 
@@ -25,7 +31,18 @@ class CampistaView(generics.ListCreateAPIView):
 
         
     def get_queryset(self):
-        return self.campista_service.get_all_campistas()
+        # Obtener los parámetros de paginación de la solicitud
+        page = self.request.query_params.get('page', 1)
+        page_size = self.request.query_params.get('page_size', 7)
+        filters = self.request.query_params.get('filters', '[]')
+        # Convertir los filtros de JSON a una lista de diccionarios
+        import json
+        filters = json.loads(filters)
+        # Llamar al servicio con los parámetros de paginación y filtros
+        data, total, total_pages = self.campista_service.get_all_campistas(page=int(page), page_size=int(page_size), filters=filters)
+        self.total = total
+        self.total_pages = total_pages
+        return data
     
     def post(self, request, *args, **kwargs):
         data = request.data
@@ -77,9 +94,23 @@ class CampistaView(generics.ListCreateAPIView):
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
         else:
-            campistas = self.get_queryset()
-            serializer = self.serializer_class(campistas, many=True)
-            return Response(serializer.data, status=status.HTTP_200_OK)
+            # Obtener los parámetros de paginación de la solicitud
+            page = request.query_params.get('page', 1)
+            page_size = request.query_params.get('page_size', 7)
+            filters = request.query_params.get('filters', '[]')
+
+            # Convertir los filtros de JSON a una lista de diccionarios
+            import json
+            filters = json.loads(filters)
+
+            # Llamar al servicio con los parámetros de paginación y filtros
+            data, total, total_pages = self.campista_service.get_all_campistas(page=int(page), page_size=int(page_size), filters=filters)
+            response_data = {
+                'total': total,
+                'total_pages': total_pages,
+                'results': data
+            }
+            return Response(response_data, status=status.HTTP_200_OK)
 
    
     

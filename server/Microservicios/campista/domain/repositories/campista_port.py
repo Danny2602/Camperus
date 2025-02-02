@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 class CampistaPort (ABC):
     @abstractmethod
-    def get_all(self):
+    def get_all(self,page, page_size, filters=None):
         raise NotImplementedError
     @abstractmethod
     def save_campista(self,campista):
