@@ -1,50 +1,70 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import Autocomplete from '@mui/material/Autocomplete';
 import TextField from '@mui/material/TextField';
+import CircularProgress from '@mui/material/CircularProgress';
 
-const CustomAutocomplete = ({ options, value, onChange, getOptionLabel, placeholder, disabled }) => {
+const CustomAutocomplete = ({ options, value, onChange, getOptionLabel, placeholder, disabled, loading, onLoadMore, onInputChange }) => {
+  const [inputValue, setInputValue] = useState('');
+
+  useEffect(() => {
+    if (inputValue && onLoadMore) {
+      onLoadMore(inputValue);
+    }
+  }, [inputValue, onLoadMore]);
+
   return (
     <Autocomplete
       options={options}
-      getOptionLabel={getOptionLabel}
       value={value}
-      onChange={(event, newValue) => onChange(event, newValue)}
+      onChange={onChange}
+      getOptionLabel={getOptionLabel}
+      inputValue={inputValue}
+      onInputChange={(event, newInputValue) => {
+        setInputValue(newInputValue);
+        if (onInputChange) {
+          onInputChange(event, newInputValue);
+        }
+      }}
+      loading={loading}
       renderInput={(params) => (
         <TextField
           {...params}
           placeholder={placeholder}
-          variant="outlined"
-          fullWidth
+          disabled={disabled}
           InputProps={{
             ...params.InputProps,
-            style: {
-              borderRadius: '8px',
-              padding: '10px',
-              border: '1px solid #ccc',
-              fontSize: '14px',
-            },
-          }}
-          InputLabelProps={{
-            style: {
-              fontSize: '14px',
-              fontWeight: 'bold',
-            },
+            endAdornment: (
+              <>
+                {loading ? <CircularProgress color="inherit" size={20} /> : null}
+                {params.InputProps.endAdornment}
+              </>
+            ),
           }}
         />
       )}
-      disabled={disabled}
+      ListboxProps={{
+        onScroll: (event) => {
+          const listboxNode = event.currentTarget;
+          if (listboxNode.scrollTop + listboxNode.clientHeight === listboxNode.scrollHeight) {
+            onLoadMore(inputValue);
+          }
+        },
+      }}
     />
   );
 };
 
 CustomAutocomplete.propTypes = {
   options: PropTypes.array.isRequired,
-  value: PropTypes.object, // Ahora es objeto completo
+  value: PropTypes.any,
   onChange: PropTypes.func.isRequired,
   getOptionLabel: PropTypes.func.isRequired,
-  placeholder: PropTypes.string.isRequired,
-  disabled: PropTypes.bool, // Añadido para manejar deshabilitado
+  placeholder: PropTypes.string,
+  disabled: PropTypes.bool,
+  loading: PropTypes.bool,
+  onLoadMore: PropTypes.func,
+  onInputChange: PropTypes.func,
 };
 
 export default CustomAutocomplete;

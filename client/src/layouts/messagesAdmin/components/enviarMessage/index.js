@@ -5,18 +5,18 @@ import SoftBox from 'components/SoftBox';
 import SoftTypography from 'components/SoftTypography';
 import SoftInput from 'components/SoftInput';
 import CustomAutocomplete from 'components/Autocomplete';
-import SoftButton from "components/SoftButton";
-import AddIcon from "@mui/icons-material/Add";
-import { useFetchTrabajador } from 'hooks/trabajadores/useTrabajador';
-import { useFetchPadres } from 'hooks/padres/usePadres';
+import SoftButton from 'components/SoftButton';
+import AddIcon from '@mui/icons-material/Add';
+import { useFetchTrabajadoresAutocomplete } from 'hooks/trabajadores/useTrabajadoresAutocomplete';
+import { useFetchPadresAutocomplete } from 'hooks/padres/usePadresAutocomplete';
 import { toast } from 'react-toastify';
-import "react-toastify/dist/ReactToastify.css";
+import 'react-toastify/dist/ReactToastify.css';
 import { useInsertNotificaciones } from 'hooks/Notificaciones/useInsertNotificaciones';
 
 const EnviarMensajeForm = ({ onSubmit }) => {
-  const { trabajadores, loading: trabajadoresLoading, error: trabajadoresError } = useFetchTrabajador();
-  const { padres, loading: padresLoading, error: padresError } = useFetchPadres();
-  const { insertNewNotificacion, loading: insertLoading, error: insertError, } = useInsertNotificaciones();
+  const { trabajadores, loading: trabajadoresLoading, error: trabajadoresError, loadMore: loadMoreTrabajadores, setFilterAndReset: setFilterAndResetTrabajadores } = useFetchTrabajadoresAutocomplete();
+  const { padres, loading: padresLoading, error: padresError, loadMore: loadMorePadres, setFilterAndReset: setFilterAndResetPadres } = useFetchPadresAutocomplete();
+  const { insertNewNotificacion, loading: insertLoading, error: insertError } = useInsertNotificaciones();
   
   const [formData, setFormData] = useState({
     destinatario: null, // Cambiado a null para almacenar objeto completo
@@ -47,15 +47,31 @@ const EnviarMensajeForm = ({ onSubmit }) => {
     });
   };
 
+  const handleLoadMore = (inputValue) => {
+    if (recipientType === 'Trabajadores') {
+      loadMoreTrabajadores();
+    } else if (recipientType === 'Padres') {
+      loadMorePadres();
+    }
+  };
+
+  const handleInputChange = (event, newInputValue) => {
+    if (recipientType === 'Trabajadores') {
+      setFilterAndResetTrabajadores(newInputValue);
+    } else if (recipientType === 'Padres') {
+      setFilterAndResetPadres(newInputValue);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!recipientType) {
-      toast.error("Selecciona el tipo de destinatario.");
+      toast.error('Selecciona el tipo de destinatario.');
       return;
     }
 
     if (!formData.destinatario) {
-      toast.error("Selecciona un destinatario válido.");
+      toast.error('Selecciona un destinatario válido.');
       return;
     }
 
@@ -68,7 +84,7 @@ const EnviarMensajeForm = ({ onSubmit }) => {
         enviado_por: null,
       };
       await insertNewNotificacion(notificationData);
-      toast.success("Mensaje enviado exitosamente");
+      toast.success('Mensaje enviado exitosamente');
       setFormData({
         destinatario: null,
         asunto: '',
@@ -80,8 +96,8 @@ const EnviarMensajeForm = ({ onSubmit }) => {
         onSubmit(); // Notificar al padre para recargar notificaciones enviadas
       }
     } catch (error) {
-      toast.error("Error al enviar el mensaje");
-      console.error("Error al enviar el mensaje:", error);
+      toast.error('Error al enviar el mensaje');
+      console.error('Error al enviar el mensaje:', error);
     } finally {
       setLoading(false);
     }
@@ -129,6 +145,9 @@ const EnviarMensajeForm = ({ onSubmit }) => {
             getOptionLabel={getOptionLabel}
             placeholder="Destinatario"
             disabled={!recipientType}
+            loading={padresLoading || trabajadoresLoading}
+            onLoadMore={handleLoadMore}
+            onInputChange={handleInputChange}
           />
         </SoftBox>
 
@@ -164,7 +183,7 @@ const EnviarMensajeForm = ({ onSubmit }) => {
 
         <SoftBox mt={2}>
           <SoftButton type="submit" variant="gradient" color="green" startIcon={<AddIcon />} disabled={loading || insertLoading} fullWidth>
-            {loading || insertLoading ? <CircularProgress size={24} /> : "Enviar"}
+            {loading || insertLoading ? <CircularProgress size={24} /> : 'Enviar'}
           </SoftButton>
         </SoftBox>
       </SoftBox>
