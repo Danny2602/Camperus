@@ -21,6 +21,7 @@ import NotificacionesEnviadas from "layouts/messages/components/notificacionesEn
 import DisableTools from "components/DisableTools";
 import Header from "layouts/messages/components/Header"; // Importar el nuevo componente
 import { Refresh } from "@mui/icons-material";
+import SoftInput from "components/SoftInput";
 
 function Notificar() {
   const [formData, setFormData] = useState({
@@ -32,7 +33,7 @@ function Notificar() {
   });
 
   const [tabValue, setTabValue] = useState(0); // Estado para manejar las pestañas
-  
+  const [date, setDate] = useState(new Date().toISOString().split('T')[0]); // Estado para la fecha del filtro
 
   const handleSetTabValue = (event, newValue) => setTabValue(newValue);
 
@@ -48,17 +49,38 @@ function Notificar() {
   const { insertNewNotificacion, loading: loadingInsert, error: errorInsert } = useInsertNotificaciones();
 
   // Usar el hook para obtener las notificaciones por email
-  const { notificaciones: notificacionesRecibidas, loading: loadingNotificacionesRecibidas, error: errorNotificacionesRecibidas, fetchNotificaciones } = useFetchNotificaciones(trabajador?.email);
+  const { notificaciones: notificacionesRecibidas, loading: loadingNotificacionesRecibidas, error: errorNotificacionesRecibidas, fetchNotificaciones, clearCache: clearCacheRecibidas } = useFetchNotificaciones(trabajador?.email, date);
 
   // Usar el hook para obtener las notificaciones enviadas por id
-  const { notificaciones: notificacionesEnviadas, loading: loadingNotificacionesEnviadas, error: errorNotificacionesEnviadas,fetchNotificacionesId } = useFetchNotificacionesId(trabajador?.user_id);
+  const { notificaciones: notificacionesEnviadas, loading: loadingNotificacionesEnviadas, error: errorNotificacionesEnviadas, fetchNotificacionesId, clearCache: clearCacheEnviadas } = useFetchNotificacionesId(trabajador?.user_id, date);
 
   const handleReloadReceived = () => {
-    fetchNotificaciones(trabajador?.email);
+    clearCacheRecibidas(); // Borrar el caché
+    fetchNotificaciones(trabajador?.email, date);
   };
 
   const handleReloadSent = () => {
-    fetchNotificacionesId(trabajador?.user_id);
+    clearCacheEnviadas(); // Borrar el caché
+    fetchNotificacionesId(trabajador?.user_id, date);
+  };
+
+  const handleDateChange = (event) => {
+    setDate(event.target.value);
+    if (tabValue === 0) {
+      fetchNotificaciones(trabajador?.email, event.target.value);
+    } else {
+      fetchNotificacionesId(trabajador?.user_id, event.target.value);
+    }
+  };
+
+  const handleTodayClick = () => {
+    const today = new Date().toISOString().split('T')[0];
+    setDate(today);
+    if (tabValue === 0) {
+      fetchNotificaciones(trabajador?.email, today);
+    } else {
+      fetchNotificacionesId(trabajador?.user_id, today);
+    }
   };
 
   const handleChange = (e) => {
@@ -250,30 +272,74 @@ function Notificar() {
           </Grid>
           <Grid item xs={12} md={8} lg={6}>
             <Card>
-            <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#C3ED09' }}>
-                                <SoftTypography variant="h4" fontWeight="bold" color='white' gutterBottom>
-                                {tabValue === 0 ? "Notificaciones Recibidas" : "Notificaciones Enviadas"}
-                                </SoftTypography>
-                                    <Refresh  onClick={tabValue === 0 ? handleReloadReceived : handleReloadSent}/>
-                            </SoftBox>
+              <SoftBox display="flex" justifyContent="space-between" alignItems="center" pt={3} px={2} sx={{ backgroundColor: '#C3ED09' }}>
+                <SoftTypography variant="h4" fontWeight="bold" color='white' gutterBottom>
+                  {tabValue === 0 ? "Notificaciones Recibidas" : "Notificaciones Enviadas"}
+                </SoftTypography>
+                <Refresh onClick={tabValue === 0 ? handleReloadReceived : handleReloadSent} />
+              </SoftBox>
               <SoftBox p={3}>
-                
                 {tabValue === 0 ? (
-                  <NotificacionesRecibidas
-                    notificaciones={notificacionesRecibidas}
-                    loading={loadingNotificacionesRecibidas || loadingTrabajador}
-                    error={errorNotificacionesRecibidas || errorTrabajador}
-                    onRefresh={handleReloadReceived}
-                  />
+                  <>
+                    <SoftBox display="flex" alignItems="center" mb={2}>
+                      <SoftInput
+                        type="date"
+                        value={date}
+                        onChange={handleDateChange}
+                        label="Filtrar por fecha"
+                        InputLabelProps={{
+                          shrink: true,
+                        }}
+                      />
+                      <SoftButton onClick={handleTodayClick} color='green' ml={2} style={{ margin: '8px 16px' }}>
+                        Hoy
+                      </SoftButton>
+                    </SoftBox>
+                    {loadingNotificacionesRecibidas ? (
+                      <CircularProgress />
+                    ) : errorNotificacionesRecibidas ? (
+                      <SoftTypography variant="h6" color="error">
+                        Error al cargar las notificaciones recibidas.
+                      </SoftTypography>
+                    ) : (
+                      <NotificacionesRecibidas
+                        notificaciones={notificacionesRecibidas}
+                        loading={loadingNotificacionesRecibidas}
+                        error={errorNotificacionesRecibidas}
+                      />
+                    )}
+                  </>
                 ) : (
-                  <NotificacionesEnviadas
-                    notificaciones={notificacionesEnviadas}
-                    loading={loadingNotificacionesEnviadas}
-                    error={errorNotificacionesEnviadas}
-                    onRefresh={handleReloadSent}
-                  />
+                  <>
+                    <SoftBox display="flex" alignItems="center" mb={2}>
+                      <SoftInput
+                        type="date"
+                        value={date}
+                        onChange={handleDateChange}
+                        label="Filtrar por fecha"
+                        InputLabelProps={{
+                          shrink: true,
+                        }}
+                      />
+                      <SoftButton onClick={handleTodayClick} color='green' ml={2} style={{ margin: '8px 16px' }}>
+                        Hoy
+                      </SoftButton>
+                    </SoftBox>
+                    {loadingNotificacionesEnviadas ? (
+                      <CircularProgress />
+                    ) : errorNotificacionesEnviadas ? (
+                      <SoftTypography variant="h6" color="error">
+                        Error al cargar las notificaciones enviadas.
+                      </SoftTypography>
+                    ) : (
+                      <NotificacionesEnviadas
+                        notificaciones={notificacionesEnviadas}
+                        loading={loadingNotificacionesEnviadas}
+                        error={errorNotificacionesEnviadas}
+                      />
+                    )}
+                  </>
                 )}
-
               </SoftBox>
             </Card>
           </Grid>
