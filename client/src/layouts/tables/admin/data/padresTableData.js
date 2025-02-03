@@ -97,7 +97,7 @@ const padresTableData = (padres, onEdit, onDelete, onNombreClick) => {
       headerName: "Teléfono",
       flex: 2,
       renderCell: (params) => (
-        <SoftTypography variant="caption" color="text" fontWeight="medium">
+        <SoftTypography variant="caption" color="text" fontWeight="medium" onClick={() => onNombreClick(params.row.id)} style={{cursor: 'pointer'}}>
           {params.value}
         </SoftTypography>
       ),
@@ -107,7 +107,7 @@ const padresTableData = (padres, onEdit, onDelete, onNombreClick) => {
       headerName: "Email",
       flex: 2,
       renderCell: (params) => (
-        <SoftTypography variant="caption" color="secondary" fontWeight="medium">
+        <SoftTypography variant="caption" color="secondary" fontWeight="medium" onClick={() => onNombreClick(params.row.id)} style={{cursor: 'pointer'}}>
           {params.value}
         </SoftTypography>
       ),

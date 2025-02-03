@@ -27,6 +27,7 @@ import { useFetchPadres } from 'hooks/padres/usePadres';
 import Header from "components/header";
 import curved14 from "assets/images/curved-images/curved0.jpg";
 import DisableTools from "components/DisableTools";
+import useDeleteConfirmation from "hooks/useDeleteConfirmation"; // Importar el hook personalizado
 
 function TablesAdmin() {
   // Estados
@@ -48,6 +49,8 @@ function TablesAdmin() {
   // Estado para los campistas del padre seleccionado
   const [campistasPadre, setCampistasPadre] = useState([]);
   const { campistas: campistasByPadre, loading: loadingCampistasByPadre, error: errorCampistasByPadre, fetchCampistas: fetchCampistasByPadre } = useCampistasByPadre(selectedPadre?.id);
+
+  const { showDeleteToast } = useDeleteConfirmation(); // Usar el hook personalizado
 
   useEffect(() => {
     if (!loadingPadres && !errorPadres) {
@@ -72,20 +75,20 @@ function TablesAdmin() {
   }, [campistasByPadre, loadingCampistasByPadre, errorCampistasByPadre]);
 
   const handleDeletePadre = async (id) => {
-    if (window.confirm("¿Estás seguro de que deseas eliminar este Padre?")) {
+    showDeleteToast(id, async (id) => {
       try {
         await deletePadre(id);
         setRowsDataPadre((prevRows) => prevRows.filter(row => row.id !== id));
         toast.success("Padre eliminado exitosamente!");
-        clearCache(); // Clear cache after delete
+        fetchPadres(); // Recargar solo la tabla de padres
       } catch (error) {
         toast.error("Error al eliminar el Padre. Intenta de nuevo.");
       }
-    }
+    }, "¿Estás seguro de que deseas eliminar este Padre?");
   };
 
   const handleDeleteCampista = async (id) => {
-    if (window.confirm("¿Estás seguro de que deseas eliminar este campista?")) {
+    showDeleteToast(id, async (id) => {
       try {
         await deleteCampista(id);
         setCampistasPadre((prevRows) => prevRows.filter(row => row.id !== id));
@@ -93,7 +96,7 @@ function TablesAdmin() {
       } catch (error) {
         toast.error("Error al eliminar el campista. Intenta de nuevo.");
       }
-    }
+    }, "¿Estás seguro de que deseas eliminar este campista?");
   };
 
   const handleEditCampista = (campista) => {
@@ -129,7 +132,7 @@ function TablesAdmin() {
         toast.success("Padre actualizado exitosamente!");
         setOpenDialogPadre(false);
         setSelectedPadre(null);
-        clearCache(); // Clear cache after update
+        fetchPadres(); // Recargar solo la tabla de padres
       } catch (error) {
         toast.error(error.error || "Error al actualizar el padre. Intenta de nuevo.");
       }
@@ -140,7 +143,7 @@ function TablesAdmin() {
         toast.success("Padre agregado exitosamente!");
         setOpenDialogPadre(false);
         setSelectedPadre(null);
-        clearCache(); // Clear cache after insert
+        fetchPadres(); // Recargar solo la tabla de padres
       } catch (error) {
         toast.error(error.error || "Error al agregar el padre. Intenta de nuevo.");
       }
@@ -172,9 +175,9 @@ function TablesAdmin() {
   };
 
   const handleRefresh = () => {
-    clearCache(); // Clear cache on refresh
-    fetchPadres();
+    fetchPadres(); // Recargar solo la tabla de padres
   };
+
   const handleRefreshCampista = () => {
     fetchCampistasByPadre(); // Actualizar la tabla de campistas del padre seleccionado
   };
@@ -218,9 +221,7 @@ function TablesAdmin() {
     setSelectedPadre(padres.find(padre => padre.id === id));
   };
 
-  if (loadingPadres) {
-    return <SoftTypography variant="h6">Cargando...</SoftTypography>;
-  }
+  
 
   if (errorPadres) {
     return <SoftTypography variant="h6" color="error">Error: {errorPadres.message}</SoftTypography>;
