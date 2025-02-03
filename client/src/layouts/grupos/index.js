@@ -16,6 +16,7 @@ import ActividadTable from "layouts/grupos/components/ActividadTable";
 import { useFetchCampistasGrupo } from "hooks/campistas/useCampista";
 import Header from "components/header/index";
 import DisableTools from "components/DisableTools";
+import { toast, ToastContainer } from "react-toastify"; // Ensure only toast is imported
 
 function Grupos() {
   const [enableCheckboxes, setEnableCheckboxes] = useState(false);
@@ -72,6 +73,7 @@ function Grupos() {
           />
         </SoftBox>
       </SoftBox>
+      <ToastContainer autoClose={3000} /> 
       <Footer />
     </DashboardLayout>
   );

@@ -112,7 +112,7 @@ function GrupoTable({ onEnableCheckboxes, setGrupoId, setFilterByNull, setSelect
 
   return (
     <Card sx={{ height: "100%" }}>
-      <ToastContainer autoClose={3000} /> {/* Configura el auto-cierre a 3 segundos */}
+      {/* Configura el auto-cierre a 3 segundos */}
       <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={1.5} sx={{ backgroundColor: '#255632' }}>
         <SoftTypography variant="h4" fontWeight="bold" gutterBottom color="white">Grupos</SoftTypography>
         <SoftBox display="flex" alignItems="center">
