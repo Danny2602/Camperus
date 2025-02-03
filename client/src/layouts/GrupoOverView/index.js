@@ -7,7 +7,7 @@ import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftButton from "components/SoftButton";
 import { Card, Button, TextField } from "@mui/material";
-
+import { ToastContainer } from "react-toastify";
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
 import DashboardNavbar from "components/Navbars/DashboardNavbar";
 import Footer from "examples/Footer";
@@ -103,7 +103,7 @@ function GrupoOverView() {
   }
 
   // Obtener los datos de la tabla de campistas
-  const { columns: campistaColumns, rows: campistaRows } = campistaTableData(campistas);
+  const { columns: campistaColumns, rows: campistaRows } = campistaTableData(campistas, grupo.trabajadorEmail);
   // Obtener los datos de la tabla de actividades
   const { columns: actividadColumns, rows: actividadRows } = actividadesTableData(filteredActividades);
 
@@ -199,6 +199,7 @@ function GrupoOverView() {
           </Card>
         </SoftBox>
       </SoftBox>
+      <ToastContainer />
       <Footer />
     </DashboardLayout>
   );

@@ -13,7 +13,6 @@ import { useFetchTrabajadorId } from "hooks/trabajadores/useTrabajador"; // Impo
 import { useInsertNotificaciones } from "hooks/Notificaciones/useInsertNotificaciones"; // Importar el hook para insertar notificaciones
 import { ToastContainer, toast } from "react-toastify"; // Importar el componente de toaster
 import "react-toastify/dist/ReactToastify.css"; // Importar los estilos del toaster
-import ReportarMalaConducta from "layouts/messages/components/conducta";
 import ReportarFaltaDeSuministros from "layouts/messages/components/suministros";
 import ReportarReparaciones from "layouts/messages/components/reparaciones";
 import NotificacionesRecibidas from "layouts/messages/components/notificacionesRecibidas"; // Importar el nuevo componente
@@ -96,10 +95,7 @@ function Notificar() {
     let destinatario = "";
     let descripcion = "";
 
-    if (asunto === "reportar mala conducta") {
-      destinatario = "";
-      descripcion = "";
-    } else if (asunto === "reportar falta de suministros") {
+    if (asunto === "reportar falta de suministros") {
       destinatario = null;
       descripcion = "";
     } else if (asunto === "reportar reparaciones") {
@@ -164,11 +160,6 @@ function Notificar() {
       return;
     }
 
-    if (formData.asunto === "reportar mala conducta" && (!formData.campista || !formData.descripcion || !formData.destinatario)) {
-      toast.error("Por favor, completa todos los campos para reportar mala conducta.");
-      return;
-    }
-
     if (formData.asunto === "reportar falta de suministros" && formData.suministros.some(s => !s)) {
       toast.error("Por favor, completa todos los campos de suministros.");
       return;
@@ -181,7 +172,7 @@ function Notificar() {
 
     // Preparar los datos para el envío
     const dataToSend = {
-      destinatario: formData.asunto === "reportar mala conducta" ? formData.destinatario : null,
+      destinatario: formData.asunto === "reportar falta de suministros" ? formData.destinatario : null,
       asunto: formData.asunto,
       descripcion: formData.asunto === "reportar falta de suministros" ? formData.suministros.join(", ") : formData.descripcion,
       enviado_por: trabajador?.email, // Usar el email del trabajador
@@ -229,7 +220,6 @@ function Notificar() {
                       value={formData.asunto}
                       onChange={handleAsuntoChange}
                       options={[
-                        { value: "reportar mala conducta", label: "Reportar mala conducta" },
                         { value: "reportar falta de suministros", label: "Reportar falta de suministros" },
                         { value: "reportar reparaciones", label: "Reportar reparaciones" },
                       ]}
@@ -237,15 +227,6 @@ function Notificar() {
                       required
                     />
                   </SoftBox>
-                  {formData.asunto === "reportar mala conducta" && (
-                    <ReportarMalaConducta
-                      campistas={campistas || []}
-                      value={formData.campista}
-                      onChange={handleChange}
-                      onEmailChange={handleEmailChange}
-                      onDescripcionChange={handleDescripcionChange}
-                    />
-                  )}
                   {formData.asunto === "reportar falta de suministros" && (
                     <ReportarFaltaDeSuministros
                       suministros={formData.suministros}
