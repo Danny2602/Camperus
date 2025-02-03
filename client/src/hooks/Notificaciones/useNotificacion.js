@@ -1,62 +1,93 @@
 import { useState, useEffect, useCallback } from "react";
 import { getNotificacionesByEmail, getNotificacionesById } from "api/Notificacion/notificacionApi"; // Importa la función getNotificacionesByEmail
 
-const useFetchNotificaciones = (email) => {
+const useFetchNotificaciones = (email, date = null) => {
   const [notificaciones, setNotificaciones] = useState([]); // Estado para almacenar las notificaciones
   const [loading, setLoading] = useState(true); // Estado para manejar el estado de carga
   const [error, setError] = useState(null); // Estado para manejar errores
+  const [cache, setCache] = useState({}); // Estado para manejar el caché
 
   // Función para obtener las notificaciones por email
   const fetchNotificaciones = useCallback(async () => {
     setLoading(true);
-    try {
-      const data = await getNotificacionesByEmail(email); // Llama a la API para obtener las notificaciones
-      setNotificaciones(data); // Actualiza el estado con las notificaciones obtenidas
-    } catch (error) {
-      setError(error); // Maneja el error
-    } finally {
-      setLoading(false); // Finaliza la carga
+    const cacheKey = `${email}-${date || 'None'}`;
+    if (cache[cacheKey]) {
+      setNotificaciones(cache[cacheKey]);
+      setLoading(false);
+    } else {
+      try {
+        const data = await getNotificacionesByEmail(email, date); // Llama a la API para obtener las notificaciones
+        setNotificaciones(data); // Actualiza el estado con las notificaciones obtenidas
+        setCache((prevCache) => ({
+          ...prevCache,
+          [cacheKey]: data,
+        }));
+      } catch (error) {
+        setError(error); // Maneja el error
+      } finally {
+        setLoading(false); // Finaliza la carga
+      }
     }
-  }, [email]);
+  }, [email, date, cache]);
 
   // Efecto para cargar las notificaciones al montar el componente
   useEffect(() => {
     if (email) {
       fetchNotificaciones();
     }
-  }, [email, fetchNotificaciones]);
+  }, [email, date, fetchNotificaciones]);
 
-  // Retorna las notificaciones, el estado de carga, el error y la función para recargar las notificaciones
-  return { notificaciones, loading, error, fetchNotificaciones };
+  // Función para borrar el caché
+  const clearCache = useCallback(() => {
+    setCache({});
+  }, []);
+
+  // Retorna las notificaciones, el estado de carga, el error, la función para recargar las notificaciones y la función para borrar el caché
+  return { notificaciones, loading, error, fetchNotificaciones, clearCache };
 };
-
-const useFetchNotificacionesId = (id) => {
+const useFetchNotificacionesId = (id, date = null) => {
   const [notificaciones, setNotificaciones] = useState([]); // Estado para almacenar las notificaciones
   const [loading, setLoading] = useState(true); // Estado para manejar el estado de carga
   const [error, setError] = useState(null); // Estado para manejar errores
+  const [cache, setCache] = useState({}); // Estado para manejar el caché
 
-  // Función para obtener las notificaciones por email
+  // Función para obtener las notificaciones por ID
   const fetchNotificacionesId = useCallback(async () => {
     setLoading(true);
-    try {
-      const data = await getNotificacionesById(id); // Llama a la API para obtener las notificaciones
-      setNotificaciones(data); // Actualiza el estado con las notificaciones obtenidas
-    } catch (error) {
-      setError(error); // Maneja el error
-    } finally {
-      setLoading(false); // Finaliza la carga
+    const cacheKey = `${id}-${date || 'None'}`;
+    if (cache[cacheKey]) {
+      setNotificaciones(cache[cacheKey]);
+      setLoading(false);
+    } else {
+      try {
+        const data = await getNotificacionesById(id, date); // Llama a la API para obtener las notificaciones
+        setNotificaciones(data); // Actualiza el estado con las notificaciones obtenidas
+        setCache((prevCache) => ({
+          ...prevCache,
+          [cacheKey]: data,
+        }));
+      } catch (error) {
+        setError(error); // Maneja el error
+      } finally {
+        setLoading(false); // Finaliza la carga
+      }
     }
-  }, [id]);
+  }, [id, date, cache]);
 
   // Efecto para cargar las notificaciones al montar el componente
   useEffect(() => {
     if (id) {
       fetchNotificacionesId();
     }
-  }, [id, fetchNotificacionesId]);
+  }, [id, date, fetchNotificacionesId]);
 
-  // Retorna las notificaciones, el estado de carga, el error y la función para recargar las notificaciones
-  return { notificaciones, loading, error, fetchNotificacionesId };
+  // Función para borrar el caché
+  const clearCache = useCallback(() => {
+    setCache({});
+  }, []);
+
+  // Retorna las notificaciones, el estado de carga, el error, la función para recargar las notificaciones y la función para borrar el caché
+  return { notificaciones, loading, error, fetchNotificacionesId, clearCache };
 };
 
 export { useFetchNotificaciones, useFetchNotificacionesId };

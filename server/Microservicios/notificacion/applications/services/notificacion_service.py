@@ -10,8 +10,8 @@ class NotificacionService:
         self.notificacion_repository = notificacion_repository
         self.user_repository=user_repository
     
-    def get_all_notificaciones(self):
-        return self.notificacion_repository.get_all()
+    def get_all_notificaciones(self,date=None):
+        return self.notificacion_repository.get_all(date)
     
     def create_notificacion(self, destinatario, asunto, descripcion, enviado_por):
         if destinatario is None:
@@ -23,28 +23,30 @@ class NotificacionService:
         return notificacion
     
     
-    def get_id_notificacion(self, email):
-        notificaciones = self.notificacion_repository.get_by_email(email)
+    def get_id_notificacion(self, email,date=None):
+        notificaciones = self.notificacion_repository.get_by_email(email,date)
         result = []
         for notificacion in notificaciones:
-            if notificacion.enviado_por =='camperus@gmail.com':
-                user = self.user_repository.get_user(notificacion.enviado_por)
+            if notificacion.enviado_por:
+                user = self.user_repository.get_id(notificacion.enviado_por.id)
+                enviado_por_email = user.email if user else 'desconocido'
             else:
-                user = type('User', (object,), {'email': 'camperus@gmail.com'})()  
-            if user:
-                result.append({
-                    "id": notificacion.id,
-                    "destinatario": notificacion.destinatario,
-                    "asunto": notificacion.asunto,
-                    "descripcion": notificacion.descripcion,
-                    "fecha": notificacion.fecha,
-                    "enviado_por": user.email
-                })
-        return result[::-1]  
+                enviado_por_email = 'camperus@gmail.com'
+            
+            result.append({
+                "id": notificacion.id,
+                "destinatario": notificacion.destinatario,
+                "asunto": notificacion.asunto,
+                "descripcion": notificacion.descripcion,
+                "fecha": notificacion.fecha,
+                "hora": notificacion.hora_creacion,
+                "enviado_por": enviado_por_email
+            })
+        return result[::-1]
     
-    def get_by_enviado_por(self, id):
+    def get_by_enviado_por(self, id,date=None):
         if id is None:
-            notificaciones = self.notificacion_repository.get_by_enviado_null()
+            notificaciones = self.notificacion_repository.get_by_enviado_null(date)
         else:
         
             notificaciones = self.notificacion_repository.get_by_enviado_por(id)
@@ -55,7 +57,9 @@ class NotificacionService:
                 "destinatario": notificacion.destinatario,
                 "asunto": notificacion.asunto,
                 "descripcion": notificacion.descripcion,
+                "hora": notificacion.hora_creacion,
                 "fecha": notificacion.fecha
+
             })
         return result[::-1]
 

@@ -7,3 +7,4 @@ class notificaciondb(models.Model):
     descripcion=models.TextField()
     fecha=models.DateField()
     enviado_por = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,null=True,blank=True)
+    hora_creacion = models.TimeField(auto_now_add=True)  # Campo para almacenar la hora de creación

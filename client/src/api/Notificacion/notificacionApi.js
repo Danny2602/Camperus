@@ -12,22 +12,30 @@ const postNotificacion = async (NotificacionData) => {
         throw error.response?.data || 'Error al enviar'; // Manejo de errores
     }
 };
-const getNotificacionesByEmail = async (notificacionesEmail) => {
+const getNotificacionesByEmail = async (notificacionesEmail, date = null) => {
     try {
-        const response = await axiosInstance.get(API_URL + `${notificacionesEmail}/`); // Llama al endpoint con método GET
-        return response.data; // Devuelve la lista de campistas
+        const response = await axiosInstance.get(API_URL + `${notificacionesEmail}/`, {
+            params: {
+                date: date || 'None'
+            }
+        }); // Llama al endpoint con método GET
+        return response.data; // Devuelve la lista de notificaciones
     } catch (error) {
-        console.error('Error al obtener el Notificaciones:', error);
-        throw error.response?.data || 'Error al obtener el Notificaciones'; // Manejo de errores
+        console.error('Error al obtener las notificaciones:', error);
+        throw error.response?.data || 'Error al obtener las notificaciones'; // Manejo de errores
     }
 };
-const getNotificacionesById = async (notificacionesId) => {
+const getNotificacionesById = async (notificacionesId, date = null) => {
     try {
-        const response = await axiosInstance.get(API_URL + `enviado/${notificacionesId}/`); // Llama al endpoint con método GET
-        return response.data; // Devuelve la lista de campistas
+        const response = await axiosInstance.get(API_URL + `enviado/${notificacionesId}/`, {
+            params: {
+                date: date || 'None' 
+            }
+        }); // Llama al endpoint con método GET
+        return response.data; // Devuelve la lista de notificaciones
     } catch (error) {
-        console.error('Error al obtener el Notificaciones:', error);
-        throw error.response?.data || 'Error al obtener el Notificaciones'; // Manejo de errores
+        console.error('Error al obtener las notificaciones:', error);
+        throw error.response?.data || 'Error al obtener las notificaciones'; // Manejo de errores
     }
 };
 

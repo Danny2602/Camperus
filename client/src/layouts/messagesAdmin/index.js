@@ -15,25 +15,47 @@ import { ToastContainer } from 'react-toastify';
 import "react-toastify/dist/ReactToastify.css";
 import { Refresh } from "@mui/icons-material";
 import DisableTools from "components/DisableTools";
+import SoftInput from "components/SoftInput";
 
 function NotificacionesAdmin() {
   const [tabValue, setTabValue] = useState(0);
+  const [date, setDate] = useState(new Date().toISOString().split('T')[0]); // Estado para la fecha del filtro
 
   // Usar el hook para obtener las notificaciones por email
-  const { notificaciones: notificacionesRecibidas, loading: loadingNotificacionesRecibidas, error: errorNotificacionesRecibidas, fetchNotificaciones } = useFetchNotificaciones('camperus@gmail.com');
+  const { notificaciones: notificacionesRecibidas, loading: loadingNotificacionesRecibidas, error: errorNotificacionesRecibidas, fetchNotificaciones, clearCache: clearCacheRecibidas } = useFetchNotificaciones('camperus@gmail.com', date);
 
   // Usar el hook para obtener las notificaciones enviadas por id
-  const { notificaciones: notificacionesEnviadas, loading: loadingNotificacionesEnviadas, error: errorNotificacionesEnviadas,fetchNotificacionesId } = useFetchNotificacionesId('null'); // Pasar reloadSent como dependencia
-
+  const { notificaciones: notificacionesEnviadas, loading: loadingNotificacionesEnviadas, error: errorNotificacionesEnviadas, fetchNotificacionesId, clearCache: clearCacheEnviadas } = useFetchNotificacionesId('null', date); // Pasar reloadSent como dependencia
 
   const handleSetTabValue = (event, newValue) => setTabValue(newValue);
 
   const handleReloadReceived = () => {
-    fetchNotificaciones('camperus@gmail.com');
+    clearCacheRecibidas(); // Borrar el caché
+    fetchNotificaciones('camperus@gmail.com', date);
   };
 
   const handleReloadSent = () => {
-    fetchNotificacionesId('null');
+    clearCacheEnviadas(); // Borrar el caché
+    fetchNotificacionesId('null', date);
+  };
+
+  const handleDateChange = (event) => {
+    setDate(event.target.value);
+    if (tabValue === 0) {
+      fetchNotificaciones('camperus@gmail.com', event.target.value);
+    } else {
+      fetchNotificacionesId('null', event.target.value);
+    }
+  };
+
+  const handleTodayClick = () => {
+    const today = new Date().toISOString().split('T')[0];
+    setDate(today);
+    if (tabValue === 0) {
+      fetchNotificaciones('camperus@gmail.com', today);
+    } else {
+      fetchNotificacionesId('null', today);
+    }
   };
 
   return (
@@ -52,35 +74,74 @@ function NotificacionesAdmin() {
                   <SoftTypography variant="h4" fontWeight="bold" color='white' gutterBottom>
                     {tabValue === 0 ? "Notificaciones Recibidas" : "Notificaciones Enviadas"}
                   </SoftTypography>
-                  <Refresh  onClick={tabValue === 0 ? handleReloadReceived : handleReloadSent}/>
+                  <Refresh onClick={tabValue === 0 ? handleReloadReceived : handleReloadSent} />
                 </SoftBox>
               <SoftBox p={3}>
-              
-                {loadingNotificacionesRecibidas ? (
-                  <CircularProgress />
-                ) : errorNotificacionesRecibidas ? (
-                  <SoftTypography variant="h6" color="error">
-                    Error al cargar las notificaciones recibidas.
-                  </SoftTypography>
+                {tabValue === 0 ? (
+                  <>
+                    <SoftBox display="flex" alignItems="center" mb={2}>
+                      <SoftInput
+                        type="date"
+                        value={date}
+                        onChange={handleDateChange}
+                        label="Filtrar por fecha"
+                        InputLabelProps={{
+                          shrink: true,
+                        }}
+                      />
+                      <SoftButton onClick={handleTodayClick} color='green' ml={2} style={{ margin: '8px 16px' }}>
+                        Hoy
+                      </SoftButton>
+                    </SoftBox>
+                    {loadingNotificacionesRecibidas ? (
+                      <CircularProgress />
+                    ) : errorNotificacionesRecibidas ? (
+                      <SoftTypography variant="h6" color="error">
+                        Error al cargar las notificaciones recibidas.
+                      </SoftTypography>
+                    ) : (
+                      <NotificacionesRecibidas
+                        notificaciones={notificacionesRecibidas}
+                        loading={loadingNotificacionesRecibidas}
+                        error={errorNotificacionesRecibidas}
+                      />
+                    )}
+                  </>
                 ) : (
-                  tabValue === 0 ? (
-                    <NotificacionesRecibidas
-                      notificaciones={notificacionesRecibidas}
-                      loading={loadingNotificacionesRecibidas}
-                      error={errorNotificacionesRecibidas}
-                    />
-                  ) : (
-                    <NotificacionesEnviadas
-                      notificaciones={notificacionesEnviadas}
-                      loading={loadingNotificacionesEnviadas}
-                      error={errorNotificacionesEnviadas}
-                    />
-                  )
+                  <>
+                    <SoftBox display="flex" alignItems="center" mb={2}>
+                      <SoftInput
+                        type="date"
+                        value={date}
+                        onChange={handleDateChange}
+                        label="Filtrar por fecha"
+                        InputLabelProps={{
+                          shrink: true,
+                        }}
+                      />
+                      <SoftButton onClick={handleTodayClick} color='green' ml={2} style={{ margin: '8px 16px' }}>
+                        Hoy
+                      </SoftButton>
+                    </SoftBox>
+                    {loadingNotificacionesEnviadas ? (
+                      <CircularProgress />
+                    ) : errorNotificacionesEnviadas ? (
+                      <SoftTypography variant="h6" color="error">
+                        Error al cargar las notificaciones enviadas.
+                      </SoftTypography>
+                    ) : (
+                      <NotificacionesEnviadas
+                        notificaciones={notificacionesEnviadas}
+                        loading={loadingNotificacionesEnviadas}
+                        error={errorNotificacionesEnviadas}
+                      />
+                    )}
+                  </>
                 )}
               </SoftBox>
             </Card>
           </Grid>
-          <ToastContainer/>
+          <ToastContainer />
         </Grid>
       </SoftBox>
       <Footer />

@@ -6,6 +6,7 @@ from Microservicios.notificacion.applications.services.notificacion_service impo
 from Microservicios.notificacion.infrastructure.serializers import NotificacionSerializer
 from Microservicios.notificacion.infrastructure.repositories.notificacion_adapter import NotificacionAdapter
 from auth.infrastructure.repositories.user_adapter import UserAdapter
+from datetime import date
 
 class NotificacionView(generics.ListAPIView):
     serializer_class = NotificacionSerializer
@@ -31,9 +32,12 @@ class NotificacionView(generics.ListAPIView):
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
     def get(self, request, email=None,id=None, **kwargs):
+        date_param = request.query_params.get('date')
+        if not date_param or date_param.lower() == 'none':
+            date_param = date.today().strftime('%Y-%m-%d')
         if email:
             try:
-                notificaciones = self.notificacion_service.get_id_notificacion(email)
+                notificaciones = self.notificacion_service.get_id_notificacion(email,date_param)
                 return Response(notificaciones, status=status.HTTP_200_OK)
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
@@ -41,14 +45,14 @@ class NotificacionView(generics.ListAPIView):
             if id == "null":
                 id = None
             try:
-                notificaciones = self.notificacion_service.get_by_enviado_por(id)
+                notificaciones = self.notificacion_service.get_by_enviado_por(id,date_param)
                 return Response(notificaciones, status=status.HTTP_200_OK)
             except ValueError as e:
                 return Response({"error": str(e)}, status=status.HTTP_404_NOT_FOUND)
         else:
-            notificaciones = self.get_queryset()
-            serializer = self.serializer_class(notificaciones, many=True)
-            return Response(serializer.data, status=status.HTTP_200_OK)
+            date_param  = request.query_params.get('date')
+            notificaciones = self.notificacion_service.get_all_notificaciones(date_param)
+            return Response(notificaciones, status=status.HTTP_200_OK)
     
 
     def delete(self, request, id=None, **kwargs):

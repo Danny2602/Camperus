@@ -25,26 +25,30 @@ function NotificacionesRecibidas({ notificaciones, loading, error }) {
       }}
     >
       <Grid container spacing={2}>
-        {notificaciones.map((notificacion) => (
-          <Grid item xs={12} key={notificacion.id}>
-            <Card>
-              <CardContent>
-                <Typography variant="h6" component="div">
-                  Enviado por: {notificacion.enviado_por}
-                </Typography>
-                <Typography variant="h6" color="text.secondary">
-                  Asunto: {notificacion.asunto}
-                </Typography>
-                <Typography variant="body2">
-                  Descripción: {notificacion.descripcion}
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
-                  Fecha: {notificacion.fecha}
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-        ))}
+        {notificaciones.map((notificacion) => {
+          // Extraer solo la parte de hora y minutos
+          const hora = notificacion.hora.split('.')[0].slice(0, 5);
+          return (
+            <Grid item xs={12} key={notificacion.id}>
+              <Card>
+                <CardContent>
+                  <Typography variant="h6" component="div">
+                    Enviado por: {notificacion.enviado_por}
+                  </Typography>
+                  <Typography variant="h6" color="text.secondary">
+                    Asunto: {notificacion.asunto}
+                  </Typography>
+                  <Typography variant="body2">
+                    Descripción: {notificacion.descripcion}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    Fecha: {notificacion.fecha} {hora}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          );
+        })}
       </Grid>
     </SoftBox>
   );
@@ -58,6 +62,7 @@ NotificacionesRecibidas.propTypes = {
       asunto: PropTypes.string.isRequired,
       descripcion: PropTypes.string.isRequired,
       fecha: PropTypes.string.isRequired,
+      hora: PropTypes.string.isRequired,
     })
   ).isRequired,
   loading: PropTypes.bool.isRequired,
