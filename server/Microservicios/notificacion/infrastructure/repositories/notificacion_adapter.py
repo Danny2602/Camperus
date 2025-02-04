@@ -5,10 +5,10 @@ from Microservicios.notificacion.infrastructure.serializers import NotificacionS
 from datetime import date
 
 class NotificacionAdapter(NotificacionPort):
-    def get_all(self,date=None):
-        if date is None:
-            date = date.today()  
-        notificaciones = notificaciondb.objects.filter(fecha=date)
+    def get_all(self, filter_date=None):
+        if filter_date is None:
+            filter_date = date.today()
+        notificaciones = notificaciondb.objects.filter(fecha=filter_date)
         serializer = NotificacionSerializer(notificaciones, many=True)
         return serializer.data
 
@@ -26,14 +26,14 @@ class NotificacionAdapter(NotificacionPort):
         notificacion_db=notificaciondb.objects.get(id=id)
         notificacion_db.delete()
 
-    def get_by_email(self, email, date=None):
-        if date is None:
-            date = date.today()
+    def get_by_email(self, email, filter_date=None):
+        if filter_date is None:
+            filter_date = date.today()
         try:
-            notificaciones = notificaciondb.objects.filter(destinatario=email, fecha=date)
+            notificaciones = notificaciondb.objects.filter(destinatario=email, fecha=filter_date)
             return notificaciones
         except notificaciondb.DoesNotExist:
-            raise ValueError(f"No hay notificaciones para el destinatario {email} en la fecha {date}")
+            raise ValueError(f"No hay notificaciones para el destinatario {email} en la fecha {filter_date}")
 
         
     def get_by_enviado_por(self, id):
@@ -42,15 +42,14 @@ class NotificacionAdapter(NotificacionPort):
         except notificaciondb.DoesNotExist:
             raise ValueError(f"Notificacion con id {id} no existe.")
     
-    def get_by_enviado_null(self, date=None):
-        if date is None:
-            date = date.today()
+    def get_by_enviado_null(self, filter_date=None):
+        if filter_date is None:
+            filter_date = date.today()
         try:
-            notificaciones = notificaciondb.objects.filter(enviado_por__isnull=True, fecha=date)
-
-            return  notificaciones
+            notificaciones = notificaciondb.objects.filter(enviado_por__isnull=True, fecha=filter_date)
+            return notificaciones
         except notificaciondb.DoesNotExist:
-            raise ValueError("No hay notificaciones con enviadas")
+            raise ValueError("No hay notificaciones enviadas")
 
     def update(self, notificacion):
         notificacion_id=notificaciondb.objects.get(id=notificacion.id)
