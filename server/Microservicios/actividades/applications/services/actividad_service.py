@@ -19,7 +19,9 @@ class ActividadService:
         return self.actividad_repository.get_id(id)
 
     def get_actividad_grupo(self, id):
-        return self.actividad_repository.get_by_grupo_id(id)
+        actividades = self.actividad_repository.get_by_grupo_id(id)
+        actividades_ordenadas = sorted(actividades, key=lambda x: (x.fecha, x.hora))
+        return actividades_ordenadas
 
     def delete_id_actividad(self, id):
         if not self.actividad_repository.get_id(id):

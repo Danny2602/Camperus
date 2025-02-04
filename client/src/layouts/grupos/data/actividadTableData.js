@@ -9,12 +9,26 @@ import DeleteIcon from "@mui/icons-material/Delete";
 const ActividadTableData = (actividades, handleEditButtonClick, handleDeleteButtonClick) => {
   const rows = actividades.map(actividad => {
     const { id, nombre, fecha, hora, lugar, descripcion } = actividad;
+    const date = new Date(fecha + 'T00:00:00'); // Asegurarse de que la fecha se interprete correctamente
+    const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+    // Obtener el día de la semana correcto según la zona horaria del navegador
+    const diaSemana = date.toLocaleDateString('es-ES', { weekday: 'long' });
+
+    // Formatear la hora a AM/PM
+    const [hour, minute, second] = hora.split(':');
+    const hourInt = parseInt(hour, 10);
+    const ampm = hourInt >= 12 ? 'PM' : 'AM';
+    const formattedHour = hourInt % 12 || 12; // Convertir 0 a 12 para formato 12 horas
+    const formattedTime = `${formattedHour}:${minute} ${ampm}`;
 
     return {
       id: id,
       nombre: nombre,
       fecha: fecha,
-      hora: hora,
+      mes: meses[date.getMonth()],
+      diaSemana: diaSemana.charAt(0).toUpperCase() + diaSemana.slice(1), // Capitalizar el primer carácter
+      hora: formattedTime,
       lugar: lugar,
       descripcion: descripcion,
     };
@@ -32,6 +46,16 @@ const ActividadTableData = (actividades, handleEditButtonClick, handleDeleteButt
       </SoftTypography>
     )},
     { field: "fecha", headerName: "Fecha", flex: 1, renderCell: (params) => (
+      <SoftTypography variant="caption" color="secondary" fontWeight="medium">
+        {params.value}
+      </SoftTypography>
+    )},
+    { field: "mes", headerName: "Mes", flex: 1, renderCell: (params) => (
+      <SoftTypography variant="caption" color="secondary" fontWeight="medium">
+        {params.value}
+      </SoftTypography>
+    )},
+    { field: "diaSemana", headerName: "Día de la Semana", flex: 1, renderCell: (params) => (
       <SoftTypography variant="caption" color="secondary" fontWeight="medium">
         {params.value}
       </SoftTypography>
