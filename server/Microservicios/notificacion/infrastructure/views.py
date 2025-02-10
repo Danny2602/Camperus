@@ -10,7 +10,7 @@ from datetime import date
 
 class NotificacionView(generics.ListAPIView):
     serializer_class = NotificacionSerializer
-    permission_classes = [] 
+    permission_classes = [IsAuthenticated] 
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)

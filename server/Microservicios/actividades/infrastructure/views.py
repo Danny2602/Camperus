@@ -11,7 +11,7 @@ from Microservicios.campamento.infrastructure.repositories.grupo_adapter import 
 
 class ActividadView(generics.ListAPIView):
     serializer_class=ActividadSerializer
-    permission_classes = [] 
+    permission_classes = [IsAuthenticated] 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.actividad_service=ActividadService(ActividadAdapter(),GrupoAdapter())

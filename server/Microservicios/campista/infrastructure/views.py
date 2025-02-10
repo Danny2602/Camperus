@@ -19,7 +19,7 @@ class CampistaPagination(PageNumberPagination):
     page_size_query_param = 'page_size'
     max_page_size = 100
 class CampistaView(generics.ListCreateAPIView):
-    permission_classes = [] 
+    permission_classes = [IsAuthenticated] 
 
     serializer_class=CampistaSerializer
     def __init__(self, **kwargs):
@@ -141,7 +141,7 @@ class CampistaView(generics.ListCreateAPIView):
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 class UpdateCampistaGroupView(APIView):
-    permission_classes = [] 
+    permission_classes = [IsAuthenticated] 
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)

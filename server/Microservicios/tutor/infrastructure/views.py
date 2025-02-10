@@ -19,7 +19,7 @@ class PadrePagination(PageNumberPagination):
     max_page_size = 100
 
 class PadreView(generics.ListCreateAPIView):
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticated]
     serializer_class = PadreSerializer
     pagination_class = PadrePagination
     
@@ -109,7 +109,7 @@ class PadreView(generics.ListCreateAPIView):
 
 
 class VerifyPasswordView(APIView):
-    permission_classes = []
+    permission_classes = [IsAuthenticated]
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.padre_service = PadreService(PadreAdapter(), UserService(UserAdapter(), PadreAdapter(), TrabajadorAdapter()))
