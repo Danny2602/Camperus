@@ -8,6 +8,6 @@ class campamentodb(models.Model):
     fecha_fin=models.DateField()
 
 class grupodb(models.Model):
-    nombre=models.CharField(max_length=20)
+    nombre=models.CharField(max_length=50)
     descripcion=models.CharField(max_length=200, blank=True, null=True)
     trabajador = models.ForeignKey(trabajadordb, on_delete=models.CASCADE, null=True, blank=True)

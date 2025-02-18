@@ -75,9 +75,6 @@ function CampistaTable({ enableCheckboxes, setEnableCheckboxes, grupoId, filterB
 
   const { columns, rows } = CampistaTableData(campistas);
 
-  if (loading) {
-    return <SoftTypography variant="h6">Cargando...</SoftTypography>;
-  }
 
   if (error) {
     return <SoftTypography variant="h6" color="error">Error: {error.message}</SoftTypography>;

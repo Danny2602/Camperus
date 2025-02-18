@@ -73,6 +73,7 @@ function ActividadTable({ grupoId, grupoNombre }) {
   };
 
   const handleRefreshActividades = () => {
+    setFechaFiltro(""); // Restablecer el filtro de fecha
     if (grupoId) {
       fetchActividadesByGrupoId(grupoId);
     }

@@ -7,6 +7,8 @@ import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 
 const ActividadTableData = (actividades, handleEditButtonClick, handleDeleteButtonClick) => {
+  const diasSemanaOrdenados = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+
   const rows = actividades.map(actividad => {
     const { id, nombre, fecha, hora, lugar, descripcion } = actividad;
     const date = new Date(fecha + 'T00:00:00'); // Asegurarse de que la fecha se interprete correctamente
@@ -28,10 +30,20 @@ const ActividadTableData = (actividades, handleEditButtonClick, handleDeleteButt
       fecha: fecha,
       mes: meses[date.getMonth()],
       diaSemana: diaSemana.charAt(0).toUpperCase() + diaSemana.slice(1), // Capitalizar el primer carácter
+      diaSemanaOrden: diasSemanaOrdenados.indexOf(diaSemana.toLowerCase()), // Índice para ordenar por día de la semana
       hora: formattedTime,
       lugar: lugar,
       descripcion: descripcion,
     };
+  });
+
+  // Ordenar por fecha descendente y luego por día de la semana
+  const rowsOrdenados = rows.sort((a, b) => {
+    const fechaA = new Date(a.fecha);
+    const fechaB = new Date(b.fecha);
+    if (fechaA > fechaB) return -1;
+    if (fechaA < fechaB) return 1;
+    return a.diaSemanaOrden - b.diaSemanaOrden;
   });
 
   const columns = [
@@ -82,7 +94,7 @@ const ActividadTableData = (actividades, handleEditButtonClick, handleDeleteButt
     )},
   ];
 
-  return { columns, rows };
+  return { columns, rows: rowsOrdenados };
 };
 
 ActividadTableData.propTypes = {

@@ -110,9 +110,7 @@ function Reglas() {
     fetchReglas();
   };
 
-  if (getLoading) {
-    return <div>Cargando reglas...</div>;
-  }
+
 
   if (getError) {
     return <div>Error al cargar las reglas: {getError.message}</div>;

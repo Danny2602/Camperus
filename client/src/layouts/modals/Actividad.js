@@ -32,7 +32,7 @@ const ActividadModal = ({ open, onClose, onSave, grupoId, actividad, isUpdate })
       setFormData({
         nombre: actividad.nombre,
         fecha: actividad.fecha,
-        hora: actividad.hora,
+        hora: actividad.hora.slice(0, 5), // Asegurarse de que la hora esté en formato HH:MM
         lugar: actividad.lugar,
         descripcion: actividad.descripcion,
         grupo: grupoId,
@@ -159,7 +159,6 @@ const ActividadModal = ({ open, onClose, onSave, grupoId, actividad, isUpdate })
           required
         />
       </SoftBox>
-      
     </CustomModal>
   );
 };
